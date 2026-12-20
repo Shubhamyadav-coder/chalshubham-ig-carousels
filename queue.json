@@ -167,6 +167,1014 @@
       "published_media_id": null,
       "permalink": null,
       "last_error": null
+    },
+    {
+      "id": "2026-w52-02-decoy-effect-pricing",
+      "batch_id": "2026-w52",
+      "status": "draft",
+      "topic": "How the decoy effect uses an unwanted middle option to steer buyers toward higher-priced tiers",
+      "topic_slug": "decoy-effect-middle-pricing-trap",
+      "pillar": "Behavioral Economics",
+      "hook": "Why the middle option is a pricing trap.",
+      "hook_hash": "6265608e0c78a52fa883a74d89d47316abe7f1a7e1ff9598b795aa82d48fe3e1",
+      "caption": "Have you ever noticed a pricing tier so pointless you wondered why it even exists?\n\nIt isn't a mistake. It's a decoy.\n\nIn his classic MIT experiment modeled on The Economist's real subscription page, Dan Ariely offered three plans: Web-only ($59), Print-only ($125), and Print + Web ($125). Nobody picked Print-only—yet 84% chose the $125 bundle.\n\nWhen he removed the useless Print-only decoy, choices flipped completely: 68% picked the $59 web plan, and only 32% bought the bundle.\n\nOur brains struggle to judge value in isolation, so we latch onto easy comparisons. Cinema popcorn sizes, coffee cups, and SaaS pricing grids all rely on that exact blind spot.\n\nWhere did you last spot an obvious decoy tier?",
+      "hashtags": [
+        "#behavioraleconomics",
+        "#pricingpsychology",
+        "#decoyeffect",
+        "#marketingstrategy"
+      ],
+      "caption_hash": "fe85f464376c366d4e2ba91313cefa3229883b70baadb576e069bf2381bbc669",
+      "slides": [
+        {
+          "layout": "cover_hook",
+          "theme": "dark",
+          "kicker": "BEHAVIORAL ECONOMICS",
+          "headline": "Why the *middle* option is a pricing trap.",
+          "subtitle": "How one useless tier shifts 52% of buyers.",
+          "alt_text": "Dark minimalist cover slide reading: Why the middle option is a pricing trap. How one useless tier shifts 52% of buyers.",
+          "index": 1,
+          "local_path": "assets/2026-w52-02-decoy-effect-pricing/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-02-decoy-effect-pricing/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 135116
+        },
+        {
+          "layout": "stat_row",
+          "theme": "light",
+          "kicker": "THE ECONOMIST TEST",
+          "headline": "One *useless* tier flipped the room.",
+          "rows": [
+            {
+              "value": "$59",
+              "label": "Web only",
+              "detail": "16% picked it with the decoy."
+            },
+            {
+              "value": "$125",
+              "label": "Print only (Decoy)",
+              "detail": "0% picked it—still changed everything."
+            },
+            {
+              "value": "84%",
+              "label": "Picked Print + Web",
+              "detail": "Dropped to 32% without the decoy."
+            }
+          ],
+          "note": "Dan Ariely · MIT study (200 students)",
+          "alt_text": "Light statistics slide summarizing Dan Ariely's Economist experiment: 16% picked $59 web-only, 0% picked $125 print-only decoy, and 84% picked $125 Print+Web vs 32% without the decoy.",
+          "index": 2,
+          "local_path": "assets/2026-w52-02-decoy-effect-pricing/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-02-decoy-effect-pricing/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 173050
+        },
+        {
+          "layout": "step_pill",
+          "theme": "dark",
+          "kicker": "COGNITIVE BIAS",
+          "badge": "STEP 01 · ASYMMETRY",
+          "headline": "Your brain hates absolute value. It craves _comparison._",
+          "body": "Judging if a $125 bundle is worth it feels hard. Seeing that Print + Web beats Print-only at the same price feels effortless.",
+          "callout": "Decoys aren't built to sell. They make another option look obvious.",
+          "alt_text": "Dark slide with frosted Step 01 Asymmetry pill explaining why humans rely on relative comparison over absolute valuation.",
+          "index": 3,
+          "local_path": "assets/2026-w52-02-decoy-effect-pricing/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-02-decoy-effect-pricing/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 200143
+        },
+        {
+          "layout": "visual_metaphor",
+          "theme": "light",
+          "kicker": "ASYMMETRIC DOMINANCE",
+          "image_path": "assets/2026-w52-02-decoy-effect-pricing/sources/metaphor_decoy_pillars.jpg",
+          "ribbon": "THE THREE-PILLAR NUDGE",
+          "headline": "Remove the decoy, *lose* the upsell.",
+          "body": "Without the print-only trap, 68% of students gladly took the $59 digital plan. Adding one option nobody buys lifts revenue by 30%+.",
+          "alt_text": "Minimalist studio visual of three dark monoliths where a flawed middle monolith makes a sleek acid-lime-edged right monolith look unmistakably superior.",
+          "index": 4,
+          "local_path": "assets/2026-w52-02-decoy-effect-pricing/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-02-decoy-effect-pricing/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 201826
+        },
+        {
+          "layout": "contrast_split",
+          "theme": "dark",
+          "kicker": "IN THE WILD",
+          "headline": "Where decoys *hide* every day.",
+          "left_label": "CINEMA POPCORN & CAFES",
+          "left_text": "Small $5, Medium $7.50, Large $8. Nobody wants medium—it makes large feel like a bargain.",
+          "right_label": "SAAS PRICING GRIDS",
+          "right_text": "Starter lacks key exports. Pro is $49. Enterprise is $199—steering teams straight to Pro.",
+          "alt_text": "Dark contrast slide showing decoy pricing in movie theater popcorn sizes versus SaaS subscription pricing pages.",
+          "index": 5,
+          "local_path": "assets/2026-w52-02-decoy-effect-pricing/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-02-decoy-effect-pricing/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 174829
+        },
+        {
+          "layout": "lime_card",
+          "theme": "dark",
+          "kicker": "BUYER DEFENSE",
+          "badge": "10-SECOND FILTER",
+          "headline": "Beat decoy pricing before checkout.",
+          "points": [
+            {
+              "title": "Hide the worst tier",
+              "detail": "Would you still upgrade if it vanished?"
+            },
+            {
+              "title": "Price your actual need",
+              "detail": "Set your ceiling before reading the grid."
+            },
+            {
+              "title": "Question \"Most Popular\"",
+              "detail": "That badge marks the highest-margin tier."
+            }
+          ],
+          "alt_text": "Volt Lime feature card listing three ways to resist decoy pricing: hide the worst tier, price your actual need, and question Most Popular badges.",
+          "index": 6,
+          "local_path": "assets/2026-w52-02-decoy-effect-pricing/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-02-decoy-effect-pricing/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 182559
+        },
+        {
+          "layout": "cta_close",
+          "theme": "dark",
+          "kicker": "THE TAKEAWAY",
+          "eyebrow": "THE MENTAL MODEL",
+          "headline": "The tier nobody buys is doing the *selling.*",
+          "body": "Whenever one option looks weirdly pointless, look right beside it—that's where you're being nudged.",
+          "cta_button": "Save this · Follow @chalshubham",
+          "cta_sub": "Daily breakdowns on behavioral economics, incentives & tech.",
+          "alt_text": "Dark closing takeaway slide reading: The tier nobody buys is doing the selling, with a Volt Lime Save this and Follow @chalshubham button.",
+          "index": 7,
+          "local_path": "assets/2026-w52-02-decoy-effect-pricing/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-02-decoy-effect-pricing/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 169261
+        }
+      ],
+      "created_at": "2026-12-20T11:24:52.872901+00:00",
+      "approved_at": null,
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
+    },
+    {
+      "id": "2026-w52-03-vc-subsidy-decay",
+      "batch_id": "2026-w52",
+      "status": "draft",
+      "topic": "Why venture-backed free or cheap platforms inevitably raise prices and add friction over time",
+      "topic_slug": "vc-subsidy-decay-platform-lifecycle",
+      "pillar": "Startup Incentives",
+      "hook": "Why every \"free\" app gets worse on schedule.",
+      "hook_hash": "91d607ae4ff5eb46ac54300f5e1377b8148999c5878a93f7843db9cff1acf563",
+      "caption": "Ever wonder why your favorite disruptive app starts magical and ends packed with fees, ads, and friction?\n\nIt's not random incompetence. It's the three-stage math of venture-subsidized platforms.\n\nBetween 2014 and 2022, Uber absorbed roughly $31.5 billion in cumulative operating losses—peaking at $8.6 billion in 2019—before posting its first full-year operating profit in 2023. Early riders weren't witnessing magical efficiency; they were splitting the fare with venture capital.\n\nOnce rivals fold and users build daily habits, the investor mandate shifts from growth at all costs to margin extraction: higher take rates, sponsored search slots, and paywalled basics.\n\nWhich app feels like it just entered phase three for you?",
+      "hashtags": [
+        "#startupincentives",
+        "#businessmechanics",
+        "#venturecapital",
+        "#platformeconomics"
+      ],
+      "caption_hash": "3b082fda79fcc2648a53bdb683b2dc751f4c504c75ea997dc543944d6baa7f77",
+      "slides": [
+        {
+          "layout": "cover_hook",
+          "theme": "dark",
+          "kicker": "STARTUP INCENTIVES",
+          "image_path": "assets/2026-w52-03-vc-subsidy-decay/sources/metaphor_subsidy_aperture.jpg",
+          "headline": "Why every \"free\" app gets *worse* on schedule.",
+          "subtitle": "The three-stage math of venture-backed platforms.",
+          "alt_text": "Dark minimalist cover showing a matte-black mechanical iris closing around an acid-lime core with headline: Why every free app gets worse on schedule.",
+          "index": 1,
+          "local_path": "assets/2026-w52-03-vc-subsidy-decay/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-03-vc-subsidy-decay/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 186112
+        },
+        {
+          "layout": "stat_row",
+          "theme": "light",
+          "kicker": "THE SUBSIDY RECEIPT",
+          "headline": "Cheap rides were *borrowed* time.",
+          "rows": [
+            {
+              "value": "$31.5B",
+              "label": "Operating losses",
+              "detail": "Burned from 2014 to 2022."
+            },
+            {
+              "value": "14 yrs",
+              "label": "Wait for profit",
+              "detail": "First annual operating profit in 2023."
+            },
+            {
+              "value": "$8.6B",
+              "label": "Peak yearly loss",
+              "detail": "Spent locking in daily habit."
+            }
+          ],
+          "note": "Uber SEC filings (2014–2023)",
+          "alt_text": "Light statistics slide detailing Uber's $31.5B cumulative operating losses across 2014-2022, 14 years to annual operating profit in 2023, and $8.6B peak annual loss.",
+          "index": 2,
+          "local_path": "assets/2026-w52-03-vc-subsidy-decay/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-03-vc-subsidy-decay/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 171715
+        },
+        {
+          "layout": "step_pill",
+          "theme": "dark",
+          "kicker": "STAGE 01 · SUBSIDIZE",
+          "badge": "STEP 01 · CHEAP HABIT",
+          "headline": "Early generosity isn't charity. It's _acquisition._",
+          "body": "Venture cash subsidizes both sides—cheap prices for buyers, bonuses for suppliers—until local rivals run out of runway.",
+          "callout": "If an app feels suspiciously cheap, investors are paying half your bill.",
+          "alt_text": "Dark slide with frosted Step 01 Cheap Habit pill explaining how VC subsidies undercut rivals and build user habit.",
+          "index": 3,
+          "local_path": "assets/2026-w52-03-vc-subsidy-decay/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-03-vc-subsidy-decay/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 183291
+        },
+        {
+          "layout": "contrast_split",
+          "theme": "light",
+          "kicker": "THE INCENTIVE FLIP",
+          "headline": "Growth mode vs. *harvest* mode.",
+          "left_label": "PHASE 1 · BUILD LOCK-IN",
+          "left_text": "Zero ads, deep coupons, instant human support. Goal: make leaving feel painful.",
+          "right_label": "PHASE 3 · EXTRACT MARGIN",
+          "right_text": "Higher take rates, paid search ads, paywalled basics. Goal: repay ten years of burn.",
+          "alt_text": "Light contrast slide comparing Phase 1 Growth Lock-in against Phase 3 Harvest Margin extraction.",
+          "index": 4,
+          "local_path": "assets/2026-w52-03-vc-subsidy-decay/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-03-vc-subsidy-decay/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 173885
+        },
+        {
+          "layout": "pill_stack",
+          "theme": "dark",
+          "kicker": "EARLY SIGNALS",
+          "headline": "Four signs the *harvest* has started.",
+          "pills": [
+            "Basic features move behind a new Pro paywall",
+            "Organic search fills with sponsored listings",
+            "Human support disappears behind endless bots",
+            "Upgrading takes one tap; canceling takes six"
+          ],
+          "alt_text": "Dark slide with four stacked Volt Lime pills listing early warning signs that a platform has shifted to margin extraction.",
+          "index": 5,
+          "local_path": "assets/2026-w52-03-vc-subsidy-decay/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-03-vc-subsidy-decay/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 186268
+        },
+        {
+          "layout": "lime_card",
+          "theme": "dark",
+          "kicker": "USER STRATEGY",
+          "badge": "STAY LEVERAGED",
+          "headline": "Use subsidized apps without getting trapped.",
+          "points": [
+            {
+              "title": "Take the discount",
+              "detail": "Enjoy VC subsidies without assuming they last."
+            },
+            {
+              "title": "Own your exits",
+              "detail": "Keep data, contacts, and workflows portable."
+            },
+            {
+              "title": "Check the unit math",
+              "detail": "Ask how it profits once investor cash stops."
+            }
+          ],
+          "alt_text": "Volt Lime feature card advising users to enjoy subsidies temporarily, keep exits portable, and inspect underlying unit economics.",
+          "index": 6,
+          "local_path": "assets/2026-w52-03-vc-subsidy-decay/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-03-vc-subsidy-decay/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 189150
+        },
+        {
+          "layout": "cta_close",
+          "theme": "dark",
+          "kicker": "THE TAKEAWAY",
+          "eyebrow": "THE MENTAL MODEL",
+          "headline": "Cheap platforms don't stay cheap. They *collect* later.",
+          "body": "Founders rarely turn greedy overnight—the business model just reached phase three.",
+          "cta_button": "Save this · Follow @chalshubham",
+          "cta_sub": "Daily breakdowns on startup incentives, economics & AI.",
+          "alt_text": "Dark closing takeaway slide reading: Cheap platforms don't stay cheap, they collect later—with Save this and Follow @chalshubham button.",
+          "index": 7,
+          "local_path": "assets/2026-w52-03-vc-subsidy-decay/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-03-vc-subsidy-decay/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 170519
+        }
+      ],
+      "created_at": "2026-12-20T11:24:56.149450+00:00",
+      "approved_at": null,
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
+    },
+    {
+      "id": "2026-w52-04-loss-aversion-trials",
+      "batch_id": "2026-w52",
+      "status": "draft",
+      "topic": "Why loss aversion and the endowment effect make free trials and streaks beat discounts",
+      "topic_slug": "loss-aversion-free-trials-streaks",
+      "pillar": "Psychology",
+      "hook": "Why your brain hates losing more than winning.",
+      "hook_hash": "2b7c7ad20f54a2a1c64ce15d642a48278f4c74405bc4b2a9bf595b42e565fb0b",
+      "caption": "Why does a 30-day free trial convert far better than a 30% discount?\n\nBecause humans don't weigh gains and losses symmetrically.\n\nIn Prospect Theory (1979), psychologists Daniel Kahneman and Amos Tversky showed that losing something hurts roughly twice as intensely as gaining the same thing feels good. Pair that with the endowment effect—our instant attachment to anything we already hold—and a free trial rewires the entire decision.\n\nBefore trying a product, buying feels like parting with cash. After three weeks inside it, canceling feels like giving up something you already own. The exact same psychology powers app streaks.\n\nWhat's one streak or subscription you only kept to avoid feeling a loss?",
+      "hashtags": [
+        "#psychology",
+        "#behavioraleconomics",
+        "#lossaversion",
+        "#productpsychology"
+      ],
+      "caption_hash": "bf2537f6ba69d55885d66daa4a624642f9f9aa1dd3477d30df00002a7c2e491d",
+      "slides": [
+        {
+          "layout": "cover_hook",
+          "theme": "dark",
+          "kicker": "PSYCHOLOGY",
+          "headline": "Why your brain *hates* losing more than winning.",
+          "subtitle": "The quiet engine behind free trials and app streaks.",
+          "alt_text": "Dark minimalist cover reading: Why your brain hates losing more than winning. The quiet engine behind free trials and app streaks.",
+          "index": 1,
+          "local_path": "assets/2026-w52-04-loss-aversion-trials/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-04-loss-aversion-trials/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 138715
+        },
+        {
+          "layout": "stat_row",
+          "theme": "light",
+          "kicker": "PROSPECT THEORY",
+          "headline": "Gains and losses aren't *wired* equally.",
+          "rows": [
+            {
+              "value": "2×",
+              "label": "Pain of loss",
+              "detail": "Losing $100 stings twice as hard as winning $100."
+            },
+            {
+              "value": "30d",
+              "label": "Ownership flip",
+              "detail": "Trials shift tools from \"optional\" to \"mine.\""
+            },
+            {
+              "value": "100d",
+              "label": "Streak lock-in",
+              "detail": "Breaking a counter feels like losing real equity."
+            }
+          ],
+          "note": "Kahneman & Tversky · Prospect Theory (1979)",
+          "alt_text": "Light statistics slide explaining Prospect Theory: losses hurt 2x more than equal gains, 30-day trials create psychological ownership, and streaks trigger loss fear.",
+          "index": 2,
+          "local_path": "assets/2026-w52-04-loss-aversion-trials/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-04-loss-aversion-trials/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 183239
+        },
+        {
+          "layout": "step_pill",
+          "theme": "dark",
+          "kicker": "THE ENDOWMENT EFFECT",
+          "badge": "STEP 01 · OWNERSHIP",
+          "headline": "Free trials turn strangers into _reluctant_ owners.",
+          "body": "Before signup, you weigh the monthly fee. After two weeks of using the workspace, canceling feels like surrendering property.",
+          "callout": "A 30-day free trial beats a 30% discount because losing hurts more than saving feels good.",
+          "alt_text": "Dark slide with frosted Step 01 Ownership pill explaining how free trials trigger the endowment effect so canceling feels like losing property.",
+          "index": 3,
+          "local_path": "assets/2026-w52-04-loss-aversion-trials/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-04-loss-aversion-trials/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 195410
+        },
+        {
+          "layout": "visual_metaphor",
+          "theme": "light",
+          "kicker": "DESIGNED FRAGILITY",
+          "image_path": "assets/2026-w52-04-loss-aversion-trials/sources/metaphor_loss_aversion.jpg",
+          "ribbon": "THE LOSS CLIFF",
+          "headline": "Why *streaks* trap rational people.",
+          "body": "Apps turn daily habits into fragile scores. Breaking a 100-day streak triggers genuine dread—even though the counter carries zero real-world value.",
+          "alt_text": "Minimalist studio visual of a polished graphite sphere balanced over a glowing acid-lime crack on a black cliff ledge, illustrating psychological loss aversion.",
+          "index": 4,
+          "local_path": "assets/2026-w52-04-loss-aversion-trials/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-04-loss-aversion-trials/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 200879
+        },
+        {
+          "layout": "contrast_split",
+          "theme": "dark",
+          "kicker": "FRAMING MATH",
+          "headline": "Same product. *Opposite* urgency.",
+          "left_label": "GAIN FRAMING",
+          "left_text": "\"Upgrade today to save $20 this year.\" Easy to ignore—no pain if you walk away.",
+          "right_label": "LOSS FRAMING",
+          "right_text": "\"Your Pro workspace locks in 24 hours.\" Loss aversion triggers immediate checkout.",
+          "alt_text": "Dark contrast slide comparing passive Gain Framing against urgent Loss Framing copy.",
+          "index": 5,
+          "local_path": "assets/2026-w52-04-loss-aversion-trials/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-04-loss-aversion-trials/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 170370
+        },
+        {
+          "layout": "lime_card",
+          "theme": "dark",
+          "kicker": "MENTAL FIREWALL",
+          "badge": "RENEWAL TEST",
+          "headline": "Three checks before you auto-renew.",
+          "points": [
+            {
+              "title": "Run the fresh-cash test",
+              "detail": "Would I buy this brand new today at full price?"
+            },
+            {
+              "title": "Drop dead streaks",
+              "detail": "Past days logged never justify wasted time."
+            },
+            {
+              "title": "Cancel on day one",
+              "detail": "Keep the trial window without billing inertia."
+            }
+          ],
+          "alt_text": "Volt Lime feature card listing three mental firewalls against loss aversion: the fresh-cash test, dropping dead streaks, and canceling trials immediately.",
+          "index": 6,
+          "local_path": "assets/2026-w52-04-loss-aversion-trials/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-04-loss-aversion-trials/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 180626
+        },
+        {
+          "layout": "cta_close",
+          "theme": "dark",
+          "kicker": "THE TAKEAWAY",
+          "eyebrow": "THE MENTAL MODEL",
+          "headline": "Most subscriptions survive on *fear* of losing access.",
+          "body": "Separate what genuinely earns its fee today from what you only keep to avoid feeling a loss.",
+          "cta_button": "Save this · Follow @chalshubham",
+          "cta_sub": "Daily breakdowns on psychology, incentives & decision-making.",
+          "alt_text": "Dark closing takeaway slide reading: Most subscriptions survive on fear of losing access—with Save this and Follow @chalshubham CTA.",
+          "index": 7,
+          "local_path": "assets/2026-w52-04-loss-aversion-trials/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-04-loss-aversion-trials/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 173580
+        }
+      ],
+      "created_at": "2026-12-20T11:24:59.529364+00:00",
+      "approved_at": null,
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
+    },
+    {
+      "id": "2026-w52-05-jevons-paradox-ai",
+      "batch_id": "2026-w52",
+      "status": "draft",
+      "topic": "Why falling AI token prices multiply total compute spending via Jevons Paradox",
+      "topic_slug": "jevons-paradox-cheaper-ai-more-spend",
+      "pillar": "Tech & AI Mechanics",
+      "hook": "Why cheaper AI makes us spend more money.",
+      "hook_hash": "90a8d48335547340f2ebeb49bf2a779bfccb7febde399a4bd0eadba248d883e4",
+      "caption": "If AI inference gets 10× cheaper, shouldn't companies spend 90% less on AI?\n\nEconomics says the exact opposite.\n\nIn 1865, English economist William Stanley Jevons noticed a strange pattern: when James Watt's steam engine made coal dramatically more efficient, Britain's coal consumption didn't fall—it exploded. Cheaper energy suddenly made factories, trains, and ships viable everywhere.\n\nAI is running Jevons Paradox at light speed. When tokens were pricey, teams used models for occasional summaries. Once inference dropped to fractions of a cent, teams wired autonomous coding, support, and research agents into everything—sending total compute demand sky-high.\n\nWhat workflow became viable for you only after AI got faster and cheaper?",
+      "hashtags": [
+        "#techandAI",
+        "#jevonsparadox",
+        "#businessmechanics",
+        "#aistrategy"
+      ],
+      "caption_hash": "d2d9ec60362298d6eddbf80513d2a4510d1f7aa83081f82aca020cef380e627f",
+      "slides": [
+        {
+          "layout": "cover_hook",
+          "theme": "dark",
+          "kicker": "TECH & AI MECHANICS",
+          "image_path": "assets/2026-w52-05-jevons-paradox-ai/sources/metaphor_jevons_prism.jpg",
+          "headline": "Why cheaper AI makes us spend *more* money.",
+          "subtitle": "A 160-year-old coal paradox running today's GPU boom.",
+          "alt_text": "Dark minimalist cover showing a matte black prism splitting one thin acid-lime laser beam into ten expanding beams with headline: Why cheaper AI makes us spend more money.",
+          "index": 1,
+          "local_path": "assets/2026-w52-05-jevons-paradox-ai/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-05-jevons-paradox-ai/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 208963
+        },
+        {
+          "layout": "stat_row",
+          "theme": "light",
+          "kicker": "THE PARADOX",
+          "headline": "Efficiency rarely *shrinks* total demand.",
+          "rows": [
+            {
+              "value": "1865",
+              "label": "Jevons Paradox",
+              "detail": "Efficient steam engines made UK coal usage soar."
+            },
+            {
+              "value": "100×",
+              "label": "Unit cost drop",
+              "detail": "Pennies per prompt unlocked brand-new products."
+            },
+            {
+              "value": "24/7",
+              "label": "Agent loops",
+              "detail": "One task now fires dozens of hidden calls."
+            }
+          ],
+          "note": "William Stanley Jevons · The Coal Question (1865)",
+          "alt_text": "Light statistics slide linking Jevons Paradox in 1865 coal engines to 100x AI token price drops and 24/7 autonomous agent compute loops.",
+          "index": 2,
+          "local_path": "assets/2026-w52-05-jevons-paradox-ai/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-05-jevons-paradox-ai/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 192329
+        },
+        {
+          "layout": "step_pill",
+          "theme": "dark",
+          "kicker": "DEMAND ELASTICITY",
+          "badge": "STEP 01 · UNLOCKED USE",
+          "headline": "Lower unit cost doesn't cut budgets. It _multiplies_ habits.",
+          "body": "Expensive AI gets rationed to rare drafts. Near-free AI runs continuously across every commit, ticket, search, and spreadsheet.",
+          "callout": "Cut unit price by 10× and total volume often jumps 50×.",
+          "alt_text": "Dark slide with frosted Step 01 Unlocked Use pill explaining why cheap AI shifts usage from occasional drafts to continuous background workflows.",
+          "index": 3,
+          "local_path": "assets/2026-w52-05-jevons-paradox-ai/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-05-jevons-paradox-ai/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 200257
+        },
+        {
+          "layout": "contrast_split",
+          "theme": "light",
+          "kicker": "THE BILLING SURPRISE",
+          "headline": "Expected savings vs. *Jevons* reality.",
+          "left_label": "INTUITIVE SPREADSHEET",
+          "left_text": "\"Model tokens dropped 90% in price, so our monthly AI bill should shrink by 90%.\"",
+          "right_label": "JEVONS REALITY",
+          "right_text": "Cheap tokens make multi-step agents viable—pushing total compute usage far higher than before.",
+          "alt_text": "Light contrast slide comparing intuitive 90 percent bill savings against Jevons reality where cheaper tokens trigger massive agent volume.",
+          "index": 4,
+          "local_path": "assets/2026-w52-05-jevons-paradox-ai/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-05-jevons-paradox-ai/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 167764
+        },
+        {
+          "layout": "pill_stack",
+          "theme": "dark",
+          "kicker": "HISTORICAL PROOF",
+          "headline": "Four times *efficiency* exploded consumption.",
+          "pills": [
+            "Efficient LEDs lit up cities brighter and longer",
+            "Wider highways attracted even more daily drivers",
+            "Cheap cloud storage multiplied data by 1,000×",
+            "Cheap AI tokens are supercharging agent compute"
+          ],
+          "alt_text": "Dark slide with four stacked Volt Lime pills showing Jevons Paradox in LEDs, highways, cloud storage, and AI tokens.",
+          "index": 5,
+          "local_path": "assets/2026-w52-05-jevons-paradox-ai/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-05-jevons-paradox-ai/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 195309
+        },
+        {
+          "layout": "lime_card",
+          "theme": "dark",
+          "kicker": "BUILDER PLAYBOOK",
+          "badge": "WHERE VALUE MOVES",
+          "headline": "How to build when intelligence gets cheap.",
+          "points": [
+            {
+              "title": "Design for abundance",
+              "detail": "Build workflows that feel too token-heavy today."
+            },
+            {
+              "title": "Own the bottleneck",
+              "detail": "When generation is cheap, verification wins."
+            },
+            {
+              "title": "Protect distribution",
+              "detail": "Unit token prices fall; workflow lock-in compounds."
+            }
+          ],
+          "alt_text": "Volt Lime feature card advising builders to design for token abundance, own verification bottlenecks, and protect distribution.",
+          "index": 6,
+          "local_path": "assets/2026-w52-05-jevons-paradox-ai/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-05-jevons-paradox-ai/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 193564
+        },
+        {
+          "layout": "cta_close",
+          "theme": "dark",
+          "kicker": "THE TAKEAWAY",
+          "eyebrow": "THE MENTAL MODEL",
+          "headline": "When a core input gets *cheap*, appetite explodes.",
+          "body": "Don't bet that cheaper AI shrinks compute demand—history shows efficiency pours fuel on usage.",
+          "cta_button": "Save this · Follow @chalshubham",
+          "cta_sub": "Daily breakdowns on tech, AI economics & how systems work.",
+          "alt_text": "Dark closing takeaway slide reading: When a core input gets cheap, appetite explodes—with Save this and Follow @chalshubham button.",
+          "index": 7,
+          "local_path": "assets/2026-w52-05-jevons-paradox-ai/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-05-jevons-paradox-ai/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 174626
+        }
+      ],
+      "created_at": "2026-12-20T11:25:03.051696+00:00",
+      "approved_at": null,
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
+    },
+    {
+      "id": "2026-w52-06-veblen-luxury-scarcity",
+      "batch_id": "2026-w52",
+      "status": "draft",
+      "topic": "Why luxury brands protect scarcity and avoid sales using Veblen good economics",
+      "topic_slug": "veblen-goods-why-luxury-refuses-sales",
+      "pillar": "Business Mechanics",
+      "hook": "Why luxury brands refuse to go on sale.",
+      "hook_hash": "682c11754bd8a2eb41e7e4c047427d87fe15d5b27c10c12848b5d0532b7cfc9e",
+      "caption": "Normal businesses mark down leftover inventory to recover cash. Top luxury houses historically did the opposite.\n\nIn its 2018 annual report, Burberry disclosed destroying £28.6 million of unsold clothing, bags, and perfume in a single year (roughly £105 million over five years). Around the same time, Richemont—owner of Cartier—bought back and dismantled nearly €500 million of unsold watches to keep them off discount markets, before France outlawed destroying unsold textiles in 2022.\n\nIt sounds absurd until you understand Veblen goods: for status products, a high price isn't resistance—it's the proof of scarcity. One clearance rack erodes the exact aura full-price customers paid for.\n\nDo discounts make you buy faster, or trust a brand less?",
+      "hashtags": [
+        "#businessmechanics",
+        "#luxurybusiness",
+        "#veblengoods",
+        "#brandstrategy"
+      ],
+      "caption_hash": "702ae8e9b64acf21b5593fa58d25b38cc23cd0bb280e2d709255abc4d36a10d0",
+      "slides": [
+        {
+          "layout": "cover_hook",
+          "theme": "dark",
+          "kicker": "BUSINESS MECHANICS",
+          "headline": "Why luxury brands *refuse* to go on sale.",
+          "subtitle": "Why destroying stock used to beat discounting it.",
+          "alt_text": "Dark minimalist cover slide reading: Why luxury brands refuse to go on sale. Why destroying stock used to beat discounting it.",
+          "index": 1,
+          "local_path": "assets/2026-w52-06-veblen-luxury-scarcity/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-06-veblen-luxury-scarcity/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 137063
+        },
+        {
+          "layout": "stat_row",
+          "theme": "light",
+          "kicker": "THE SCARCITY RECEIPT",
+          "headline": "How far luxury went to *guard* price.",
+          "rows": [
+            {
+              "value": "£28.6M",
+              "label": "Burberry (2018)",
+              "detail": "Unsold stock destroyed in one year."
+            },
+            {
+              "value": "€500M",
+              "label": "Richemont watches",
+              "detail": "Bought back to block grey markets."
+            },
+            {
+              "value": "2022",
+              "label": "France ban",
+              "detail": "Outlawed destroying unsold textiles."
+            }
+          ],
+          "note": "Burberry 2018 Annual Report · French Anti-Waste Law",
+          "alt_text": "Light statistics slide citing Burberry destroying £28.6M of unsold stock in 2018, Richemont buying back €500M of watches, and France banning textile destruction in 2022.",
+          "index": 2,
+          "local_path": "assets/2026-w52-06-veblen-luxury-scarcity/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-06-veblen-luxury-scarcity/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 183821
+        },
+        {
+          "layout": "step_pill",
+          "theme": "dark",
+          "kicker": "VEBLEN ECONOMICS",
+          "badge": "STEP 01 · SIGNALING",
+          "headline": "In luxury, the high price isn't friction. It's the _product._",
+          "body": "Normal goods sell more as prices drop. Veblen goods invert demand: buyers pay partly to signal that almost nobody else can.",
+          "callout": "A 50% clearance rack destroys the status signal full-price buyers paid for.",
+          "alt_text": "Dark slide with frosted Step 01 Signaling pill explaining Veblen goods where high price acts as the product's scarcity signal.",
+          "index": 3,
+          "local_path": "assets/2026-w52-06-veblen-luxury-scarcity/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-06-veblen-luxury-scarcity/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 206019
+        },
+        {
+          "layout": "visual_metaphor",
+          "theme": "light",
+          "kicker": "PRICING POWER",
+          "image_path": "assets/2026-w52-06-veblen-luxury-scarcity/sources/metaphor_veblen_vault.jpg",
+          "ribbon": "THE SCARCITY VAULT",
+          "headline": "Discount once, *train* buyers forever.",
+          "body": "The moment customers learn your bag hits outlets every winter, full-price demand evaporates. Luxury houses guard mystique first—volume second.",
+          "alt_text": "Minimalist gallery visual of a single matte-black cube inside a crystal display case under an acid-lime square halo, representing curated luxury scarcity.",
+          "index": 4,
+          "local_path": "assets/2026-w52-06-veblen-luxury-scarcity/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-06-veblen-luxury-scarcity/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 201278
+        },
+        {
+          "layout": "contrast_split",
+          "theme": "dark",
+          "kicker": "TWO PLAYBOOKS",
+          "headline": "Mass retail vs. *true* luxury.",
+          "left_label": "MASS RETAIL · VOLUME GAME",
+          "left_text": "Slash prices 60% to clear warehouses fast. Immediate cash flow beats brand aura.",
+          "right_label": "LUXURY HOUSES · SCARCITY GAME",
+          "right_text": "Tighten production runs, hike prices annually, and keep waitlists longer than supply.",
+          "alt_text": "Dark contrast slide comparing mass retail clearance discounting against luxury production discipline and waitlists.",
+          "index": 5,
+          "local_path": "assets/2026-w52-06-veblen-luxury-scarcity/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-06-veblen-luxury-scarcity/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 168369
+        },
+        {
+          "layout": "lime_card",
+          "theme": "dark",
+          "kicker": "BRAND STRATEGY",
+          "badge": "PREMIUM MOAT",
+          "headline": "Three rules for protecting pricing power.",
+          "points": [
+            {
+              "title": "Guard your floor",
+              "detail": "Frequent coupons teach buyers never to pay retail."
+            },
+            {
+              "title": "Sell identity",
+              "detail": "Outsized margins live in trust, taste, and status."
+            },
+            {
+              "title": "Discipline supply",
+              "detail": "Controlled scarcity beats shouting louder."
+            }
+          ],
+          "alt_text": "Volt Lime feature card outlining three premium brand rules: guard your price floor, sell identity, and discipline supply.",
+          "index": 6,
+          "local_path": "assets/2026-w52-06-veblen-luxury-scarcity/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-06-veblen-luxury-scarcity/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 180803
+        },
+        {
+          "layout": "cta_close",
+          "theme": "dark",
+          "kicker": "THE TAKEAWAY",
+          "eyebrow": "THE MENTAL MODEL",
+          "headline": "When status is the product, *cheap* is fatal.",
+          "body": "Before slashing prices for quick revenue, ask whether the price itself was your moat.",
+          "cta_button": "Save this · Follow @chalshubham",
+          "cta_sub": "Daily breakdowns on business mechanics, psychology & strategy.",
+          "alt_text": "Dark closing takeaway slide reading: When status is the product, cheap is fatal—with Save this and Follow @chalshubham button.",
+          "index": 7,
+          "local_path": "assets/2026-w52-06-veblen-luxury-scarcity/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-06-veblen-luxury-scarcity/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 164278
+        }
+      ],
+      "created_at": "2026-12-20T11:25:06.244250+00:00",
+      "approved_at": null,
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
+    },
+    {
+      "id": "2026-w52-07-goodharts-law-metrics",
+      "batch_id": "2026-w52",
+      "status": "draft",
+      "topic": "How Goodhart's Law explains why aggressive KPI targets corrupt teams and real-world systems",
+      "topic_slug": "goodharts-law-metrics-destroy-teams",
+      "pillar": "How the World Works",
+      "hook": "Why \"good\" metrics quietly destroy great teams.",
+      "hook_hash": "04bcb6680cf4b7ab7f1bd114dc30b111a5c6c5c97365956591362fdd60568ac5",
+      "caption": "If you want to predict how an organization will break, ignore its mission statement—read its bonus sheet.\n\nIn 1975, economist Charles Goodhart stated a rule that explains half of modern dysfunction: \"When a measure becomes a target, it ceases to be a good measure.\"\n\nWells Fargo turned cross-selling into a relentless branch quota. Employees opened over 2 million unauthorized customer accounts to keep their jobs—ending with 5,300 firings and a $3 billion DOJ/SEC settlement in 2020.\n\nYou see milder versions everywhere: engineers padding lines of code, support teams closing unsolved tickets to beat handle-time clocks, and apps pushing outrage to boost watch time.\n\nWhat's the most broken KPI you've ever seen a team forced to chase?",
+      "hashtags": [
+        "#howtheworldworks",
+        "#goodhartslaw",
+        "#incentives",
+        "#systemsthinking"
+      ],
+      "caption_hash": "1608f6e27222dbcfe9c7ebe25d509bf78a71ec2f8a549f889818b179d742b4da",
+      "slides": [
+        {
+          "layout": "cover_hook",
+          "theme": "dark",
+          "kicker": "HOW THE WORLD WORKS",
+          "image_path": "assets/2026-w52-07-goodharts-law-metrics/sources/metaphor_goodhart_target.jpg",
+          "headline": "Why \"good\" metrics quietly *destroy* great teams.",
+          "subtitle": "Goodhart's Law—and how KPIs break real organizations.",
+          "alt_text": "Dark minimalist cover showing a black target disc with a stray off-center arrow circled by an artificial acid-lime ring and headline: Why good metrics quietly destroy great teams.",
+          "index": 1,
+          "local_path": "assets/2026-w52-07-goodharts-law-metrics/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-07-goodharts-law-metrics/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 177368
+        },
+        {
+          "layout": "stat_row",
+          "theme": "light",
+          "kicker": "THE WELLS FARGO CASE",
+          "headline": "When one *quota* hijacked a bank.",
+          "rows": [
+            {
+              "value": "2M+",
+              "label": "Fake accounts",
+              "detail": "Opened without consent to hit quotas."
+            },
+            {
+              "value": "5,300",
+              "label": "Staff fired",
+              "detail": "Pushed daily to sell 8 accounts per client."
+            },
+            {
+              "value": "$3B",
+              "label": "Total penalty",
+              "detail": "DOJ and SEC settlement in 2020."
+            }
+          ],
+          "note": "U.S. Dept. of Justice · Wells Fargo Settlement",
+          "alt_text": "Light statistics slide detailing the Wells Fargo cross-selling scandal: over 2 million unauthorized accounts, 5,300 employees fired, and $3B settlement.",
+          "index": 2,
+          "local_path": "assets/2026-w52-07-goodharts-law-metrics/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-07-goodharts-law-metrics/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 174210
+        },
+        {
+          "layout": "step_pill",
+          "theme": "dark",
+          "kicker": "SYSTEMS THINKING",
+          "badge": "LAW 01 · GOODHART",
+          "headline": "Once a measure becomes a target, it _stops_ measuring.",
+          "body": "Economist Charles Goodhart warned in 1975: tie pay or survival to one proxy number, and smart humans optimize the number—not the mission.",
+          "callout": "People don't do what you intend. They do what you score.",
+          "alt_text": "Dark slide with frosted Law 01 Goodhart pill stating Goodhart's Law from 1975: people optimize what is scored rather than what is intended.",
+          "index": 3,
+          "local_path": "assets/2026-w52-07-goodharts-law-metrics/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-07-goodharts-law-metrics/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 187734
+        },
+        {
+          "layout": "contrast_split",
+          "theme": "light",
+          "kicker": "THE PROXY TRAP",
+          "headline": "What leaders *ask* vs. what gets built.",
+          "left_label": "INTENDED OUTCOME",
+          "left_text": "Clean engineering, solved customer problems, genuine reader loyalty.",
+          "right_label": "GAMED METRIC",
+          "right_text": "Bloated lines of code, rushed closed tickets, rage-bait engagement clicks.",
+          "alt_text": "Light contrast slide showing intended outcomes versus gamed proxy metrics like lines of code, rushed tickets, and rage-bait clicks.",
+          "index": 4,
+          "local_path": "assets/2026-w52-07-goodharts-law-metrics/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-07-goodharts-law-metrics/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 147748
+        },
+        {
+          "layout": "pill_stack",
+          "theme": "dark",
+          "kicker": "EVERYWHERE YOU LOOK",
+          "headline": "Four systems *bent* by their own scoreboards.",
+          "pills": [
+            "Schools teaching test rubrics instead of thinking",
+            "Support reps closing tickets before fixing bugs",
+            "Startups chasing empty waitlists over real revenue",
+            "Feeds rewarding outrage to inflate watch time"
+          ],
+          "alt_text": "Dark slide with four stacked Volt Lime pills showing Goodhart's Law in schools, customer support, startups, and social feeds.",
+          "index": 5,
+          "local_path": "assets/2026-w52-07-goodharts-law-metrics/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-07-goodharts-law-metrics/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 193470
+        },
+        {
+          "layout": "lime_card",
+          "theme": "dark",
+          "kicker": "DESIGNING INCENTIVES",
+          "badge": "ANTI-GAMING RULES",
+          "headline": "Build scorecards people can't hack.",
+          "points": [
+            {
+              "title": "Pair every metric",
+              "detail": "Balance speed with quality, growth with retention."
+            },
+            {
+              "title": "Red-team bonuses",
+              "detail": "Ask: how would a cynic game this target?"
+            },
+            {
+              "title": "Keep human taste",
+              "detail": "Numbers inform judgment—they never replace it."
+            }
+          ],
+          "alt_text": "Volt Lime feature card outlining three anti-gaming metric rules: pair every metric, red-team bonuses, and preserve human judgment.",
+          "index": 6,
+          "local_path": "assets/2026-w52-07-goodharts-law-metrics/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-07-goodharts-law-metrics/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 182529
+        },
+        {
+          "layout": "cta_close",
+          "theme": "dark",
+          "kicker": "THE TAKEAWAY",
+          "eyebrow": "THE MENTAL MODEL",
+          "headline": "Show me the *incentive*, and I'll predict the behavior.",
+          "body": "When a whole team acts irrationally, stop blaming the people—inspect the scoreboard.",
+          "cta_button": "Save this · Follow @chalshubham",
+          "cta_sub": "Daily breakdowns on incentives, systems & how the world works.",
+          "alt_text": "Dark closing takeaway slide reading: Show me the incentive and I'll predict the behavior—with Save this and Follow @chalshubham button.",
+          "index": 7,
+          "local_path": "assets/2026-w52-07-goodharts-law-metrics/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-07-goodharts-law-metrics/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 172009
+        }
+      ],
+      "created_at": "2026-12-20T11:25:09.544086+00:00",
+      "approved_at": null,
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
     }
   ]
 }
