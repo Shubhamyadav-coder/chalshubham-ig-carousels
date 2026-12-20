@@ -4,7 +4,7 @@
     {
       "id": "2026-w52-01-unlimited-breakage-ai",
       "batch_id": "2026-w52",
-      "status": "draft",
+      "status": "approved",
       "topic": "Why unlimited subscriptions rely on non-users and why AI broke flat-rate pricing",
       "topic_slug": "unlimited-subscriptions-breakage-ai-pricing",
       "pillar": "Business Mechanics",
@@ -161,7 +161,7 @@
         }
       ],
       "created_at": "2026-12-20T11:18:13.815650+00:00",
-      "approved_at": null,
+      "approved_at": "2026-12-20T12:43:43.613831+00:00",
       "published_at": null,
       "container_id": null,
       "published_media_id": null,
@@ -171,7 +171,7 @@
     {
       "id": "2026-w52-02-decoy-effect-pricing",
       "batch_id": "2026-w52",
-      "status": "draft",
+      "status": "approved",
       "topic": "How the decoy effect uses an unwanted middle option to steer buyers toward higher-priced tiers",
       "topic_slug": "decoy-effect-middle-pricing-trap",
       "pillar": "Behavioral Economics",
@@ -327,7 +327,7 @@
         }
       ],
       "created_at": "2026-12-20T11:24:52.872901+00:00",
-      "approved_at": null,
+      "approved_at": "2026-12-20T12:43:43.613831+00:00",
       "published_at": null,
       "container_id": null,
       "published_media_id": null,
@@ -337,7 +337,7 @@
     {
       "id": "2026-w52-03-vc-subsidy-decay",
       "batch_id": "2026-w52",
-      "status": "draft",
+      "status": "approved",
       "topic": "Why venture-backed free or cheap platforms inevitably raise prices and add friction over time",
       "topic_slug": "vc-subsidy-decay-platform-lifecycle",
       "pillar": "Startup Incentives",
@@ -497,7 +497,7 @@
         }
       ],
       "created_at": "2026-12-20T11:24:56.149450+00:00",
-      "approved_at": null,
+      "approved_at": "2026-12-20T12:43:43.613831+00:00",
       "published_at": null,
       "container_id": null,
       "published_media_id": null,
@@ -507,7 +507,7 @@
     {
       "id": "2026-w52-04-loss-aversion-trials",
       "batch_id": "2026-w52",
-      "status": "draft",
+      "status": "approved",
       "topic": "Why loss aversion and the endowment effect make free trials and streaks beat discounts",
       "topic_slug": "loss-aversion-free-trials-streaks",
       "pillar": "Psychology",
@@ -663,7 +663,7 @@
         }
       ],
       "created_at": "2026-12-20T11:24:59.529364+00:00",
-      "approved_at": null,
+      "approved_at": "2026-12-20T12:43:43.613831+00:00",
       "published_at": null,
       "container_id": null,
       "published_media_id": null,
@@ -673,7 +673,7 @@
     {
       "id": "2026-w52-05-jevons-paradox-ai",
       "batch_id": "2026-w52",
-      "status": "draft",
+      "status": "approved",
       "topic": "Why falling AI token prices multiply total compute spending via Jevons Paradox",
       "topic_slug": "jevons-paradox-cheaper-ai-more-spend",
       "pillar": "Tech & AI Mechanics",
@@ -833,7 +833,7 @@
         }
       ],
       "created_at": "2026-12-20T11:25:03.051696+00:00",
-      "approved_at": null,
+      "approved_at": "2026-12-20T12:43:43.613831+00:00",
       "published_at": null,
       "container_id": null,
       "published_media_id": null,
@@ -843,7 +843,7 @@
     {
       "id": "2026-w52-06-veblen-luxury-scarcity",
       "batch_id": "2026-w52",
-      "status": "draft",
+      "status": "approved",
       "topic": "Why luxury brands protect scarcity and avoid sales using Veblen good economics",
       "topic_slug": "veblen-goods-why-luxury-refuses-sales",
       "pillar": "Business Mechanics",
@@ -999,7 +999,7 @@
         }
       ],
       "created_at": "2026-12-20T11:25:06.244250+00:00",
-      "approved_at": null,
+      "approved_at": "2026-12-20T12:43:43.613831+00:00",
       "published_at": null,
       "container_id": null,
       "published_media_id": null,
@@ -1009,7 +1009,7 @@
     {
       "id": "2026-w52-07-goodharts-law-metrics",
       "batch_id": "2026-w52",
-      "status": "draft",
+      "status": "approved",
       "topic": "How Goodhart's Law explains why aggressive KPI targets corrupt teams and real-world systems",
       "topic_slug": "goodharts-law-metrics-destroy-teams",
       "pillar": "How the World Works",
@@ -1169,7 +1169,7 @@
         }
       ],
       "created_at": "2026-12-20T11:25:09.544086+00:00",
-      "approved_at": null,
+      "approved_at": "2026-12-20T12:43:43.613831+00:00",
       "published_at": null,
       "container_id": null,
       "published_media_id": null,
