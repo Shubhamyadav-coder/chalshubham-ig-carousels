@@ -190,9 +190,13 @@ def validate_carousel_spec(
 ) -> list[str]:
     errors: list[str] = []
     pub_cfg = config.get("publishing") or {}
+    ren_cfg = config.get("rendering") or {}
     min_tags = int(pub_cfg.get("min_hashtags", 3))
     max_tags = int(pub_cfg.get("max_hashtags", 5))
     max_caption = int(pub_cfg.get("max_caption_length", 2200))
+    cover_min_w = int(ren_cfg.get("cover_headline_min_words", 5))
+    cover_max_w = int(ren_cfg.get("cover_headline_max_words", 10))
+    body_max_w = int(ren_cfg.get("body_max_words", 40))
 
     for field in ("id", "topic", "pillar", "hook", "caption"):
         if not str(spec.get(field) or "").strip():
@@ -202,9 +206,32 @@ def validate_carousel_spec(
     if not (2 <= len(slides) <= 20):
         errors.append(f"Carousel requires 2–20 slides (got {len(slides)}).")
     else:
+        prev_body_layout = None
         for idx, s in enumerate(slides, start=1):
+            layout = (s.get("layout") or "").lower()
+            if layout not in renderer.VALID_LAYOUTS:
+                errors.append(
+                    f"Slide {idx} has invalid layout '{layout}'. Valid: {sorted(renderer.VALID_LAYOUTS)}."
+                )
             if not str(s.get("alt_text") or "").strip():
                 errors.append(f"Slide {idx} is missing required 'alt_text'.")
+            if idx == 1:
+                hl_words = renderer.count_words(str(s.get("headline") or ""))
+                if not (cover_min_w <= hl_words <= cover_max_w):
+                    errors.append(
+                        f"Slide 1 headline has {hl_words} words; Option A requires {cover_min_w}–{cover_max_w} words."
+                    )
+            elif idx < len(slides):
+                body_words = renderer.count_slide_body_words(s)
+                if body_words > body_max_w:
+                    errors.append(
+                        f"Slide {idx} body copy has {body_words} words (max {body_max_w} words per slide)."
+                    )
+                if prev_body_layout and layout == prev_body_layout:
+                    errors.append(
+                        f"Slides {idx - 1} and {idx} repeat layout '{layout}'; mix layouts across body slides."
+                    )
+                prev_body_layout = layout
 
     combined_caption = full_caption_text(spec)
     if len(combined_caption) > max_caption:
@@ -240,7 +267,7 @@ def build_carousel_entry(
 ) -> dict[str, Any]:
     carousel_id = str(spec["id"]).strip()
     out_dir = repo_root / "assets" / carousel_id
-    rendered = renderer.render_carousel(spec, out_dir, config=config)
+    rendered = renderer.render_carousel(spec, out_dir, config=config, base_dir=repo_root)
 
     slides_out: list[dict[str, Any]] = []
     for raw_slide, meta in zip(spec["slides"], rendered):
@@ -370,7 +397,7 @@ def cmd_rerender(args: argparse.Namespace) -> int:
         return 1
 
     out_dir = repo_root / "assets" / args.id
-    rendered = renderer.render_carousel(target, out_dir, config=config)
+    rendered = renderer.render_carousel(target, out_dir, config=config, base_dir=repo_root)
     for slide_obj, meta in zip(target["slides"], rendered):
         rel_path = f"assets/{args.id}/slide_{meta['index']:02d}.jpg"
         slide_obj["local_path"] = rel_path

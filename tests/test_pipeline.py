@@ -176,49 +176,59 @@ def sample_spec(cid: str, topic: str, hook: str, caption: str) -> dict[str, Any]
         "hashtags": ["#businessmechanics", "#behavioraleconomics", "#incentives", "#strategy"],
         "slides": [
             {
-                "layout": "cover",
+                "layout": "cover_hook",
                 "theme": "dark",
                 "headline": hook,
-                "subtitle": "A crisp editorial look at hidden business incentives.",
+                "subtitle": "Hidden economics behind recurring revenue models.",
                 "alt_text": f"Cover slide titled: {hook}",
             },
             {
-                "layout": "stat",
+                "layout": "stat_row",
                 "theme": "light",
-                "stat_value": "72%",
-                "stat_label": "OF OPERATING PROFIT FROM ONE FEE",
-                "headline": "The product is the hook, not the margin.",
-                "body": "Most consumers look at the shelf price and assume the retailer makes money on markup.\n\nIn reality, recurring membership cash arrives before inventory is even sold.",
-                "alt_text": "Statistic slide showing 72 percent of operating profit comes from membership fees.",
-            },
-            {
-                "layout": "contrast",
-                "theme": "light",
-                "headline": "Two very different games.",
-                "left_label": "WHAT IT LOOKS LIKE",
-                "left_text": "A discount warehouse cutting margins to the bone to beat rivals.",
-                "right_label": "WHAT'S ACTUALLY HAPPENING",
-                "right_text": "A subscription club using near-cost goods to lock in 90%+ annual renewals.",
-                "alt_text": "Comparison between surface discount retail perception and subscription retention reality.",
-            },
-            {
-                "layout": "framework",
-                "theme": "light",
-                "headline": "Three signals of an incentive moat.",
-                "points": [
-                    {"title": "Upfront cash flow", "detail": "Customers finance working capital before consumption."},
-                    {"title": "Capped markups", "detail": "Public price ceilings build trust faster than any ad campaign."},
-                    {"title": "Sunk-cost pull", "detail": "Once a fee is paid, switching feels like losing money."},
+                "headline": "Follow the *renewal*, not the shelf.",
+                "rows": [
+                    {"value": "72%", "label": "Profit from fees", "detail": "Collected upfront every year."},
+                    {"value": "93%", "label": "Annual renewal", "detail": "Locked in by capped markups."},
                 ],
-                "alt_text": "Three-point framework listing upfront cash flow, capped markups, and sunk-cost pull.",
+                "alt_text": "Statistic slide showing 72 percent of operating profit comes from upfront membership fees with 93 percent renewal.",
             },
             {
-                "layout": "takeaway",
+                "layout": "step_pill",
+                "theme": "dark",
+                "badge": "STEP 01 · FLOAT",
+                "headline": "Upfront cash funds the *whole* business.",
+                "body": "Recurring fees arrive before inventory is even sold. Near-cost goods exist purely to keep renewals high.",
+                "alt_text": "Step 01 slide explaining how upfront membership cash finances working capital.",
+            },
+            {
+                "layout": "contrast_split",
+                "theme": "light",
+                "headline": "Two very *different* games.",
+                "left_label": "SURFACE STORY",
+                "left_text": "A discount warehouse cutting margins to beat rivals.",
+                "right_label": "ACTUAL MECHANIC",
+                "right_text": "A subscription club using cheap goods to drive renewals.",
+                "alt_text": "Comparison between discount retail perception and subscription retention reality.",
+            },
+            {
+                "layout": "lime_card",
+                "theme": "dark",
+                "badge": "3 SIGNALS",
+                "headline": "Spot an incentive moat.",
+                "points": [
+                    {"title": "Upfront cash", "detail": "Customers finance inventory first."},
+                    {"title": "Capped markups", "detail": "Price ceilings build instant trust."},
+                    {"title": "Sunk-cost pull", "detail": "Paid fees discourage switching."},
+                ],
+                "alt_text": "Volt Lime card listing three signals of an incentive moat: upfront cash, capped markups, and sunk-cost pull.",
+            },
+            {
+                "layout": "cta_close",
                 "theme": "dark",
                 "eyebrow": "THE MENTAL MODEL",
                 "headline": "Follow the *renewal*, not the receipt.",
-                "body": "Whenever a famous business sells something absurdly cheap, look one layer up for the recurring tollbooth.",
-                "cta": "Save this for the next time a 'too cheap' business model makes you wonder how they survive.",
+                "body": "When a product looks absurdly cheap, look one layer up for the tollbooth.",
+                "cta_button": "Save this · Follow @chalshubham",
                 "alt_text": "Closing takeaway slide: Follow the renewal, not the receipt.",
             },
         ],
@@ -348,7 +358,7 @@ class PipelineTests(unittest.TestCase):
         rc, out = self._run_qm("add-draft", str(spec1_path))
         self.assertEqual(rc, 0)
         self.assertEqual(out["status"], "draft")
-        self.assertEqual(out["slide_count"], 5)
+        self.assertEqual(out["slide_count"], 6)
 
         # Verify every rendered JPEG is exact 1080x1350 baseline RGB JPEG
         for rel in out["slides"]:

@@ -25,6 +25,11 @@
     "width": 1080,
     "height": 1350,
     "jpeg_quality": 94,
+    "safe_margin_x": 70,
+    "safe_margin_y": 90,
+    "cover_headline_min_words": 5,
+    "cover_headline_max_words": 10,
+    "body_max_words": 40,
     "chrome_executable": "/usr/bin/google-chrome"
   }
 }

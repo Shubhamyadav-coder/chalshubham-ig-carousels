@@ -8,140 +8,159 @@
       "topic": "Why unlimited subscriptions rely on non-users and why AI broke flat-rate pricing",
       "topic_slug": "unlimited-subscriptions-breakage-ai-pricing",
       "pillar": "Business Mechanics",
-      "hook": "Why \"unlimited\" plans only work when you don't use them.",
-      "hook_hash": "49063a8c08838b54a6b18b87f8c18dd2185511298d4240ec36bd25f5be30d3ed",
-      "caption": "Next time you see an \"unlimited\" subscription, check who is subsidizing whom.\n\nPlanet Fitness just passed 3,000 clubs and 21.5 million members—roughly 7,200 members per club for spaces built to hold a few hundred people at a time. The $15 price works because of breakage: the gap between the person we imagine we'll be at signup and the person who actually shows up in week four.\n\nClassic behavioral econ (DellaVigna & Malmendier's study of 7,752 gym members) showed people on monthly plans paid $17+ per visit even when $10 passes sat right next to them—and waited over two months after their last visit to cancel.\n\nSoftware borrowed that flat-rate playbook for fifteen years because marginal compute cost was basically zero. AI broke the equation overnight: when every agent run costs real GPU cycles, power users stop being evangelists and start being negative-margin accounts.\n\nWhich subscription are you currently paying for your \"future self\" to use?",
+      "hook": "Why \"unlimited\" plans need you not to use them.",
+      "hook_hash": "2171e4048fceb60c3ff8f6852f0540acb3671cbe5bf3479c2e21632780bb9648",
+      "caption": "Next time you see an \"unlimited\" subscription, check who is subsidizing whom.\n\nPlanet Fitness just crossed 3,000 clubs and 21.5 million members—roughly 7,200 members per club for spaces built to hold ~300 people at a time. The $15 price works because of breakage: the gap between the person we imagine at signup and the person who shows up in week four.\n\nIn a landmark 3-year study of 7,752 gym members, economists DellaVigna & Malmendier found monthly members paid $17+ per visit despite $10 day passes—and waited 2.3 months after their last workout to cancel.\n\nSoftware ran that exact flat-rate playbook for 15 years because marginal server cost was near zero. AI flipped the math overnight: when every agent loop burns real GPU compute, your heaviest users become your least profitable customers.\n\nWhich subscription are you still paying for your \"future self\" to use?",
       "hashtags": [
         "#businessmechanics",
         "#behavioraleconomics",
         "#startupstrategy",
         "#pricingpsychology"
       ],
-      "caption_hash": "209e8fefa168dd74e1b0d9821b09c6deaf9754d5a7cfc4a534e4d839b879abe9",
+      "caption_hash": "b41d3b211f48f5cd8a18b69aebab3a4955d25f23ea41b1ec4746688cf5fa3bd6",
       "slides": [
         {
-          "layout": "cover",
+          "layout": "cover_hook",
           "theme": "dark",
           "kicker": "BUSINESS MECHANICS",
-          "headline": "Why \"unlimited\" plans only work when you *don't* use them.",
-          "subtitle": "From 7,200-member gyms to $20 AI tools—the hidden math of breakage.",
-          "alt_text": "Minimalist dark editorial cover reading: Why unlimited plans only work when you don't use them. From 7,200-member gyms to $20 AI tools—the hidden math of breakage.",
+          "image_path": "assets/2026-w52-01-unlimited-breakage-ai/sources/cover_anchor.jpg",
+          "headline": "Why \"unlimited\" plans need you *not* to use them.",
+          "subtitle": "From 7,200-member gyms to $20 AI—how breakage works.",
+          "alt_text": "Dark minimalist cover featuring a slightly open black doorway glowing with acid-lime light and headline: Why unlimited plans need you not to use them.",
           "index": 1,
           "local_path": "assets/2026-w52-01-unlimited-breakage-ai/slide_01.jpg",
           "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_01.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 127410
+          "bytes": 164126
         },
         {
-          "layout": "stat",
+          "layout": "stat_row",
           "theme": "light",
-          "kicker": "THE GYM BLUEPRINT",
-          "stat_value": "7,200",
-          "stat_label": "MEMBERS PER CLUB THAT FITS ~300 PEOPLE",
-          "headline": "Overselling isn't an accident. It's the margin.",
-          "body": "Planet Fitness crossed 21.5 million members across 3,000 clubs—roughly 7,200 members per gym.\n\nIf even 10% showed up on Monday evening, the doors would lock. Low prices only survive because most people stay home.",
-          "alt_text": "Statistic slide highlighting 7,200 members per Planet Fitness club designed for roughly 300 people at once, explaining how low gym prices depend on low attendance.",
+          "kicker": "THE GYM NUMBERS",
+          "headline": "Overselling isn't an accident. It's the *margin.*",
+          "rows": [
+            {
+              "value": "7,200",
+              "label": "Members per club",
+              "detail": "In gyms built for ~300 people."
+            },
+            {
+              "value": "$17+",
+              "label": "Paid per visit",
+              "detail": "Monthly plans beat $10 day passes."
+            },
+            {
+              "value": "2.3 mo",
+              "label": "Cancellation lag",
+              "detail": "Billed after their final workout."
+            }
+          ],
+          "note": "DellaVigna & Malmendier (7,752 members)",
+          "alt_text": "Light slide listing three statistics: 7,200 members per Planet Fitness club built for 300 people, $17+ paid per visit on monthly plans vs $10 passes, and a 2.3 month average cancellation delay.",
           "index": 2,
           "local_path": "assets/2026-w52-01-unlimited-breakage-ai/slide_02.jpg",
           "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_02.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 185675
+          "bytes": 176681
         },
         {
-          "layout": "thesis",
-          "theme": "light",
+          "layout": "step_pill",
+          "theme": "dark",
           "kicker": "BEHAVIORAL ECONOMICS",
+          "badge": "STEP 01 · BREAKAGE",
           "headline": "You aren't buying workouts. You're buying an _aspirational_ self.",
-          "body": "Economists DellaVigna & Malmendier tracked 7,752 gym members over three years. People on $70+ monthly plans went **4.3 times a month**—paying **$17+ per visit** instead of buying a $10 pass.\n\nAfter their last workout, members still waited **2.3 months** on average to cancel.",
-          "callout": "Flat-rate plans monetize two human bugs at once: optimism at signup, inertia at cancellation.",
-          "alt_text": "Behavioral economics slide citing DellaVigna and Malmendier's study of 7,752 gym members who paid over $17 per visit on monthly plans versus $10 day passes and delayed cancelling for 2.3 months.",
+          "body": "Flat-rate subscriptions monetize two human bugs at once: optimism at signup and inertia at cancellation. Quiet casual buyers subsidize the rare regulars.",
+          "callout": "The $15 price survives only because most members stay home.",
+          "alt_text": "Dark slide with frosted Step 01 Breakage pill explaining how flat-rate subscriptions monetize optimism at signup and inertia at cancellation.",
           "index": 3,
           "local_path": "assets/2026-w52-01-unlimited-breakage-ai/slide_03.jpg",
           "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_03.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 245917
+          "bytes": 218878
         },
         {
-          "layout": "contrast",
+          "layout": "visual_metaphor",
           "theme": "light",
-          "kicker": "THE SAAS SHIFT",
-          "headline": "Software copied the trick—until *AI* broke it.",
-          "left_label": "TRADITIONAL SAAS",
-          "left_text": "Serving one extra click in Slack, Notion, or Netflix costs fractions of a cent. Heavy users rarely threaten gross margin.",
-          "right_label": "AI SUBSCRIPTIONS",
-          "right_text": "Every long prompt, image, or coding agent burns real GPU compute. A $20/month power user can easily cost $200+ to serve.",
-          "callout": "For the first time in software, your most loyal users became your least profitable customers.",
-          "alt_text": "Comparison slide contrasting traditional SaaS near-zero marginal cost with AI subscriptions where heavy GPU inference makes power users unprofitable on flat-rate plans.",
+          "kicker": "THE AI SHIFT",
+          "image_path": "assets/2026-w52-01-unlimited-breakage-ai/sources/metaphor_ai_compute.jpg",
+          "ribbon": "THE MARGIN INVERSION",
+          "headline": "Then *AI* broke the flat-rate trick.",
+          "body": "When every agent prompt burns real GPU compute, a $20/month power user can cost $200+ to serve. Your best customers become negative-margin accounts.",
+          "alt_text": "Minimalist studio metaphor of a black balance scale tipping sharply under glowing acid-lime GPU blocks outweighing a single coin, explaining why AI power users invert flat-rate margins.",
           "index": 4,
           "local_path": "assets/2026-w52-01-unlimited-breakage-ai/slide_04.jpg",
           "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_04.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 206235
+          "bytes": 204551
         },
         {
-          "layout": "thesis",
-          "theme": "light",
+          "layout": "contrast_split",
+          "theme": "dark",
           "kicker": "STARTUP INCENTIVES",
-          "headline": "Why \"unlimited\" quietly *vanished* from AI pricing.",
-          "body": "Early AI startups shipped flat $20 plans to build habit and lock in market share fast—absorbing heavy compute losses as customer acquisition spend.\n\nOnce usage shifted from short chats to autonomous agents, flat pricing turned into an uncapped liability.",
-          "callout": "Read the pricing page, not the keynote: usage caps, credit buckets, and $200 Pro tiers are how AI firms survive their own best users.",
-          "alt_text": "Editorial slide explaining why AI startups moved away from flat-rate unlimited plans toward usage limits, credits, and higher Pro tiers as agent compute costs rose.",
+          "headline": "Two eras of *software* economics.",
+          "left_label": "CLASSIC SAAS · NEAR-ZERO MARGINAL COST",
+          "left_text": "Extra clicks in Slack or Notion cost fractions of a cent. Heavy users protect margin.",
+          "right_label": "AI SUBSCRIPTIONS · REAL COMPUTE COST",
+          "right_text": "AI agents burn GPUs nonstop. Flat $20 plans become uncapped liabilities—so usage caps return.",
+          "alt_text": "Dark contrast slide comparing classic SaaS near-zero marginal cost against AI subscriptions where nonstop GPU usage forces usage caps and Pro tiers.",
           "index": 5,
           "local_path": "assets/2026-w52-01-unlimited-breakage-ai/slide_05.jpg",
           "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_05.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 228763
+          "bytes": 186422
         },
         {
-          "layout": "framework",
-          "theme": "light",
+          "layout": "lime_card",
+          "theme": "dark",
           "kicker": "HOW TO SPOT IT",
-          "headline": "Three ways to read any \"unlimited\" price tag.",
+          "badge": "3-POINT FILTER",
+          "headline": "Decode any \"unlimited\" price tag.",
           "points": [
             {
               "title": "Check marginal cost",
-              "detail": "If each extra use costs the company real money, \"unlimited\" always hides a ceiling."
+              "detail": "Real cost per use means a hidden ceiling exists."
             },
             {
               "title": "Find the subsidizer",
-              "detail": "Cheap tiers survive when quiet casual buyers overpay to fund the top 10% power users."
+              "detail": "Cheap tiers rely on quiet buyers funding heavy users."
             },
             {
               "title": "Measure exit friction",
-              "detail": "The harder a plan is to cancel, the more its profit relies on people forgetting it exists."
+              "detail": "Harder cancellation means profit depends on forgetting."
             }
           ],
-          "alt_text": "Three-point framework for decoding unlimited pricing: check marginal cost, find the subsidizer, and measure exit friction.",
+          "alt_text": "High-contrast Volt Lime card on dark background listing three ways to evaluate unlimited offers: check marginal cost, find the subsidizer, and measure exit friction.",
           "index": 6,
           "local_path": "assets/2026-w52-01-unlimited-breakage-ai/slide_06.jpg",
           "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_06.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 185722
+          "bytes": 183878
         },
         {
-          "layout": "takeaway",
+          "layout": "cta_close",
           "theme": "dark",
           "kicker": "THE TAKEAWAY",
-          "eyebrow": "MENTAL MODEL",
-          "headline": "Before you cheer a *flat* price, ask who is paying for it.",
-          "body": "In gyms, it's the member who never walks in. In classic SaaS, it's near-zero server cost. In AI, it's venture capital—until the billing page catches up.",
-          "cta": "Save this for the next \"$15 unlimited\" offer that feels too generous. Share it with a founder pricing a product.",
-          "alt_text": "Dark closing takeaway slide reading: Before you cheer a flat price, ask who is paying for it—absent gym members, near-zero SaaS cost, or venture capital in AI.",
+          "eyebrow": "THE MENTAL MODEL",
+          "headline": "Before cheering a *flat* price, ask who is paying.",
+          "body": "In gyms, absent members. In SaaS, near-zero server cost. In AI, venture capital—until billing catches up.",
+          "cta_button": "Save this · Follow @chalshubham",
+          "cta_sub": "Daily breakdowns on business mechanics, psychology & AI.",
+          "alt_text": "Dark closing summary slide reading: Before cheering a flat price, ask who is paying—with a Volt Lime button reading Save this, Follow @chalshubham.",
           "index": 7,
           "local_path": "assets/2026-w52-01-unlimited-breakage-ai/slide_07.jpg",
           "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_07.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 169176
+          "bytes": 171031
         }
       ],
-      "created_at": "2026-12-20T06:50:59.311334+00:00",
+      "created_at": "2026-12-20T11:18:13.815650+00:00",
       "approved_at": null,
       "published_at": null,
       "container_id": null,
