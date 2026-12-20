@@ -1,0 +1,30 @@
+{
+  "handle": "@chalshubham",
+  "api_host": "graph.facebook.com",
+  "api_version": "v27.0",
+  "ig_user_id": "17841438932461985",
+  "timezone": "Asia/Kolkata",
+  "github": {
+    "owner": "Shubhamyadav-coder",
+    "repo": "chalshubham-ig-carousels",
+    "branch": "main"
+  },
+  "publishing": {
+    "max_carousels_per_run": 1,
+    "min_hours_between_posts": 18,
+    "min_hashtags": 3,
+    "max_hashtags": 5,
+    "max_caption_length": 2200,
+    "check_media_url_before_publish": true,
+    "container_retry_attempts": 3,
+    "container_retry_backoff_seconds": [5, 15, 30],
+    "poll_interval_seconds": 10,
+    "poll_timeout_seconds": 300
+  },
+  "rendering": {
+    "width": 1080,
+    "height": 1350,
+    "jpeg_quality": 94,
+    "chrome_executable": "/usr/bin/google-chrome"
+  }
+}
