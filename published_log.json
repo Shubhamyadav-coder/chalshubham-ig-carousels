@@ -1,4 +1,28 @@
 {
   "version": 1,
-  "entries": []
+  "entries": [
+    {
+      "id": "2026-w52-01-unlimited-breakage-ai",
+      "batch_id": "2026-w52",
+      "topic": "Why unlimited subscriptions rely on non-users and why AI broke flat-rate pricing",
+      "topic_slug": "unlimited-subscriptions-breakage-ai-pricing",
+      "pillar": "Business Mechanics",
+      "hook": "Why \"unlimited\" plans need you not to use them.",
+      "hook_hash": "2171e4048fceb60c3ff8f6852f0540acb3671cbe5bf3479c2e21632780bb9648",
+      "caption_hash": "b41d3b211f48f5cd8a18b69aebab3a4955d25f23ea41b1ec4746688cf5fa3bd6",
+      "media_hash": "31d521609b8aad16a748ef34b506536d9a9baaf9e021dff004a1208e87fe534c",
+      "slide_urls": [
+        "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_01.jpg",
+        "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_02.jpg",
+        "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_03.jpg",
+        "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_04.jpg",
+        "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_05.jpg",
+        "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_06.jpg",
+        "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w52-01-unlimited-breakage-ai/slide_07.jpg"
+      ],
+      "published_media_id": "18142013405508705",
+      "permalink": "https://www.instagram.com/p/DhNf-uAE0K6/",
+      "published_at": "2026-12-21T12:40:37.177171+00:00"
+    }
+  ]
 }
