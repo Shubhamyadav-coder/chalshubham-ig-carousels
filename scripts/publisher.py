@@ -116,6 +116,43 @@ def parse_iso_datetime(value: str | None) -> datetime | None:
         return None
 
 
+def check_raw_github_via_gh_api(url: str) -> list[str] | None:
+    """
+    When raw.githubusercontent.com is outside the local VM DNS allowlist during
+    unattended scheduled runs, verify the slide file exists on GitHub via the
+    sanctioned `gh api` plugin (api.github.com). Returns [] if valid, [errors]
+    if missing/invalid, or None if URL is not a raw.githubusercontent.com URL.
+    """
+    parsed = urllib.parse.urlparse(url)
+    if parsed.hostname != "raw.githubusercontent.com":
+        return None
+    parts = [urllib.parse.unquote(p) for p in parsed.path.lstrip("/").split("/", 3)]
+    if len(parts) < 4:
+        return [f"Malformed raw.githubusercontent.com URL: {url}"]
+    owner, repo, branch, rel_path = parts
+    if not rel_path.lower().endswith((".jpg", ".jpeg")):
+        return [f"Slide file on GitHub is not a JPEG: {url}"]
+    endpoint = f"repos/{owner}/{repo}/contents/{urllib.parse.quote(rel_path, safe='/')}?ref={urllib.parse.quote(branch)}"
+    try:
+        proc = subprocess.run(
+            ["gh", "api", endpoint, "--jq", "{size, type}"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return [f"Could not verify slide on GitHub API ({exc}): {url}"]
+    if proc.returncode != 0:
+        return [f"Slide not found on GitHub ({branch}): {url} ({proc.stderr.strip()[:160]})"]
+    try:
+        meta = json.loads(proc.stdout.strip() or "{}")
+    except json.JSONDecodeError:
+        return [f"Unexpected GitHub API response verifying slide: {url}"]
+    if meta.get("type") != "file" or int(meta.get("size") or 0) <= 0:
+        return [f"GitHub slide path is not a non-empty file: {url}"]
+    return []
+
+
 def check_slide_url(url: str, timeout: int = 15) -> list[str]:
     """Verify public HTTPS JPEG reachability before asking Meta to fetch it."""
     parsed = urllib.parse.urlparse(url)
@@ -144,6 +181,9 @@ def check_slide_url(url: str, timeout: int = 15) -> list[str]:
                 continue
             return [f"Slide URL returned HTTP {exc.code}: {url}"]
         except urllib.error.URLError as exc:
+            gh_fallback = check_raw_github_via_gh_api(url)
+            if gh_fallback is not None:
+                return gh_fallback
             return [f"Slide URL unreachable ({exc.reason}): {url}"]
         except TimeoutError:
             return [f"Slide URL timed out: {url}"]

@@ -285,7 +285,7 @@ def build_carousel_entry(
     combined_caption = full_caption_text(spec)
     topic_slug = spec.get("topic_slug") or slugify(spec["topic"])
 
-    return {
+    entry: dict[str, Any] = {
         "id": carousel_id,
         "batch_id": spec.get("batch_id") or datetime.now(timezone.utc).strftime("%Y-w%W"),
         "status": "approved" if approve else "draft",
@@ -306,6 +306,10 @@ def build_carousel_entry(
         "permalink": None,
         "last_error": None,
     }
+    for opt_key in ("scheduled_date", "scheduled_time_ist", "mechanism", "target_slide_count"):
+        if spec.get(opt_key) is not None:
+            entry[opt_key] = spec[opt_key]
+    return entry
 
 
 def cmd_add_draft(args: argparse.Namespace) -> int:
@@ -323,11 +327,20 @@ def cmd_add_draft(args: argparse.Namespace) -> int:
         print(json.dumps({"ok": False, "errors": [f"Carousel id '{spec.get('id')}' already exists. Use --replace to overwrite draft."]}, indent=2))
         return 1
 
+    existing_stub: dict[str, Any] | None = None
     if args.replace:
         for c in queue_data.get("carousels") or []:
-            if c.get("id") == spec.get("id") and c.get("status") == "published":
-                print(json.dumps({"ok": False, "errors": [f"Cannot replace already published carousel '{spec.get('id')}'."]}, indent=2))
-                return 1
+            if c.get("id") == spec.get("id"):
+                if c.get("status") == "published":
+                    print(json.dumps({"ok": False, "errors": [f"Cannot replace already published carousel '{spec.get('id')}'."]}, indent=2))
+                    return 1
+                existing_stub = c
+                break
+
+    if existing_stub:
+        for carry_key in ("batch_id", "scheduled_date", "scheduled_time_ist", "mechanism", "target_slide_count"):
+            if spec.get(carry_key) is None and existing_stub.get(carry_key) is not None:
+                spec[carry_key] = existing_stub[carry_key]
 
     errors = validate_carousel_spec(
         spec,
@@ -418,6 +431,7 @@ def cmd_approve(args: argparse.Namespace) -> int:
     now_iso = datetime.now(timezone.utc).isoformat()
 
     approved_ids: list[str] = []
+    skipped_unrendered: list[str] = []
     target_ids = set(args.ids or [])
 
     for c in carousels:
@@ -426,16 +440,24 @@ def cmd_approve(args: argparse.Namespace) -> int:
         if not (match_id or match_batch):
             continue
         if c.get("status") == "draft":
+            if len(c.get("slides") or []) < 2:
+                skipped_unrendered.append(str(c.get("id")))
+                continue
             c["status"] = "approved"
             c["approved_at"] = now_iso
             approved_ids.append(c["id"])
 
     if not approved_ids:
-        print(json.dumps({"ok": False, "error": "No matching draft carousels found to approve."}, indent=2))
+        err = (
+            f"Refused to approve unrendered draft(s): {', '.join(skipped_unrendered)}. Render slides first."
+            if skipped_unrendered
+            else "No matching rendered draft carousels found to approve."
+        )
+        print(json.dumps({"ok": False, "error": err, "skipped_unrendered": skipped_unrendered}, indent=2))
         return 1
 
     save_json_atomic(queue_path, queue_data)
-    print(json.dumps({"ok": True, "approved": approved_ids}, indent=2))
+    print(json.dumps({"ok": True, "approved": approved_ids, "skipped_unrendered": skipped_unrendered}, indent=2))
     return 0
 
 
@@ -462,6 +484,17 @@ def cmd_promote(args: argparse.Namespace) -> int:
                     {
                         "ok": False,
                         "error": f"Carousel '{args.id}' is still a draft. Pass --approve to approve and move to front.",
+                    },
+                    indent=2,
+                )
+            )
+            return 1
+        if len(item.get("slides") or []) < 2:
+            print(
+                json.dumps(
+                    {
+                        "ok": False,
+                        "error": f"Carousel '{args.id}' has no rendered slides yet. Render it before approving.",
                     },
                     indent=2,
                 )
@@ -532,17 +565,24 @@ def cmd_status(args: argparse.Namespace) -> int:
         return {
             "id": c.get("id"),
             "batch_id": c.get("batch_id"),
+            "scheduled_date": c.get("scheduled_date"),
             "pillar": c.get("pillar"),
             "topic": c.get("topic"),
             "hook": c.get("hook"),
             "slides": len(c.get("slides") or []),
+            "target_slide_count": c.get("target_slide_count"),
             "status": c.get("status"),
             "permalink": c.get("permalink"),
             "last_error": c.get("last_error"),
         }
 
     approved = [brief(c) for c in carousels if c.get("status") == "approved"]
-    drafts = [brief(c) for c in carousels if c.get("status") == "draft"]
+    drafts_rendered = [
+        brief(c) for c in carousels if c.get("status") == "draft" and len(c.get("slides") or []) >= 2
+    ]
+    drafts_planned = [
+        brief(c) for c in carousels if c.get("status") == "draft" and len(c.get("slides") or []) < 2
+    ]
     published = [brief(c) for c in carousels if c.get("status") == "published"]
     attention = [
         brief(c)
@@ -554,7 +594,9 @@ def cmd_status(args: argparse.Namespace) -> int:
         json.dumps(
             {
                 "approved_in_order": approved,
-                "drafts_awaiting_review": drafts,
+                "drafts_awaiting_review": drafts_rendered,
+                "unrendered_planned_drafts": len(drafts_planned),
+                "unrendered_batches": sorted({c["batch_id"] for c in drafts_planned if c.get("batch_id")}),
                 "published_in_queue": len(published),
                 "published_log_total": len(log_data.get("entries") or []),
                 "attention_needed": attention,

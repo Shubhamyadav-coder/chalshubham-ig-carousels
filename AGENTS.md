@@ -5,7 +5,7 @@
 ## 1. Account & Niche
 - **Handle:** `@chalshubham` (Instagram Professional Account ID `17841438932461985`)
 - **Pillars:** Business mechanics, behavioral economics, psychology, tech/AI, startup incentives, and how the world actually works.
-- **Voice:** Sharp curiosity/contrarian hooks, concrete real-world examples and verified numbers, high save/share utility, zero fluff, zero generic "AI-polished" filler or emoji clutter.
+- **Voice:** Use natural, sharp Hinglish or crisp editorial English—sharp curiosity/contrarian hooks, relatable Indian examples (DMart, UPI/PhonePe/GPay, Blinkit/Zepto, Zomato/Swiggy, PVR INOX, CRED, Jio) alongside global benchmarks, verified real-world numbers/facts (always fact-check via web search before drafting), high save/share utility, zero fluff, zero generic "AI-polished" filler or emoji clutter.
 
 ## 2. Hard Publishing Safety Rules (Non-Negotiable)
 1. **Official Meta Instagram Graph API only** (`graph.facebook.com/v27.0` with `Authorization: Bearer $INSTAGRAM_ACCESS_TOKEN`). Never use browser automation, scraping, or automated likes/comments/follows/DMs.
