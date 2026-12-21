@@ -86,3 +86,33 @@ Instagram's 3:4 profile grid trims **~34px off each side** of a `1080×1350` (4:
   - Minimalist, studio-lit sculptural object or architectural metaphor in matte charcoal/monochrome with a single subtle electric acid-lime (`#CCFF00`) light or element.
   - **ZERO embedded text, letters, numbers, UI chrome, or watermarks** inside generated images (all typography is rendered cleanly in HTML/CSS).
   - Aspect ratio `3:2` or `16:9` for framed top-half visual slides, or `1:1` subtle dark backdrop anchor for covers.
+
+---
+
+## 7. Version 2 Story-First Editorial Fable Standard (`pine_fable_zine_v2` — Approved Active Direction)
+
+Effective starting **`2026-w53`**, `@chalshubham` pivots away from repetitive boxed card templates to **story-first illustrated fables** that a 10-year-old grasps in seconds while preserving full technical depth.
+
+### Visual DNA (Synthesized from `references/`)
+- **Palette:** Deep Pine `#122B24`, Off-White Graph Paper `#F7F8F5`, Acid-Lime `#C8E64C`, Muted Sage Gray `#8F9C94`.
+- **Typography:**
+  - Headlines & narrative prose: `'EB Garamond', 'IBM Plex Serif', Georgia, serif` (bold display + italic *New Yorker* cartoon captions).
+  - Structural punchlines & stickers: `'Inter Display', 'Inter', sans-serif`.
+  - Margin callouts, arrows & circles: `'DkgHandwriting', 'Comic Neue', cursive` + hand-drawn SVG arrows/ovals.
+  - Footer lockup (`@chalshubham` · `01 / 08`): `'DM Mono', monospace`.
+- **Reference Mechanics (Never Repeat the Same Layout Twice in a Deck):**
+  - Graph-paper notebook cover + bold serif + `#C8E64C` marker sweep + `Swipe →` + tilted cutout card (`@growwithcolby` `6bb3174f` / `cde678cc`).
+  - Framed *New Yorker* cartoon panel with italic quote caption (`f028024f`).
+  - Full-bleed atmospheric dark editorial zine with hand-circled keyword & margin arrow (`1000114048`).
+  - Jagged torn-paper vertical contrast split (`1000113925`).
+  - Annotated map/scene with handwritten margin callout chips.
+  - Floating cutout sticker/receipt/object collage (`cde678cc`).
+  - Hand-circled technical concept reveal on Deep Pine (`1000114048`).
+
+### Mandatory 8-Slide Structure & Production Discipline
+- **Slides 1–5:** Pure visual story/fable (zero textbook jargon; concrete characters, stakes, and twists).
+- **Slide 6:** Clean transition to the real-world Indian/global mechanism (DMart, Amazon, UPI, ₹4,000 → ₹1,999, printers, Seoul highway, etc.).
+- **Slide 7:** Technical concept reveal + razor-sharp takeaway closer.
+- **Slide 8 (Mandatory CTA):** Dedicated Version 2 graph-paper editorial CTA with 4 tactile cutout action cards (**Like**, **Save**, contextual **Share**, and **Follow `@chalshubham`**).
+- **No AI-Slop Rush Rule:** Build, illustrate, and visually inspect **one carousel at a time**. Never force batch output with recycled templates or placeholder graphics when image generation is rate-limited.
+

@@ -1,0 +1,428 @@
+{
+  "week": "2026-w53",
+  "style_pack": "pine_fable_zine_v2",
+  "palette": {
+    "deep_pine": "#122B24",
+    "off_white_graph": "#F7F8F5",
+    "acid_lime": "#C8E64C",
+    "sage_gray": "#8F9C94"
+  },
+  "slide_count": 8,
+  "cta_slide_rule": "Every carousel ends with Slide 8: a bespoke Version 2 editorial CTA featuring Like, Save, Share (contextual to the fable), and Follow @chalshubham.",
+  "production_rule": "Build one carousel at a time with bespoke illustrations and full visual QA. Never rush or force batch output.",
+  "carousels": [
+    {
+      "day": 1,
+      "id": "2026-w53-01-negative-working-capital",
+      "scheduled_date": "2026-12-28",
+      "pillar": "Business Mechanics",
+      "core_feeling": "Silent disbelief at how power actually works",
+      "cta_kicker": "next time you walk into DMart or Amazon...",
+      "cta_share_copy": "Send to a friend who thinks retail is just selling.",
+      "slides": [
+        {
+          "slide": 1,
+          "role": "The Hook",
+          "copy": "One monkey owns zero trees.\nZero land. Zero savings.\nYet he just built the biggest banana empire in the jungle.\nUsing your coins.",
+          "visual": "Deep Pine (#122B24) canvas. A calm, understated monkey standing beside an empty wooden crate, a single glowing #C8E64C coin balanced effortlessly on his fingertip."
+        },
+        {
+          "slide": 2,
+          "role": "The Deal",
+          "copy": "Every morning, he shakes the farmer monkey's hand:\n\"Give me your freshest bananas. I'll pay you next season.\"\nThe farmer beams. Guaranteed buyer. Easy deal.",
+          "visual": "Off-White (#F7F8F5) canvas. The farmer monkey happily pushing a heavy cart of bananas across the frame while the stall monkey hands him a tiny paper IOU slip."
+        },
+        {
+          "slide": 3,
+          "role": "The Flip",
+          "copy": "Before sunset, the whole jungle lines up at his stall.\nHungry monkeys toss shiny coins into his jar.\nThe cart is stripped bare before the sky even turns dark.",
+          "visual": "Silhouetted line of monkeys reaching forward; #C8E64C coins pouring into a glass jar on the counter as the last banana disappears."
+        },
+        {
+          "slide": 4,
+          "role": "The Twist",
+          "copy": "Now freeze the frame and look at both hands.\nThe farmer monkey is holding a promise.\nThe stall monkey is holding a mountain of cash.\nHe still hasn't spent a single coin of his own.",
+          "visual": "Split-frame composition. Left side (muted Sage Gray): farmer monkey staring at a wrinkled paper IOU. Right side (Deep Pine + #C8E64C): stall monkey leaning back beside a towering stack of glowing coins."
+        },
+        {
+          "slide": 5,
+          "role": "The Engine",
+          "copy": "Does he sit around waiting to pay the farmer back?\nNever.\nHe uses today's cash to build three new stalls tomorrow—\nturning the entire jungle into his interest-free bank.",
+          "visual": "Overhead minimalist map view: glowing #C8E64C arrows branching out from one stall into three, then six identical stalls across the canopy."
+        },
+        {
+          "slide": 6,
+          "role": "The Real World",
+          "copy": "Walk into DMart, order on Amazon, or tap a quick-commerce app.\nYour payment hits their account tonight.\nThe brand that made your snacks waits weeks to see a rupee.\nThey don't borrow from banks to expand—they expand on your checkout line.",
+          "visual": "Clean editorial transition—the monkey's wooden stall morphs into a sleek supermarket barcode scanner glowing #C8E64C."
+        },
+        {
+          "slide": 7,
+          "role": "The Closer",
+          "copy": "It's called Negative Working Capital.\nAmateurs think retail is about selling things.\nGiants know it's about holding everyone else's money—without paying interest.",
+          "visual": "Deep Pine (#122B24) canvas. Bold editorial typography, a single empty banana peel sitting next to a golden vault door slightly cracked open."
+        },
+        {
+          "slide": 8,
+          "role": "The CTA",
+          "copy": "Like · Save · Share · Follow @chalshubham",
+          "visual": "Version 2 Off-White graph-paper editorial CTA with 4 tactile cutout stickers (Like, Save hero, contextual Share, Deep Pine Follow @chalshubham)."
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "id": "2026-w53-02-anchoring-mrp-discounts",
+      "scheduled_date": "2026-12-29",
+      "pillar": "Behavioral Economics",
+      "core_feeling": "Getting caught red-handed smiling at your own trap",
+      "cta_kicker": "next time a loud '50% OFF' tag makes your pulse jump...",
+      "cta_share_copy": "Send to the friend who always buys things 'on sale.'",
+      "slides": [
+        {
+          "slide": 1,
+          "role": "The Hook",
+          "copy": "Monkey walks into the market needing nothing.\nWalks out grinning like he just robbed the shopkeeper.\n\"Half price,\" he brags.\nHe has no idea who actually got robbed.",
+          "visual": "Off-White canvas. A smug monkey strutting away hugging a giant coconut he clearly can't even carry properly; in the far background, the shopkeeper monkey quietly smirking."
+        },
+        {
+          "slide": 2,
+          "role": "The Cold Shoulder",
+          "copy": "An hour earlier, the shopkeeper hung a plain tag on that same coconut:\n5 coins.\nEvery monkey walked right past.\n\"Too expensive,\" they muttered.",
+          "visual": "Lonely coconut on a wooden table with a plain charcoal tag (5). Monkeys walking past with bored, dismissive expressions."
+        },
+        {
+          "slide": 3,
+          "role": "The Sleight of Hand",
+          "copy": "The shopkeeper didn't lower the price.\nHe didn't make the coconut sweeter.\nHe just scribbled 10 coins in giant letters,\nslashed a dramatic line through it,\nand wrote 5 coins underneath.",
+          "visual": "Tight close-up of the shopkeeper's hand drawing a bold #C8E64C slash through 10 on the tag, leaving 5 untouched below."
+        },
+        {
+          "slide": 4,
+          "role": "The Stampede",
+          "copy": "The exact same monkey stops dead in his tracks.\nHis heart speeds up.\nHe doesn't see a 5-coin coconut anymore.\nHe sees 5 coins he's about to \"save.\"",
+          "visual": "Wide-eyed monkey lunging forward toward the tag, eyes reflecting the glowing #C8E64C slash while ignoring the coconut itself."
+        },
+        {
+          "slide": 5,
+          "role": "The Hijack",
+          "copy": "He snatches it before another monkey can.\nHe walks home proud—not because he needed it,\nbut because his brain mistook spending for winning.\nThat first number wasn't a price. It was a trapdoor.",
+          "visual": "Monkey standing proudly on a branch holding his \"win,\" while a giant subtle shadow of a fishing hook curls behind the price tag."
+        },
+        {
+          "slide": 6,
+          "role": "The Real World",
+          "copy": "That jacket online: ₹4,000 ₹1,999.\nThe crossed-out MRP was never meant to be paid.\nPsychologists call it Anchoring—plant a fake high number first,\nand any real price underneath feels like a steal.",
+          "visual": "Minimalist editorial shopping tag in Deep Pine (#122B24), with the crossed-out ₹4,000 fading into Sage Gray and ₹1,999 highlighted in #C8E64C."
+        },
+        {
+          "slide": 7,
+          "role": "The Closer",
+          "copy": "Next time a loud \"50% OFF\" tag makes your pulse jump,\ncover the crossed-out number with your thumb.\nIf the price left still stings…\nyou didn't find a deal. You found the bait.",
+          "visual": "Clean graphic of a minimalist thumb covering the top half of a price tag, leaving only the plain price exposed."
+        },
+        {
+          "slide": 8,
+          "role": "The CTA",
+          "copy": "Like · Save · Share · Follow @chalshubham",
+          "visual": "Version 2 Off-White graph-paper editorial CTA with 4 tactile cutout stickers (Like, Save hero, contextual Share, Deep Pine Follow @chalshubham)."
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "id": "2026-w53-03-zero-mdr-upi-funnel",
+      "scheduled_date": "2026-12-30",
+      "pillar": "Startup Incentives",
+      "core_feeling": "The slow chill of realizing why the free thing exists",
+      "cta_kicker": "next time an app fights to give you something free...",
+      "cta_share_copy": "Send to someone who wonders how UPI apps make money.",
+      "slides": [
+        {
+          "slide": 1,
+          "role": "The Hook",
+          "copy": "A monkey builds the finest bridge in the jungle.\nThen hangs a giant sign: \"FREE FOREVER.\"\nThe other monkeys laugh behind his back.\n\"What an idiot. How does he even eat?\"",
+          "visual": "Deep Pine canvas. A sleek minimalist rope bridge glowing with a #C8E64C \"FREE\" banner; two monkeys in the foreground pointing and laughing."
+        },
+        {
+          "slide": 2,
+          "role": "The Habit",
+          "copy": "Soon, every monkey crosses his bridge ten times a day.\nFor a berry. For a leaf. For a quick favour.\nNo toll. No friction.\nWithin a month, nobody remembers any other path.",
+          "visual": "Endless rhythmic stream of monkeys crossing effortlessly in both directions, eyes glued ahead on autopilot."
+        },
+        {
+          "slide": 3,
+          "role": "The Notebook",
+          "copy": "While the jungle thinks he's running a charity,\nthe bridge monkey sits quietly at the gate—watching.\nHe sees who crosses with full pockets,\nwho crosses broke, and who runs short every Friday.",
+          "visual": "High-contrast close-up: the bridge monkey seated calmly beside the exit post, tallying quiet glowing #C8E64C marks in a small notebook as silhouettes pass."
+        },
+        {
+          "slide": 4,
+          "role": "The Rainy Season",
+          "copy": "Then the monsoon hits.\nOne monkey needs an umbrella. Another needs a loan for his treehouse.\nWho's standing right in front of them—the one face they already trust?\nThe friendly monkey from the free bridge.",
+          "visual": "Diagonal editorial rain lines on Deep Pine. A shivering monkey looking up at the bridge monkey, who smoothly opens a bright #C8E64C umbrella with a price tag dangling from the handle."
+        },
+        {
+          "slide": 5,
+          "role": "The Real Business",
+          "copy": "He never needed a single coin from the crossing.\nThe bridge was never the business.\nThe bridge was how he moved into their muscle memory—\nso he'd stand first in line when real money moved.",
+          "visual": "Zoom-out diagram: the tiny free bridge leading directly into a massive glowing #C8E64C marketplace built right at the exit."
+        },
+        {
+          "slide": 6,
+          "role": "The Real World",
+          "copy": "Your ₹20 UPI chai earns the app ₹0.\nYou don't open your bank app ten times a day—you open your UPI app without thinking.\nThat daily reflex is the front door to loans, insurance, and credit\nthat pay for a million free scans.",
+          "visual": "Minimalist phone screen showing a ₹20 QR scan turning into a subtle funnel of icons (loan, insurance, credit) in #C8E64C."
+        },
+        {
+          "slide": 7,
+          "role": "The Closer",
+          "copy": "When a billion-dollar company fights to give you something for free,\nstop asking how they survive.\nWalk to the end of the bridge—and see what they built at the exit.",
+          "visual": "Deep Pine canvas. Crisp typography, a tiny bridge fading into the distance with one glowing #C8E64C doorway ahead."
+        },
+        {
+          "slide": 8,
+          "role": "The CTA",
+          "copy": "Like · Save · Share · Follow @chalshubham",
+          "visual": "Version 2 Off-White graph-paper editorial CTA with 4 tactile cutout stickers (Like, Save hero, contextual Share, Deep Pine Follow @chalshubham)."
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "id": "2026-w53-04-zeigarnik-open-loops",
+      "scheduled_date": "2026-12-31",
+      "pillar": "Psychology",
+      "core_feeling": "That haunting 2 AM itch you finally have a name for",
+      "cta_kicker": "before your brain drags 12 open tabs to bed tonight...",
+      "cta_share_copy": "Send to a friend who's mentally fried at 2 AM.",
+      "slides": [
+        {
+          "slide": 1,
+          "role": "The Hook",
+          "copy": "One monkey harvests a hundred mangoes and sleeps like a rock.\nAnother harvests ninety-nine—and drops one in the dark.\nHe stares at the canopy until sunrise.\nHis brain won't let him rest.",
+          "visual": "Split night scene on Deep Pine (#122B24). Left: monkey fast asleep beside a full basket. Right: wide-eyed monkey staring into pitch darkness where a single #C8E64C mango glows in the bushes."
+        },
+        {
+          "slide": 2,
+          "role": "The Glitch",
+          "copy": "It doesn't matter that his basket is overflowing.\nThe ninety-nine he finished?\nHis mind already filed them away and forgot them.\nThe one left undone? It's screaming at full volume.",
+          "visual": "The full basket rendered in faded, barely visible Sage Gray lines; the single dropped mango pulsing brightly in Electric Lime."
+        },
+        {
+          "slide": 3,
+          "role": "The Invisible Weight",
+          "copy": "By morning, he isn't tired from climbing trees.\nHe's exhausted from carrying one unfinished thought\nthat followed him into every branch, every meal, every silence.",
+          "visual": "Tired monkey walking down a branch dragging a comically tiny glowing thread tied to his ankle—yet hunched over as if pulling a boulder."
+        },
+        {
+          "slide": 4,
+          "role": "The Burnout Trap",
+          "copy": "Look around the rest of the jungle.\nHalf-built nests. Half-peeled fruit. Half-finished arguments.\nNone of the monkeys look busy—\nyet every single one of them is mentally fried.",
+          "visual": "Wide canopy shot of several monkeys sitting idle on branches, each with 4–5 tiny #C8E64C floating notification dots hovering over their heads."
+        },
+        {
+          "slide": 5,
+          "role": "The Discovery",
+          "copy": "Psychologist Bluma Zeigarnik noticed it in a café:\nwaiters remembered complex unpaid orders word-for-word,\nand forgot them the second the bill was paid.\nYour brain archives closed doors—and puts alarms on open ones.",
+          "visual": "Minimalist editorial sketch of two doors: one shut smoothly in muted charcoal, one cracked slightly open with bright #C8E64C light spilling through."
+        },
+        {
+          "slide": 6,
+          "role": "The Real World",
+          "copy": "That's why one unreplied text haunts you at 2 AM.\nWhy a cliffhanger ruins your sleep.\nWhy five \"almost done\" tasks drain more battery\nthan one massive project you actually finished.",
+          "visual": "Clean browser-tab visual metaphor: 12 half-open tabs stacked tightly at the top of a frame, draining a subtle battery bar down to red/lime."
+        },
+        {
+          "slide": 7,
+          "role": "The Closer",
+          "copy": "You don't even have to finish everything tonight to shut the alarm off.\nJust write down the exact next step—your brain finally believes the loop is handled.\nClarity isn't doing more. It's closing the loops.",
+          "visual": "Off-White canvas. A single crisp checkmark in #C8E64C inside a clean box; the monkey finally curled up asleep underneath."
+        },
+        {
+          "slide": 8,
+          "role": "The CTA",
+          "copy": "Like · Save · Share · Follow @chalshubham",
+          "visual": "Version 2 Off-White graph-paper editorial CTA with 4 tactile cutout stickers (Like, Save hero, contextual Share, Deep Pine Follow @chalshubham)."
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "id": "2026-w53-05-ai-data-moat-myth",
+      "scheduled_date": "2027-01-01",
+      "pillar": "Tech & AI Mechanics",
+      "core_feeling": "Watching an arrogant dinosaur realize the game already changed",
+      "cta_kicker": "next time an AI pitch deck brags about its 'data moat'...",
+      "cta_share_copy": "Send to a founder or builder thinking about AI moats.",
+      "slides": [
+        {
+          "slide": 1,
+          "role": "The Hook",
+          "copy": "An elder monkey guards a cave stacked with ten years of scrolls.\n\"Nobody can touch me,\" he laughs. \"Look at my pile.\"\nThen a young monkey walks past—empty-handed—\nand takes his whole crowd in a weekend.",
+          "visual": "Deep Pine canvas. A puffed-up elder monkey sitting atop a towering pile of faded gray scrolls; in the foreground, a calm young monkey walking past holding a single #C8E64C glowing compass."
+        },
+        {
+          "slide": 2,
+          "role": "The Old Law",
+          "copy": "For years, the jungle ran on one sacred rule:\nwhoever hoards the biggest pile of old maps wins.\nSo every monkey spent seasons stuffing caves with bark and notes,\ncalling it an \"unbreakable fortress.\"",
+          "visual": "Row of anxious monkeys hauling heavy bundles of dusty scrolls into dark caves, eyeing each other's pile sizes."
+        },
+        {
+          "slide": 3,
+          "role": "The Overnight Shift",
+          "copy": "Then the sky cleared.\nSuddenly, any monkey in the forest could look up\nand read the whole terrain without ever opening a scroll.\nThe elder's cave didn't lose a single page—\nit just stopped mattering.",
+          "visual": "Clean overhead editorial view of the entire forest lit clearly from above in crisp #C8E64C contour lines; the elder's cave looks tiny and isolated in the corner."
+        },
+        {
+          "slide": 4,
+          "role": "The Museum",
+          "copy": "Half his scrolls mapped rivers that dried up three summers ago.\nThe other half were too messy to read.\nHe wasn't guarding a fortress.\nHe was paying rent on a museum.",
+          "visual": "The elder monkey unrolling a scroll that crumbles to dust in his hands, cobwebs framing the cave mouth."
+        },
+        {
+          "slide": 5,
+          "role": "The Real Edge",
+          "copy": "Meanwhile, the young monkey wasn't hoarding old maps.\nHe was walking beside the travelers—\nwatching every stumble, every shortcut, every turn they took today,\nand redrawing the trail in real time.",
+          "visual": "The young monkey walking smoothly alongside a group of monkeys, drawing fresh glowing #C8E64C path lines right beneath their feet as they move."
+        },
+        {
+          "slide": 6,
+          "role": "The Real World",
+          "copy": "Every AI founder still recites the same line: \"Our moat is our proprietary data.\"\nWhen off-the-shelf models already reason out of the box,\na static database isn't a moat—it's a storage bill.\nReal moats are live workflows where every user action sharpens the product.",
+          "visual": "Minimalist side-by-side: a static gray stack labeled \"Archive\" vs. a glowing #C8E64C circular feedback loop labeled \"Live Workflow.\""
+        },
+        {
+          "slide": 7,
+          "role": "The Closer",
+          "copy": "Old data is a rearview mirror.\nDistribution, trust, and daily workflow are the steering wheel.\nStop bragging about how big your cave is—ask who actually walks your trail.",
+          "visual": "Deep Pine canvas. Bold editorial typography; a sleek #C8E64C arrow curving forward out of a faint rearview-mirror outline."
+        },
+        {
+          "slide": 8,
+          "role": "The CTA",
+          "copy": "Like · Save · Share · Follow @chalshubham",
+          "visual": "Version 2 Off-White graph-paper editorial CTA with 4 tactile cutout stickers (Like, Save hero, contextual Share, Deep Pine Follow @chalshubham)."
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "id": "2026-w53-06-razor-blade-lockin",
+      "scheduled_date": "2027-01-02",
+      "pillar": "Business Mechanics",
+      "core_feeling": "The sink in your stomach when the bargain reveals its teeth",
+      "cta_kicker": "before you buy the cheapest machine on the shelf...",
+      "cta_share_copy": "Send to someone about to buy a 'cheap' printer or coffee maker.",
+      "slides": [
+        {
+          "slide": 1,
+          "role": "The Hook",
+          "copy": "A merchant monkey sells a gorgeous nutcracker for a single coin.\nThe buyer monkey smirks and grabs it fast.\n\"What a fool,\" he thinks. \"He's practically giving it away.\"\nHe never checks the shape of the slot.",
+          "visual": "Off-White canvas. Buyer monkey grinning smugly holding a sleek wooden nutcracker; one tiny #C8E64C square-shaped slot visible in the jaws of the tool."
+        },
+        {
+          "slide": 2,
+          "role": "The Honeymoon",
+          "copy": "The first week feels like magic.\nEffortless cracks. Zero sore teeth.\nHe brags to every monkey on his branch.\nGreatest bargain in jungle history.",
+          "visual": "Happy monkey lounging on a branch surrounded by neatly cracked shells, holding the nutcracker up like a trophy."
+        },
+        {
+          "slide": 3,
+          "role": "The Catch",
+          "copy": "Next week, his starter pack runs out.\nHe grabs normal round walnuts off the forest floor and tries to crack them.\nThey don't fit. Not even close.\nThe jaws only accept square nuts.",
+          "visual": "Frustrated monkey trying to force a round walnut into the glowing #C8E64C square slot—physically impossible, clean geometric contrast."
+        },
+        {
+          "slide": 4,
+          "role": "The Tollbooth",
+          "copy": "He marches back to the merchant's stall.\nThe merchant smiles warmly and slides out a tiny basket of square nuts.\nThe price? Ten coins a handful.\nAnd nobody else in the forest grows them.",
+          "visual": "Deep Pine canvas. The merchant monkey calmly leaning across the counter beside a tiny basket of glowing #C8E64C square nuts, price tag reading 10x."
+        },
+        {
+          "slide": 5,
+          "role": "The Leash",
+          "copy": "Throw the nutcracker away? Too annoying—he's already used to it.\nSo every single week, he walks back and pays the quiet tax.\nThe merchant never sold him a tool.\nHe sold him a leash.",
+          "visual": "The buyer monkey walking back toward the stall, head down, a subtle #C8E64C dotted line connecting the nutcracker in his hand right back to the merchant's stall."
+        },
+        {
+          "slide": 6,
+          "role": "The Real World",
+          "copy": "A ₹3,500 printer with ₹2,800 ink cartridges.\nCheap coffee machines locked to brand-only pods.\nGame consoles. Cloud ecosystems.\nThey happily lose money on Day 1 so they can own your wallet for Year 2, 3, and 4.",
+          "visual": "Clean editorial silhouette of a tiny cheap printer casting a massive towering shadow shaped like an ink cartridge in #C8E64C."
+        },
+        {
+          "slide": 7,
+          "role": "The Closer",
+          "copy": "It's the Razor-and-Blade Trap.\nBefore you celebrate a shockingly cheap machine, ask one question:\n\"Am I buying a product—or am I signing up for a tollbooth?\"",
+          "visual": "Deep Pine canvas. Crisp typography with a minimalist square nut resting inside a closed bear-trap-style geometric outline."
+        },
+        {
+          "slide": 8,
+          "role": "The CTA",
+          "copy": "Like · Save · Share · Follow @chalshubham",
+          "visual": "Version 2 Off-White graph-paper editorial CTA with 4 tactile cutout stickers (Like, Save hero, contextual Share, Deep Pine Follow @chalshubham)."
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "id": "2026-w53-07-braess-paradox-traffic",
+      "scheduled_date": "2027-01-03",
+      "pillar": "How the World Works",
+      "core_feeling": "The comedy and irony of everyone trying to outsmart everyone else",
+      "cta_kicker": "next time everyone rushes the same 'shortcut'...",
+      "cta_share_copy": "Send to someone stuck in traffic—or chasing the hottest trend.",
+      "slides": [
+        {
+          "slide": 1,
+          "role": "The Hook",
+          "copy": "Every morning, the jungle jams on the way to the waterfall.\nSo the council builds a shiny new shortcut right through the middle.\nEveryone cheers.\nThe next morning, the traffic gets worse.",
+          "visual": "Deep Pine canvas. A brand-new glowing #C8E64C rope bridge suspended in the center—sagging under a massive, dead-stopped pile of confused monkeys."
+        },
+        {
+          "slide": 2,
+          "role": "Before the \"Fix\"",
+          "copy": "Before the shortcut, monkeys split cleanly between two old trails.\nOne was steep. One was muddy.\nNeither felt clever—\nbut everyone reached the water before noon.",
+          "visual": "Clean top-down minimalist map on Off-White: two wide outer trails (Left and Right) with monkeys spaced evenly, flowing smoothly toward the waterfall."
+        },
+        {
+          "slide": 3,
+          "role": "The \"Smart\" Monkey",
+          "copy": "Then the golden bridge opens down the center.\nEvery single monkey wakes up with the exact same smug thought:\n\"Let the suckers take the old trails. I'll jump the shortcut and beat everyone.\"",
+          "visual": "Close-up of a single monkey winking smugly with a #C8E64C thought bubble pointing toward the center shortcut—then subtly repeated in faint echoes across the background."
+        },
+        {
+          "slide": 4,
+          "role": "The Pile-Up",
+          "copy": "You already know how this ends.\nWhen every monkey thinks he's the clever exception,\nnobody takes the old trails anymore.\nThe entire jungle piles onto the exact same rope—at the exact same second.",
+          "visual": "Same top-down map from Slide 2—now the two outer trails are completely empty ghosts, while the glowing #C8E64C middle connector is jammed solid from end to end."
+        },
+        {
+          "slide": 5,
+          "role": "The Paradox",
+          "copy": "The rope groans. Nobody moves an inch.\nEvery monkey made the smartest move for himself—\nand accidentally ruined the trip for everyone.\nBecause the other monkeys are just as \"smart\" as you.",
+          "visual": "Close-up of monkeys shoulder-to-shoulder on the sagging rope, staring angrily at each other while both old trails sit wide open and empty below them."
+        },
+        {
+          "slide": 6,
+          "role": "The Real World",
+          "copy": "Mathematician Dietrich Braess proved this in traffic networks.\nAdding a new lane can literally slow a city down—\nand when Seoul tore down a massive six-lane highway right through its center,\ncity traffic actually got faster.",
+          "visual": "Minimalist editorial before/after icon: a tangled highway overpass crossed out cleanly in #C8E64C, opening into smooth parallel flow lines."
+        },
+        {
+          "slide": 7,
+          "role": "The Closer",
+          "copy": "More lanes don't fix a broken system when everyone chases the same shortcut.\nWhether it's traffic, markets, or careers—\nsometimes the fastest way forward is the trail everyone else just abandoned.",
+          "visual": "Deep Pine canvas. One calm monkey walking effortlessly down an empty outer trail in #C8E64C light while a chaotic crowd stays stuck on the glowing shortcut in the distance."
+        },
+        {
+          "slide": 8,
+          "role": "The CTA",
+          "copy": "Like · Save · Share · Follow @chalshubham",
+          "visual": "Version 2 Off-White graph-paper editorial CTA with 4 tactile cutout stickers (Like, Save hero, contextual Share, Deep Pine Follow @chalshubham)."
+        }
+      ]
+    }
+  ]
+}
