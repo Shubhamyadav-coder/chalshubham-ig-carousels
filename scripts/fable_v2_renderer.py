@@ -962,6 +962,707 @@ def build_day1_w53_slides(art_dir: Path) -> list[str]:
     return [s1, s2, s3, s4, s5, s6, s7, s8]
 
 
+def build_day2_w53_slides(art_dir: Path) -> list[str]:
+    """Day 2 (2026-w53-02-anchoring-mrp-discounts): Complete 8-slide Version 2 Editorial Fable."""
+    uris = {f"s{i}": b64_uri(art_dir / f"s{i}.jpg") for i in (1, 2, 3, 4, 5, 7)}
+
+    # Slide 1 — Graph Paper Cover + Wide Horizontal Cutout Card (Smug Coconut Monkey + Smirking Shopkeeper)
+    s1 = base_shell(
+        """
+        .d2s1 { padding: 94px 88px 0 88px; }
+        .d2s1-lead {
+          font-family: 'Inter', sans-serif;
+          font-size: 29px; font-weight: 600; color: #3A544C;
+          margin-bottom: 12px;
+        }
+        .d2s1-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 90px; font-weight: 800; line-height: 0.96; letter-spacing: -0.03em;
+          color: #122B24; max-width: 880px;
+        }
+        .d2s1-sub {
+          margin-top: 22px;
+          font-family: 'Inter', sans-serif;
+          font-size: 30px; font-weight: 500; line-height: 1.38; color: #2D453E;
+          max-width: 840px;
+        }
+        .d2s1-sub strong { color: #122B24; font-weight: 800; }
+        .d2s1-meta-row {
+          margin-top: 20px;
+          display: flex; align-items: center; justify-content: space-between;
+        }
+        .d2s1-swipe {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 25px; font-weight: 800; color: #122B24;
+        }
+        .d2s1-note {
+          position: absolute;
+          left: 88px; top: 530px;
+          z-index: 12;
+          display: flex; align-items: flex-end; gap: 6px;
+        }
+        .d2s1-cutout {
+          position: absolute;
+          left: 88px; right: 88px; bottom: 118px;
+          height: 594px;
+          border-radius: 24px;
+          overflow: hidden;
+          border: 4px solid #122B24;
+          box-shadow: 16px 16px 0px #C8E64C;
+          background: #F7F8F5;
+          transform: rotate(-1.0deg);
+          z-index: 5;
+        }
+        .d2s1-cutout img {
+          width: 100%; height: 100%;
+          object-fit: cover; object-position: center 62%;
+        }
+        """,
+        f"""
+        <div class="slide graph-paper d2s1">
+          <p class="d2s1-lead">Monkey walks into the market needing nothing.</p>
+          <h1 class="d2s1-h">Walks out grinning:<br><span class="marker">&ldquo;Half price.&rdquo;</span></h1>
+          <p class="d2s1-sub">Like he just robbed the shopkeeper.<br><strong>He has no idea who actually got robbed.</strong></p>
+
+          <div class="d2s1-meta-row">
+            <span class="d2s1-swipe">Swipe &rarr;</span>
+          </div>
+
+          <div class="d2s1-note">
+            <span class="hand" style="font-size:35px; color:#122B24; transform:rotate(-3deg); background:#C8E64C; padding:2px 12px; border-radius:8px;">quietly smirking</span>
+            <svg width="56" height="62" viewBox="0 0 56 62" fill="none" style="margin-left:-12px; margin-bottom:-34px;">
+              <path d="M16 6 C14 24, 16 40, 22 54" stroke="#122B24" stroke-width="4" stroke-linecap="round"/>
+              <path d="M9 44 L22 56 L33 42" stroke="#122B24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="d2s1-cutout">
+            <img src="{uris['s1']}" alt="" />
+          </div>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>01 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 2 — Framed New Yorker Cartoon Panel (The Cold Shoulder: 5 coins)
+    s2 = base_shell(
+        """
+        .d2s2 { padding: 100px 92px 112px 92px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d2s2-hl {
+          font-family: 'Inter Display', 'Inter', sans-serif;
+          font-size: 46px; font-weight: 800; line-height: 1.24; letter-spacing: -0.028em;
+          display: inline;
+        }
+        .d2s2-prose {
+          margin-top: 30px;
+          font-family: 'EB Garamond', 'IBM Plex Serif', Georgia, serif;
+          font-size: 37px; line-height: 1.38; color: #1A2F28;
+          display: flex; flex-direction: column; gap: 18px;
+        }
+        .d2s2-prose strong { color: #122B24; font-weight: 700; }
+        .d2-ny-frame {
+          position: relative;
+          margin-top: 20px;
+          background: #FFFFFF;
+          border: 2.5px solid #122B24;
+          padding: 18px 20px 22px 20px;
+          box-shadow: 0 12px 28px rgba(18,43,36,0.09);
+        }
+        .d2-ny-img-wrap {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 3 / 2;
+          overflow: hidden;
+          background: #FBFBF9;
+        }
+        .d2-ny-img-wrap img {
+          width: 100%; height: 100%; object-fit: cover;
+        }
+        .tag-num-five {
+          position: absolute;
+          left: 33.8%; top: 65.8%;
+          font-family: 'Inter Display', sans-serif;
+          font-size: 24px; font-weight: 800;
+          color: #F7F8F5;
+          transform: rotate(-14deg);
+          pointer-events: none;
+          text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+        }
+        .d2-ny-cap {
+          margin-top: 14px;
+          font-family: 'EB Garamond', Georgia, serif;
+          font-style: italic; font-size: 28px; color: #122B24; text-align: center;
+        }
+        """,
+        f"""
+        <div class="slide graph-paper d2s2">
+          <div>
+            <div><span class="d2s2-hl marker">An hour earlier: 5 coins.</span></div>
+            <div class="d2s2-prose">
+              <p>The shopkeeper hung a plain tag on that exact same coconut.</p>
+              <p>Every monkey walked right past. <strong>&ldquo;Too expensive,&rdquo;</strong> they muttered.</p>
+            </div>
+          </div>
+
+          <div class="d2-ny-frame">
+            <div class="d2-ny-img-wrap">
+              <img src="{uris['s2']}" alt="" />
+              <span class="tag-num-five">5</span>
+            </div>
+            <div class="d2-ny-cap">&ldquo;Five coins for a coconut? Keep walking.&rdquo;</div>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>02 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 3 — Full-Bleed Deep Pine Macro Zine (The Sleight of Hand: 10 slashed to 5)
+    s3 = base_shell(
+        """
+        .d2s3 { background: #122B24; color: #F7F8F5; }
+        .d2s3-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 62%;
+        }
+        .d2s3-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.97) 0%, rgba(18,43,36,0.88) 34%, rgba(18,43,36,0.0) 50%, rgba(18,43,36,0.34) 100%);
+        }
+        .d2s3-copy {
+          position: relative; z-index: 6;
+          padding: 96px 92px 0 92px;
+        }
+        .d2s3-kicker {
+          font-family: 'DkgHandwriting', cursive; font-size: 36px; color: #C8E64C;
+          transform: rotate(-2deg); display: inline-block; margin-bottom: 12px;
+        }
+        .d2s3-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 72px; font-weight: 800; line-height: 1.01; letter-spacing: -0.025em;
+          color: #F7F8F5;
+        }
+        .circle-word {
+          position: relative; display: inline-block; padding: 0 12px;
+        }
+        .circle-word svg {
+          position: absolute; left: -12px; top: -8px; width: calc(100% + 24px); height: calc(100% + 20px);
+          pointer-events: none;
+        }
+        .d2s3-p {
+          margin-top: 24px;
+          font-family: 'Inter', sans-serif;
+          font-size: 30px; line-height: 1.42; color: rgba(247,248,245,0.90);
+          max-width: 840px;
+        }
+        .d2s3-p strong { color: #C8E64C; font-weight: 700; }
+        .d2s3-note {
+          position: absolute; left: 88px; top: 536px; z-index: 8;
+          color: #C8E64C;
+        }
+        """,
+        f"""
+        <div class="slide d2s3">
+          <img class="d2s3-art" src="{uris['s3']}" alt="" />
+          <div class="d2s3-grad"></div>
+          <div class="d2s3-copy">
+            <div class="d2s3-kicker">the sleight of hand...</div>
+            <h2 class="d2s3-h">
+              He didn&rsquo;t
+              <span class="circle-word">lower
+                <svg viewBox="0 0 220 96" fill="none" preserveAspectRatio="none">
+                  <path d="M16 54 C12 16, 86 6, 154 12 C208 16, 214 54, 198 74 C176 92, 46 92, 20 68 C8 58, 10 34, 38 22" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              the price.
+            </h2>
+            <p class="d2s3-p">He didn&rsquo;t make the coconut sweeter. He just scribbled <strong>10 coins</strong> in giant letters, slashed a dramatic line through it, and wrote <strong>5 coins</strong> underneath.</p>
+          </div>
+          <div class="d2s3-note">
+            <div class="hand" style="font-size:34px; transform:rotate(-3deg);">exact same coconut!</div>
+            <svg width="110" height="68" viewBox="0 0 110 68" fill="none" style="display:block; margin:4px 0 0 42px;">
+              <path d="M8 8 C32 34, 62 46, 98 44" stroke="#C8E64C" stroke-width="4" stroke-linecap="round"/>
+              <path d="M82 32 L101 44 L85 57" stroke="#C8E64C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="footer-mini" style="color:rgba(247,248,245,0.62);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>03 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 4 — Full-Bleed Deep Pine Hypnotized Stampede + Jagged Torn-Paper Contrast Card
+    s4 = base_shell(
+        """
+        .d2s4 { background: #122B24; color: #F7F8F5; }
+        .d2s4-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 72%;
+        }
+        .d2s4-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.97) 0%, rgba(18,43,36,0.88) 33%, rgba(18,43,36,0.0) 48%, rgba(18,43,36,0.38) 100%);
+        }
+        .d2s4-copy {
+          position: relative; z-index: 6;
+          padding: 92px 92px 0 92px;
+        }
+        .d2s4-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 64px; font-weight: 800; line-height: 1.02; letter-spacing: -0.025em;
+          color: #F7F8F5; max-width: 780px;
+        }
+        .d2s4-sub {
+          margin-top: 14px;
+          font-family: 'Inter', sans-serif;
+          font-size: 29px; font-weight: 700; color: #C8E64C;
+        }
+        .torn-card {
+          position: relative;
+          margin-top: 26px;
+          width: 750px;
+          display: grid; grid-template-columns: 1fr 1fr;
+          border-radius: 16px;
+          overflow: hidden;
+          border: 3px solid #F7F8F5;
+          box-shadow: 0 14px 32px rgba(0,0,0,0.34);
+        }
+        .torn-side-l {
+          background: #8F9C94; color: #122B24;
+          padding: 20px 30px 22px 24px;
+        }
+        .torn-side-r {
+          background: #C8E64C; color: #122B24;
+          padding: 20px 24px 22px 34px;
+        }
+        .torn-k {
+          font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 700;
+          letter-spacing: 0.12em; opacity: 0.78; margin-bottom: 6px;
+        }
+        .torn-v {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 38px; font-weight: 800; line-height: 1.06;
+        }
+        .torn-mid {
+          position: absolute; left: 50%; top: 0; bottom: 0; width: 26px;
+          transform: translateX(-50%); z-index: 8; pointer-events: none;
+        }
+        .tag-slash-overlay {
+          position: absolute;
+          left: 804px; top: 584px;
+          width: 82px; height: 112px;
+          transform: rotate(17deg);
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          z-index: 7; pointer-events: none;
+        }
+        .d2s4-ignored {
+          position: absolute;
+          right: 88px; bottom: 266px;
+          z-index: 8;
+          color: #C8E64C;
+          text-align: right;
+        }
+        """,
+        f"""
+        <div class="slide d2s4">
+          <img class="d2s4-art" src="{uris['s4']}" alt="" />
+          <div class="d2s4-grad"></div>
+
+          <!-- Crisp 10 slashed to 5 overlay centered cleanly inside the glowing cream tag -->
+          <div class="tag-slash-overlay">
+            <div style="position:relative; font-family:'Inter Display',sans-serif; font-size:34px; font-weight:900; color:#122B24; line-height:1;">
+              10
+              <svg viewBox="0 0 64 40" style="position:absolute; left:-10px; top:-2px; width:64px; height:40px;">
+                <path d="M4 34 L60 6" stroke="#C8E64C" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M4 34 L60 6" stroke="#122B24" stroke-width="1.4" stroke-linecap="round" opacity="0.25"/>
+              </svg>
+            </div>
+            <div style="font-family:'Inter Display',sans-serif; font-size:26px; font-weight:900; color:#122B24; margin-top:4px; line-height:1;">5</div>
+          </div>
+
+          <div class="d2s4-copy">
+            <h2 class="d2s4-h">The exact same monkey stops dead in his tracks.</h2>
+            <p class="d2s4-sub">His heart speeds up.</p>
+
+            <div class="torn-card">
+              <div class="torn-side-l">
+                <div class="torn-k">HE DOESN&rsquo;T SEE</div>
+                <div class="torn-v">A 5-coin coconut.</div>
+              </div>
+              <div class="torn-side-r">
+                <div class="torn-k">HE ONLY SEES</div>
+                <div class="torn-v">5 coins &ldquo;saved.&rdquo;</div>
+              </div>
+              <svg class="torn-mid" viewBox="0 0 26 160" preserveAspectRatio="none">
+                <path d="M9 0 L17 16 L7 34 L19 52 L8 72 L18 92 L7 112 L19 130 L9 148 L14 160 L20 160 L15 148 L24 130 L13 112 L23 92 L14 72 L24 52 L13 34 L22 16 L15 0 Z" fill="#F7F8F5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="d2s4-ignored">
+            <div class="hand" style="font-size:31px; transform:rotate(-3deg);">coconut? ignored</div>
+            <svg width="46" height="52" viewBox="0 0 46 52" fill="none" style="margin-left:auto; display:block;">
+              <path d="M24 4 C26 20, 22 34, 18 44" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M10 34 L17 47 L29 37" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.62);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>04 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 5 — Warm Editorial Zine Poster (The Hijack: Fishing Hook Shadow)
+    s5 = base_shell(
+        """
+        .d2s5 { background: #F7F8F5; color: #122B24; }
+        .d2s5-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 62%;
+        }
+        .d2s5-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(247,248,245,0.97) 0%, rgba(247,248,245,0.88) 28%, rgba(247,248,245,0.0) 40%, rgba(247,248,245,0.0) 100%);
+        }
+        .d2s5-copy {
+          position: relative; z-index: 6;
+          padding: 92px 88px 0 88px;
+        }
+        .d2s5-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 68px; font-weight: 800; line-height: 1.01; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .d2s5-p {
+          margin-top: 20px;
+          font-family: 'Inter', sans-serif;
+          font-size: 28px; font-weight: 500; line-height: 1.40; color: #2D453E;
+          max-width: 820px;
+        }
+        .d2s5-pill {
+          display: inline-block; margin-top: 20px;
+          background: #122B24; color: #C8E64C;
+          padding: 12px 24px; border-radius: 12px;
+          font-family: 'Inter Display', sans-serif;
+          font-size: 25px; font-weight: 800;
+          box-shadow: 8px 8px 0px rgba(18,43,36,0.16);
+        }
+        .d2s5-hook-note {
+          position: absolute;
+          right: 72px; top: 382px;
+          z-index: 8; text-align: right; color: #122B24;
+        }
+        .d2s5-handle-chip {
+          background: rgba(247, 248, 245, 0.88);
+          padding: 4px 12px;
+          border-radius: 6px;
+          color: #122B24;
+        }
+        """,
+        f"""
+        <div class="slide d2s5">
+          <img class="d2s5-art" src="{uris['s5']}" alt="" />
+          <div class="d2s5-grad"></div>
+          <div class="d2s5-copy">
+            <h2 class="d2s5-h">His brain mistook<br><span class="marker">spending</span> for winning.</h2>
+            <p class="d2s5-p">He snatches it before another monkey can and walks home proud&mdash;not because he needed it.</p>
+            <div class="d2s5-pill">That first number wasn&rsquo;t a price. It was a trapdoor.</div>
+          </div>
+
+          <div class="d2s5-hook-note">
+            <div class="hand" style="font-size:34px; transform:rotate(3deg);">the hidden hook</div>
+            <svg width="64" height="58" viewBox="0 0 64 58" fill="none" style="margin-left:auto; margin-right:18px; display:block;">
+              <path d="M44 6 C34 22, 22 36, 12 46" stroke="#122B24" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M26 48 L10 48 L13 32" stroke="#122B24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.78);">
+            <span class="d2s5-handle-chip"><strong>@chalshubham</strong></span>
+            <span>05 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 6 — cde678cc Tactile Cutout Shopping Tag Collage (₹4,000 -> ₹1,999 · Anchoring)
+    s6 = base_shell(
+        """
+        .d2s6 { padding: 94px 88px 120px 88px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d2s6-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 64px; font-weight: 800; line-height: 1.06; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .price-sans {
+          font-family: 'Inter Display', 'Inter', sans-serif;
+          font-size: 56px; font-weight: 900; letter-spacing: -0.03em;
+        }
+        .tag-collage-stage {
+          position: relative;
+          height: 556px;
+          margin: 6px -8px;
+        }
+        /* Physical Deep Pine Retail Hang Tag */
+        .pine-hang-tag {
+          position: absolute;
+          left: 50%; top: 72px;
+          width: 372px; height: 472px;
+          transform: translateX(-50%) rotate(-2.5deg);
+          background: #122B24;
+          border: 3.5px solid #0B1B16;
+          border-radius: 26px 26px 22px 22px;
+          clip-path: polygon(16% 0%, 84% 0%, 100% 13%, 100% 100%, 0% 100%, 0% 13%);
+          box-shadow: 0 24px 44px rgba(18,43,36,0.28);
+          padding: 58px 34px 30px 34px;
+          display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+          z-index: 4;
+        }
+        .pine-hang-shadow {
+          position: absolute;
+          left: calc(50% + 14px); top: 86px;
+          width: 372px; height: 472px;
+          transform: translateX(-50%) rotate(-2.5deg);
+          background: #C8E64C;
+          clip-path: polygon(16% 0%, 84% 0%, 100% 13%, 100% 100%, 0% 100%, 0% 13%);
+          z-index: 2;
+        }
+        .tag-twine {
+          position: absolute; left: 50%; top: -4px;
+          transform: translateX(-50%);
+          z-index: 5; pointer-events: none;
+        }
+        .tag-eyelet {
+          width: 34px; height: 34px; border-radius: 50%;
+          background: #F7F8F5; border: 5px solid #C8A464;
+          box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
+        }
+        .tag-mrp-wrap {
+          position: relative; display: inline-block; margin-top: 8px;
+        }
+        .tag-mrp {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 56px; font-weight: 800; letter-spacing: -0.03em;
+          color: #8F9C94; opacity: 0.78;
+        }
+        .tag-sale {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 82px; font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+          color: #C8E64C; margin-top: 6px;
+        }
+        .tag-barcode {
+          width: 100%; padding-top: 16px;
+          border-top: 1.5px dashed rgba(247,248,245,0.22);
+          display: flex; flex-direction: column; align-items: center; gap: 8px;
+        }
+        .sticker-anchor {
+          position: absolute; left: 4px; top: 66px;
+          width: 288px; background: #FFFFFF;
+          border: 2.5px solid #122B24; border-radius: 14px;
+          padding: 15px 18px;
+          box-shadow: 9px 10px 0px rgba(18,43,36,0.14);
+          transform: rotate(-4deg);
+          z-index: 8;
+        }
+        .sticker-psych {
+          position: absolute; right: 2px; bottom: 20px;
+          width: 312px; background: #C8E64C; color: #122B24;
+          border: 2.8px solid #122B24; border-radius: 14px;
+          padding: 16px 20px;
+          box-shadow: 10px 10px 0px #122B24;
+          transform: rotate(3.2deg);
+          z-index: 8;
+        }
+        .d2s6-bottom {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 33px; font-weight: 800; line-height: 1.28; letter-spacing: -0.024em;
+          color: #122B24;
+        }
+        """,
+        """
+        <div class="slide graph-paper d2s6">
+          <div>
+            <div class="hand" style="font-size:34px; color:#122B24; margin-bottom:6px;">now zoom out to the real world &darr;</div>
+            <h2 class="d2s6-h">That jacket online:<br><span class="price-sans" style="color:#7A8A82; text-decoration:line-through;">₹4,000</span> &nbsp;<span class="price-sans marker">₹1,999.</span></h2>
+          </div>
+
+          <div class="tag-collage-stage">
+            <!-- Twine loop holding the Deep Pine hang tag -->
+            <svg class="tag-twine" width="90" height="120" viewBox="0 0 90 120" fill="none">
+              <path d="M44 4 C28 28, 32 74, 42 108" stroke="#9B7748" stroke-width="5" stroke-linecap="round"/>
+              <path d="M46 4 C62 28, 56 74, 48 108" stroke="#7A5B33" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+
+            <div class="pine-hang-shadow"></div>
+            <div class="pine-hang-tag">
+              <div class="tag-eyelet"></div>
+              <div style="text-align:center;">
+                <div style="font-family:'DM Mono',monospace; font-size:15px; letter-spacing:0.14em; color:#8F9C94;">ONLINE FESTIVE MRP</div>
+                <div class="tag-mrp-wrap">
+                  <span class="tag-mrp">₹4,000</span>
+                  <svg viewBox="0 0 210 70" style="position:absolute; left:-14px; top:2px; width:calc(100% + 28px); height:64px; pointer-events:none;">
+                    <path d="M10 54 L200 12" stroke="#C8E64C" stroke-width="9" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="tag-sale">₹1,999</div>
+              </div>
+              <div class="tag-barcode">
+                <svg width="240" height="36" viewBox="0 0 240 36" fill="#F7F8F5" opacity="0.65">
+                  <rect x="0" y="0" width="6" height="36"/><rect x="10" y="0" width="2" height="36"/><rect x="16" y="0" width="8" height="36"/>
+                  <rect x="28" y="0" width="4" height="36"/><rect x="38" y="0" width="2" height="36"/><rect x="44" y="0" width="9" height="36"/>
+                  <rect x="58" y="0" width="3" height="36"/><rect x="66" y="0" width="6" height="36"/><rect x="78" y="0" width="2" height="36"/>
+                  <rect x="86" y="0" width="8" height="36"/><rect x="100" y="0" width="4" height="36"/><rect x="110" y="0" width="3" height="36"/>
+                  <rect x="118" y="0" width="9" height="36"/><rect x="132" y="0" width="2" height="36"/><rect x="140" y="0" width="6" height="36"/>
+                  <rect x="152" y="0" width="4" height="36"/><rect x="162" y="0" width="8" height="36"/><rect x="176" y="0" width="3" height="36"/>
+                  <rect x="184" y="0" width="6" height="36"/><rect x="196" y="0" width="2" height="36"/><rect x="204" y="0" width="9" height="36"/>
+                  <rect x="218" y="0" width="4" height="36"/><rect x="228" y="0" width="7" height="36"/>
+                </svg>
+                <div style="font-family:'DM Mono',monospace; font-size:13px; letter-spacing:0.16em; color:#8F9C94;">50% OFF &middot; ANCHOR TAG</div>
+              </div>
+            </div>
+
+            <!-- Left cutout sticker pointing cleanly to the crossed-out MRP -->
+            <div class="sticker-anchor">
+              <div style="font-family:'DM Mono',monospace; font-size:14px; font-weight:700; letter-spacing:0.1em; color:#5A6C64;">CROSSED-OUT MRP</div>
+              <div style="font-family:'Inter Display',sans-serif; font-size:24px; font-weight:900; color:#122B24; margin-top:4px; line-height:1.18;">Never meant to be paid.</div>
+            </div>
+            <svg width="112" height="74" viewBox="0 0 112 74" fill="none" style="position:absolute; left:156px; top:198px; z-index:9;">
+              <path d="M12 8 C20 46, 54 60, 96 54" stroke="#122B24" stroke-width="4" stroke-linecap="round"/>
+              <path d="M82 42 L99 54 L84 66" stroke="#122B24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Right acid-lime cutout sticker naming Anchoring -->
+            <div class="sticker-psych">
+              <div style="font-family:'DM Mono',monospace; font-size:14px; font-weight:700; letter-spacing:0.1em; color:#122B24;">PSYCHOLOGY CALLS IT</div>
+              <div style="font-family:'EB Garamond',Georgia,serif; font-size:40px; font-weight:800; color:#122B24; line-height:1.0; margin-top:2px;">Anchoring.</div>
+              <div style="font-family:'Inter',sans-serif; font-size:19px; font-weight:600; color:#122B24; margin-top:6px; line-height:1.3;">Real price feels like a steal.</div>
+            </div>
+          </div>
+
+          <p class="d2s6-bottom">Plant a fake high number first&mdash;<br>and <span class="marker">any real price underneath</span> feels like a steal.</p>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>06 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 7 — Deep Pine Closer (Thumb Covering Top Half of Price Tag + Hand-Circled Reveal)
+    s7 = base_shell(
+        """
+        .d2s7 { background: #122B24; color: #F7F8F5; }
+        .d2s7-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 64%;
+        }
+        .d2s7-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.92) 39%, rgba(18,43,36,0.0) 54%, rgba(18,43,36,0.34) 100%);
+        }
+        .d2s7-copy {
+          position: relative; z-index: 6;
+          padding: 96px 92px 0 92px;
+        }
+        .d2s7-hand-top {
+          font-size: 36px; color: #C8E64C; transform: rotate(-1.8deg); display: inline-block; margin-bottom: 10px;
+        }
+        .d2s7-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 74px; font-weight: 800; line-height: 1.00; letter-spacing: -0.025em;
+          color: #F7F8F5;
+        }
+        .circle-thumb {
+          position: relative; display: inline-block; color: #C8E64C; padding: 0 10px;
+        }
+        .circle-thumb svg {
+          position: absolute; left: -14px; top: -8px; width: calc(100% + 28px); height: calc(100% + 20px);
+          pointer-events: none;
+        }
+        .d2s7-body {
+          margin-top: 26px;
+          font-family: 'Inter', sans-serif;
+          font-size: 33px; line-height: 1.42; color: rgba(247,248,245,0.92);
+          max-width: 840px;
+        }
+        .d2s7-body strong { color: #C8E64C; font-weight: 800; }
+        /* Plain exposed price centered neatly inside the lower half of the glowing cream tag */
+        .exposed-price {
+          position: absolute;
+          left: 416px; top: 966px;
+          width: 224px;
+          text-align: center;
+          z-index: 7;
+          pointer-events: none;
+        }
+        .d2s7-margin {
+          position: absolute; left: 92px; top: 760px; z-index: 8; color: #C8E64C;
+        }
+        """,
+        f"""
+        <div class="slide d2s7">
+          <img class="d2s7-art" src="{uris['s7']}" alt="" />
+          <div class="d2s7-grad"></div>
+
+          <div class="d2s7-copy">
+            <div class="hand d2s7-hand-top">next time &ldquo;50% OFF&rdquo; makes your pulse jump...</div>
+            <h2 class="d2s7-h">
+              Cover the top number<br>with your
+              <span class="circle-thumb">thumb.
+                <svg viewBox="0 0 260 96" fill="none" preserveAspectRatio="none">
+                  <path d="M16 54 C12 16, 102 6, 186 12 C244 16, 252 54, 234 74 C208 92, 56 92, 22 68 C8 58, 12 34, 46 22" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h2>
+            <p class="d2s7-body">If the price left still stings&hellip;<br><strong>you didn&rsquo;t find a deal. You found the bait.</strong></p>
+          </div>
+
+          <div class="d2s7-margin">
+            <div class="hand" style="font-size:33px; transform:rotate(-3deg);">hide the anchor</div>
+            <svg width="160" height="44" viewBox="0 0 160 44" fill="none" style="display:block; margin-top:6px;">
+              <path d="M8 22 C54 14, 106 16, 148 22" stroke="#C8E64C" stroke-width="3.8" stroke-linecap="round"/>
+              <path d="M134 11 L151 22 L134 33" stroke="#C8E64C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="exposed-price">
+            <div style="font-family:'DM Mono',monospace; font-size:14px; font-weight:700; letter-spacing:0.12em; color:#5A6C64; margin-bottom:4px;">PLAIN PRICE</div>
+            <div style="font-family:'Inter Display',sans-serif; font-size:48px; font-weight:900; letter-spacing:-0.03em; color:#122B24;">₹1,999</div>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.62);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>07 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 8 — Dedicated Like / Save / Share / Follow CTA (Contextual to Day 2)
+    s8 = build_slide8_cta(
+        cta_kicker="next time a loud '50% OFF' tag hits your feed...",
+        cta_share_copy="Send to the friend who always buys things 'on sale.'",
+        headline_line1="Keep this trick",
+        headline_accent="in your pocket.",
+        total_slides=8,
+    )
+
+    return [s1, s2, s3, s4, s5, s6, s7, s8]
+
+
 def render_slides_to_dir(html_slides: list[str], out_dir: Path, label: str = "V2") -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     launch_kwargs = {"headless": True}
@@ -1013,7 +1714,7 @@ def render_slides_to_dir(html_slides: list[str], out_dir: Path, label: str = "V2
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render Version 2 Story-First Editorial Fable carousels.")
-    parser.add_argument("--day", type=int, choices=[1], default=1, help="Day number in 2026-w53 to render.")
+    parser.add_argument("--day", type=int, choices=[1, 2], default=1, help="Day number in 2026-w53 to render.")
     parser.add_argument("--out", type=Path, required=True, help="Output directory for 1080x1350 JPEGs.")
     args = parser.parse_args()
 
@@ -1021,6 +1722,10 @@ def main() -> int:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-01"
         slides = build_day1_w53_slides(art_dir)
         render_slides_to_dir(slides, args.out, label="2026-w53-01")
+    elif args.day == 2:
+        art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-02"
+        slides = build_day2_w53_slides(art_dir)
+        render_slides_to_dir(slides, args.out, label="2026-w53-02")
     return 0
 
 
