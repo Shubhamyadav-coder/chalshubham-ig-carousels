@@ -44,6 +44,53 @@ VALID_LAYOUTS = {
     "cta_close",
 }
 
+STYLE_PACKS: dict[str, dict[str, str]] = {
+    "volt_lime": {
+        "dark_bg": "#0A0B0A",
+        "dark_surface": "#141613",
+        "dark_surface_invert": "#181B16",
+        "dark_rule": "#232621",
+        "light_bg": "#F2F2EE",
+        "light_surface": "#E6E7E0",
+        "light_rule": "#D1D3CB",
+        "accent": "#CCFF00",
+        "accent_ink": "#0A0B0A",
+        "accent_ink_muted": "rgba(10, 11, 10, 0.76)",
+        "accent_rule": "rgba(10, 11, 10, 0.16)",
+        "accent_glow_rgb": "204, 255, 0",
+    },
+    # Inspired by references/1000113926.jpg & 1000114047.jpg — planned for 2026-w53 (Dec 28 - Jan 3)
+    "solar_ember": {
+        "dark_bg": "#09090B",
+        "dark_surface": "#151211",
+        "dark_surface_invert": "#1B1412",
+        "dark_rule": "#2A211E",
+        "light_bg": "#F6F4F0",
+        "light_surface": "#EAE5DE",
+        "light_rule": "#D5CEC4",
+        "accent": "#FF451A",
+        "accent_ink": "#FFFFFF",
+        "accent_ink_muted": "rgba(255, 255, 255, 0.84)",
+        "accent_rule": "rgba(255, 255, 255, 0.22)",
+        "accent_glow_rgb": "255, 69, 26",
+    },
+    # Inspired by references/1000114048.jpg — warm editorial magazine cream & vermilion
+    "editorial_vermilion": {
+        "dark_bg": "#0F0E0D",
+        "dark_surface": "#191715",
+        "dark_surface_invert": "#211D1A",
+        "dark_rule": "#2E2A26",
+        "light_bg": "#F3EFE6",
+        "light_surface": "#E7E1D4",
+        "light_rule": "#D2C9B8",
+        "accent": "#D9381E",
+        "accent_ink": "#FFFFFF",
+        "accent_ink_muted": "rgba(255, 255, 255, 0.86)",
+        "accent_rule": "rgba(255, 255, 255, 0.22)",
+        "accent_glow_rgb": "217, 56, 30",
+    },
+}
+
 
 def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> dict[str, Any]:
     with config_path.open("r", encoding="utf-8") as fh:
@@ -402,7 +449,10 @@ def build_slide_html(
     handle: str = "@chalshubham",
     default_kicker: str = "BUSINESS MECHANICS",
     base_dir: Path = REPO_ROOT,
+    style_pack: str = "volt_lime",
 ) -> str:
+    pack = STYLE_PACKS.get((style_pack or "volt_lime").lower(), STYLE_PACKS["volt_lime"])
+    glow_rgb = pack["accent_glow_rgb"]
     layout = (slide.get("layout") or "step_pill").lower()
     default_theme = "dark" if (slide_index in {1, total_slides} or layout in {"cover_hook", "lime_card", "cta_close"}) else (
         "light" if slide_index % 2 == 0 else "dark"
@@ -430,17 +480,20 @@ def build_slide_html(
 <meta charset="utf-8">
 <style>
   :root {{
-    --bg: {'#0A0B0A' if theme == 'dark' else '#F2F2EE'};
-    --surface: {'#141613' if theme == 'dark' else '#E6E7E0'};
-    --surface-invert: {'#181B16' if theme == 'dark' else '#0A0B0A'};
+    --bg: {pack['dark_bg'] if theme == 'dark' else pack['light_bg']};
+    --surface: {pack['dark_surface'] if theme == 'dark' else pack['light_surface']};
+    --surface-invert: {pack['dark_surface_invert'] if theme == 'dark' else pack['dark_bg']};
     --ink: {'#F5F5F0' if theme == 'dark' else '#0A0B0A'};
     --ink-2: {'#B8BBB2' if theme == 'dark' else '#343732'};
     --muted: {'#7A7E76' if theme == 'dark' else '#666A62'};
-    --rule: {'#232621' if theme == 'dark' else '#D1D3CB'};
+    --rule: {pack['dark_rule'] if theme == 'dark' else pack['light_rule']};
     --grid-line: {'rgba(255, 255, 255, 0.032)' if theme == 'dark' else 'rgba(10, 11, 10, 0.04)'};
-    --lime: #CCFF00;
-    --obsidian: #0A0B0A;
-    --mark-accent: #CCFF00;
+    --lime: {pack['accent']};
+    --accent-ink: {pack['accent_ink']};
+    --accent-ink-muted: {pack['accent_ink_muted']};
+    --accent-rule: {pack['accent_rule']};
+    --obsidian: {pack['dark_bg']};
+    --mark-accent: {pack['accent']};
     --mark-primary: {'#F5F5F0' if theme == 'dark' else '#0A0B0A'};
     --mark-muted: {'#2D312A' if theme == 'dark' else '#C6C8BF'};
     --glass-bg: {'rgba(255, 255, 255, 0.07)' if theme == 'dark' else 'rgba(10, 11, 10, 0.06)'};
@@ -464,7 +517,7 @@ def build_slide_html(
     text-rendering: geometricPrecision;
   }}
 
-  /* Architectural subtle background grid + optional Volt Lime ambient glow */
+  /* Architectural subtle background grid + optional accent ambient glow */
   .canvas {{
     width: 1080px;
     height: 1350px;
@@ -482,7 +535,7 @@ def build_slide_html(
     width: 680px;
     height: 680px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(204, 255, 0, 0.12) 0%, rgba(204, 255, 0, 0.03) 42%, rgba(204, 255, 0, 0) 72%);
+    background: radial-gradient(circle, rgba({glow_rgb}, 0.16) 0%, rgba({glow_rgb}, 0.04) 42%, rgba({glow_rgb}, 0) 72%);
     top: {'-140px' if layout == 'cover_hook' else 'auto'};
     bottom: {'-180px' if layout == 'cta_close' else 'auto'};
     right: {'-160px' if layout in ('cover_hook', 'step_pill') else '190px'};
@@ -531,7 +584,7 @@ def build_slide_html(
 
   /* Inline Editorial Highlights (WCAG high-contrast on both themes) */
   .hl {{
-    {'color: var(--lime);' if theme == 'dark' else 'background: var(--lime); color: var(--obsidian); padding: 0 12px 3px 12px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone;'}
+    {'color: var(--lime);' if theme == 'dark' else 'background: var(--lime); color: var(--accent-ink); padding: 0 12px 3px 12px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone;'}
   }}
 
   .serif-em {{
@@ -575,7 +628,7 @@ def build_slide_html(
     height: 10px;
     border-radius: 50%;
     background: var(--lime);
-    box-shadow: 0 0 10px rgba(204, 255, 0, 0.7);
+    box-shadow: 0 0 10px rgba({glow_rgb}, 0.7);
     flex-shrink: 0;
   }}
 
@@ -835,7 +888,7 @@ def build_slide_html(
     align-items: center;
     justify-content: space-between;
     background: var(--lime);
-    color: var(--obsidian);
+    color: var(--accent-ink);
     padding: 13px 22px;
     border-radius: 10px;
     margin-bottom: 28px;
@@ -852,7 +905,7 @@ def build_slide_html(
     width: 10px;
     height: 10px;
     border-radius: 2px;
-    background: var(--obsidian);
+    background: var(--accent-ink);
   }}
 
   .visual-headline {{
@@ -895,7 +948,7 @@ def build_slide_html(
 
   .contrast-sharp {{
     background: var(--surface-invert);
-    border-color: {'rgba(204, 255, 0, 0.35)' if theme == 'dark' else '#0A0B0A'};
+    border-color: {f'rgba({glow_rgb}, 0.38)' if theme == 'dark' else pack['dark_bg']};
     padding-left: 40px;
   }}
 
@@ -952,7 +1005,7 @@ def build_slide_html(
 
   .lime-feature-card {{
     background: var(--lime);
-    color: var(--obsidian);
+    color: var(--accent-ink);
     border-radius: 28px;
     padding: 46px 46px 42px 46px;
   }}
@@ -969,7 +1022,7 @@ def build_slide_html(
     font-size: 18px;
     font-weight: 500;
     letter-spacing: 0.14em;
-    color: rgba(10, 11, 10, 0.72);
+    color: var(--accent-ink-muted);
   }}
 
   .lc-corner-icon {{
@@ -991,7 +1044,7 @@ def build_slide_html(
     font-weight: 900;
     letter-spacing: -0.038em;
     line-height: 1.05;
-    color: var(--obsidian);
+    color: var(--accent-ink);
     margin-bottom: 28px;
     text-wrap: balance;
   }}
@@ -1000,7 +1053,7 @@ def build_slide_html(
     font-family: 'Inter', sans-serif;
     font-size: 26px;
     line-height: 1.42;
-    color: rgba(10, 11, 10, 0.8);
+    color: var(--accent-ink-muted);
     margin-bottom: 26px;
   }}
 
@@ -1014,7 +1067,7 @@ def build_slide_html(
     align-items: flex-start;
     gap: 22px;
     padding: 22px 0;
-    border-top: 1.5px solid rgba(10, 11, 10, 0.16);
+    border-top: 1.5px solid var(--accent-rule);
   }}
 
   .lc-num {{
@@ -1036,7 +1089,7 @@ def build_slide_html(
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.2;
-    color: var(--obsidian);
+    color: var(--accent-ink);
     margin-bottom: 6px;
   }}
 
@@ -1044,7 +1097,7 @@ def build_slide_html(
     font-family: 'Inter', sans-serif;
     font-size: 24px;
     line-height: 1.38;
-    color: rgba(10, 11, 10, 0.78);
+    color: var(--accent-ink-muted);
     text-wrap: pretty;
   }}
 
@@ -1065,7 +1118,7 @@ def build_slide_html(
     align-items: center;
     gap: 20px;
     background: var(--lime);
-    color: var(--obsidian);
+    color: var(--accent-ink);
     padding: 22px 28px;
     border-radius: 14px;
   }}
@@ -1074,7 +1127,7 @@ def build_slide_html(
     font-family: 'DM Mono', 'IBM Plex Mono', monospace;
     font-size: 20px;
     font-weight: 500;
-    opacity: 0.65;
+    opacity: 0.72;
   }}
 
   .stack-pill-text {{
@@ -1138,7 +1191,7 @@ def build_slide_html(
     align-items: center;
     gap: 18px;
     background: var(--lime);
-    color: var(--obsidian);
+    color: var(--accent-ink);
     padding: 20px 32px;
     border-radius: 999px;
     font-family: 'Inter Display', 'Inter', sans-serif;
@@ -1185,7 +1238,7 @@ def build_slide_html(
 
   .swipe-pill {{
     background: var(--lime);
-    color: var(--obsidian);
+    color: var(--accent-ink);
     font-family: 'DM Mono', 'IBM Plex Mono', monospace;
     font-size: 16px;
     font-weight: 500;
@@ -1280,6 +1333,7 @@ def render_carousel(
                     handle=handle,
                     default_kicker=pillar,
                     base_dir=resolve_root,
+                    style_pack=str(carousel_spec.get("style_pack") or "volt_lime"),
                 )
                 page.set_content(slide_html, wait_until="load")
                 page.evaluate("() => document.fonts.ready")

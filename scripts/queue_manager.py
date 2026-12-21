@@ -306,7 +306,7 @@ def build_carousel_entry(
         "permalink": None,
         "last_error": None,
     }
-    for opt_key in ("scheduled_date", "scheduled_time_ist", "mechanism", "target_slide_count"):
+    for opt_key in ("scheduled_date", "scheduled_time_ist", "mechanism", "target_slide_count", "style_pack"):
         if spec.get(opt_key) is not None:
             entry[opt_key] = spec[opt_key]
     return entry
@@ -338,7 +338,7 @@ def cmd_add_draft(args: argparse.Namespace) -> int:
                 break
 
     if existing_stub:
-        for carry_key in ("batch_id", "scheduled_date", "scheduled_time_ist", "mechanism", "target_slide_count"):
+        for carry_key in ("batch_id", "scheduled_date", "scheduled_time_ist", "mechanism", "target_slide_count", "style_pack"):
             if spec.get(carry_key) is None and existing_stub.get(carry_key) is not None:
                 spec[carry_key] = existing_stub[carry_key]
 
