@@ -1,0 +1,83 @@
+# Copy this file to `.github/workflows/daily-publish.yml` in the client's public repo.
+# Add `INSTAGRAM_ACCESS_TOKEN` under: Repo Settings -> Secrets and variables -> Actions.
+# Zero server cost on public repositories!
+
+name: Daily Reach-Safe Instagram Carousel Publisher
+
+on:
+  schedule:
+    # 12:30 UTC == 18:00 (6:00 PM) IST (Asia/Kolkata, UTC+05:30)
+    # Adjust UTC cron for your client's local timezone.
+    - cron: "30 12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run pre-flight checks without publishing live"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ig-daily-publish
+  cancel-in-progress: false
+
+jobs:
+  publish-one-approved:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure git identity for state sync
+        run: |
+          git config user.name "ig-carousel-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Publish strictly ONE next approved carousel
+        id: publish
+        env:
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+        run: |
+          set +e
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python3 scripts/publisher.py run --dry-run | tee publish_report.json
+            RC=${PIPESTATUS[0]}
+          else
+            python3 scripts/publisher.py run --git-sync | tee publish_report.json
+            RC=${PIPESTATUS[0]}
+          fi
+          echo "exit_code=$RC" >> "$GITHUB_OUTPUT"
+          if [ "$RC" -eq 2 ]; then
+            echo "::error::INSTAGRAM_ACCESS_TOKEN expired or invalid (exit code 2). Rotate secret immediately."
+          fi
+          exit "$RC"
+
+      - name: Warn if queue is running low or empty
+        if: always() && hashFiles('publish_report.json') != ''
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r = json.loads(Path("publish_report.json").read_text())
+          action = r.get("action")
+          rem = r.get("remaining_approved", 0)
+          print(f"Action: {action} | Remaining approved: {rem}")
+          if action == "skipped_no_approved":
+              print("::warning::No approved carousels left! Drafts are NEVER auto-published. Approve next week's batch.")
+          elif action == "published" and rem <= 1:
+              print(f"::warning::Only {rem} approved carousel(s) remaining in queue.json. Generate/approve next batch soon.")
+          PY

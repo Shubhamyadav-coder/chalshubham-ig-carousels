@@ -1,0 +1,35 @@
+{
+  "handle": "@clienthandle",
+  "api_host": "graph.facebook.com",
+  "api_version": "v27.0",
+  "ig_user_id": "REPLACE_WITH_17_DIGIT_IG_USER_ID",
+  "timezone": "Asia/Kolkata",
+  "github": {
+    "owner": "REPLACE_WITH_GITHUB_OWNER",
+    "repo": "REPLACE_WITH_PUBLIC_ASSET_REPO",
+    "branch": "main"
+  },
+  "publishing": {
+    "max_carousels_per_run": 1,
+    "min_hours_between_posts": 18,
+    "min_hashtags": 3,
+    "max_hashtags": 5,
+    "max_caption_length": 2200,
+    "check_media_url_before_publish": true,
+    "container_retry_attempts": 3,
+    "container_retry_backoff_seconds": [5, 15, 30],
+    "poll_interval_seconds": 10,
+    "poll_timeout_seconds": 300
+  },
+  "rendering": {
+    "width": 1080,
+    "height": 1350,
+    "jpeg_quality": 94,
+    "safe_margin_x": 70,
+    "safe_margin_y": 90,
+    "cover_headline_min_words": 5,
+    "cover_headline_max_words": 10,
+    "body_max_words": 40,
+    "chrome_executable": "/usr/bin/google-chrome"
+  }
+}

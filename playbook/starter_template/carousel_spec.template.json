@@ -1,0 +1,109 @@
+{
+  "id": "2027-w01-01-sample-carousel",
+  "batch_id": "2027-w01",
+  "scheduled_date": "2027-01-04",
+  "scheduled_time_ist": "18:00",
+  "style_pack": "volt_lime",
+  "topic": "Why high-retention products win before spending on ads",
+  "pillar": "Business Mechanics",
+  "hook": "Why great retention beats a *bigger* ad budget.",
+  "caption": "Most founders pour capital into acquisition while ignoring why week-two users quietly leave.\n\nFix retention first, and every rupee spent on distribution compounds instead of leaking out the back door.\n\nSave this breakdown before scaling your next campaign.",
+  "hashtags": [
+    "#businessmechanics",
+    "#growthstrategy",
+    "#startups",
+    "#retention"
+  ],
+  "slides": [
+    {
+      "layout": "cover_hook",
+      "theme": "dark",
+      "badge": "GROWTH MECHANICS",
+      "headline": "Why great retention beats a *bigger* ad budget.",
+      "subtitle": "The compounding math almost every early team gets backwards.",
+      "alt_text": "Cover slide reading: Why great retention beats a bigger ad budget."
+    },
+    {
+      "layout": "stat_row",
+      "theme": "light",
+      "headline": "Small retention leaks destroy *scale* fast.",
+      "rows": [
+        {
+          "value": "5x",
+          "label": "Cost to acquire vs. retain",
+          "detail": "Replacing churned buyers gets pricier every quarter."
+        },
+        {
+          "value": "30%",
+          "label": "Day-30 retention floor",
+          "detail": "Below this, paid ads mostly rent temporary traffic."
+        }
+      ],
+      "note": "Leaky buckets break faster when you turn up the hose.",
+      "alt_text": "Stat slide comparing acquisition cost versus retention floor."
+    },
+    {
+      "layout": "step_pill",
+      "theme": "dark",
+      "badge": "STEP 01 · PAYBACK",
+      "headline": "Retention decides how much you can *bid*.",
+      "body": "When customers stay twelve months instead of two, lifetime value multiplies. That lets you outbid every rival in the exact same ad auction.",
+      "callout": "Higher retention silently lowers your effective customer acquisition cost.",
+      "alt_text": "Step 01 slide explaining how higher customer retention expands ad bidding power."
+    },
+    {
+      "layout": "contrast_split",
+      "theme": "light",
+      "headline": "Two completely *different* growth engines.",
+      "left_label": "AD-FIRST TRAP",
+      "left_text": "Rent attention every month. Pause spending and revenue immediately drops off a cliff.",
+      "right_label": "RETENTION-FIRST MOAT",
+      "right_text": "Each cohort stacks on the last. Paid media accelerates a compounding base.",
+      "note": "Distribution amplifies product fit; it never replaces it.",
+      "alt_text": "Comparison between an ad-dependent trap and a compounding retention-first moat."
+    },
+    {
+      "layout": "lime_card",
+      "theme": "dark",
+      "badge": "3 DIAGNOSTICS",
+      "headline": "Check these before scaling ads.",
+      "points": [
+        {
+          "title": "Flat retention curve",
+          "detail": "Does usage stabilize instead of sliding toward zero?"
+        },
+        {
+          "title": "Organic word of mouth",
+          "detail": "Do existing users refer friends without bribes?"
+        },
+        {
+          "title": "Fast time-to-value",
+          "detail": "Do new signups hit their core win in session one?"
+        }
+      ],
+      "alt_text": "Checklist card listing three retention diagnostics before scaling paid ads."
+    },
+    {
+      "layout": "pill_stack",
+      "theme": "light",
+      "headline": "Fix the *first* 72 hours.",
+      "body": "Most churn happens long before the first renewal invoice arrives.",
+      "pills": [
+        "Cut onboarding friction to under two minutes",
+        "Deliver one tangible win on Day 1",
+        "Measure cohort curves weekly, not vanity signups"
+      ],
+      "alt_text": "Three numbered takeaways for fixing user onboarding during the first 72 hours."
+    },
+    {
+      "layout": "cta_close",
+      "theme": "dark",
+      "eyebrow": "THE MENTAL MODEL",
+      "headline": "Fix the *bucket* before buying more water.",
+      "body": "Paid ads are fuel, not an engine. Build habits first, then pour gasoline on distribution.",
+      "cta_button": "Save this · Follow @clienthandle",
+      "cta_sub": "New breakdown every day at 6 PM IST.",
+      "alt_text": "Closing mental model slide: Fix the bucket before buying more water."
+    }
+  ]
+}
