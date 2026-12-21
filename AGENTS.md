@@ -33,7 +33,8 @@ All carousels synthesize the visual language extracted from `references/` (ignor
   - **Final Slide (`cta_close`):** Crisp 1-sentence mental model + save/follow `@chalshubham` CTA pill.
 - **Metadata:** Every slide requires descriptive `alt_text`. Every caption uses **3–5 relevant hashtags** (total caption ≤ 2,200 chars).
 
-## 5. Verification Before Batching or Publishing
-1. Run `python3 -m unittest discover -s tests -v` after any renderer, queue, or publisher change.
-2. Visually inspect rendered JPEGs before presenting drafts to the user.
-3. Never generate a full 7-day batch until the user approves the active template and tone.
+## 5. Weekly Batch Roadmap Protocol & Verification
+1. **Use pre-planned roadmap weeks first:** Every Sunday at 11:00 AM IST, inspect `queue.json` and `scripts/queue_manager.py status`. Unrendered roadmap stubs (`status == "draft"` with `slides == []`) are **not** finished drafts—pick the next upcoming Monday–Sunday batch (`2026-w53` on Sunday, Dec 27 for Dec 28–Jan 3; then `2027-w01`, `2027-w02`, `2027-w03` on following Sundays), fact-check all numbers/claims via web search, write natural sharp Hinglish or crisp editorial English (preferring relatable Indian examples), generate bespoke Option A studio visuals, and render all 7 via `scripts/queue_manager.py add-draft <spec.json> --replace` keeping `status: "draft"`.
+2. **After roadmap weeks are exhausted:** Once no unrendered planned week remains in `queue.json`, invent 7 fresh non-repeating ideas for the next ISO week (`YYYY-wWW`) and render them as `draft`.
+3. **Never auto-approve:** Present all 7 rendered carousels + a 2026 3:4 profile-grid preview in chat so the user can approve, tweak, reorder, or drop them on Sunday before Monday's 6:00 PM IST publish.
+4. **Tests & QA:** Run `python3 -m unittest discover -s tests -v` after any renderer, queue, or publisher change, and visually inspect rendered JPEGs before presenting drafts.
