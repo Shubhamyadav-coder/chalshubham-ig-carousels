@@ -114,5 +114,6 @@ Effective starting **`2026-w53`**, `@chalshubham` pivots away from repetitive bo
 - **Slide 6:** Clean transition to the real-world Indian/global mechanism (DMart, Amazon, UPI, ₹4,000 → ₹1,999, printers, Seoul highway, etc.).
 - **Slide 7:** Technical concept reveal + razor-sharp takeaway closer.
 - **Slide 8 (Mandatory CTA):** Dedicated Version 2 graph-paper editorial CTA with 4 tactile cutout action cards (**Like**, **Save**, contextual **Share**, and **Follow `@chalshubham`**).
+- **Zero Em-Dash Rule (Anti-AI-Slop Voice):** NEVER use em-dashes (`—` / `&mdash;`) or en-dashes (`–`) anywhere in slide copy, stickers, CTAs, or Instagram captions. Use clean periods, commas, colons, or crisp line breaks so the writing reads genuinely human.
 - **No AI-Slop Rush Rule:** Build, illustrate, and visually inspect **one carousel at a time**. Never force batch output with recycled templates or placeholder graphics when image generation is rate-limited.
 

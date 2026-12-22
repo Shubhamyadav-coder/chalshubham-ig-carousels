@@ -134,7 +134,7 @@ def build_slide8_cta(
       color: #122B24;
       transform: rotate(-1.5deg);
       display: inline-block;
-      margin-bottom: 10px;
+      margin-bottom: 18px;
     }
     .v2s8-h {
       font-family: 'EB Garamond', Georgia, serif;
@@ -274,7 +274,7 @@ def build_slide8_cta(
       <div>
         <div class="hand v2s8-kicker">{kicker_esc}</div>
         <h2 class="v2s8-h">{h1_esc}<br><span class="marker">{h_acc_esc}</span></h2>
-        <p class="v2s8-sub">One simple 60-second story on how money, tech, and power actually work&mdash;without the textbook jargon.</p>
+        <p class="v2s8-sub">One simple 60-second story on how money, tech, and power actually work. Zero textbook jargon.</p>
       </div>
 
       <div class="cta-grid-wrap">
@@ -1663,7 +1663,676 @@ def build_day2_w53_slides(art_dir: Path) -> list[str]:
     return [s1, s2, s3, s4, s5, s6, s7, s8]
 
 
-def render_slides_to_dir(html_slides: list[str], out_dir: Path, label: str = "V2") -> list[Path]:
+def build_day3_w53_slides(art_dir: Path) -> list[str]:
+    """Day 3 (2026-w53-03-zero-mdr-upi-funnel): Complete 8-slide Version 2 Editorial Fable. Zero em-dashes."""
+    uris = {f"s{i}": b64_uri(art_dir / f"s{i}.jpg") for i in (1, 2, 3, 4, 5, 7)}
+
+    # Slide 1 — Full-Bleed Deep Pine Cover (Sleek Rope Bridge + Glowing FREE Banner + Laughing Monkeys)
+    s1 = base_shell(
+        """
+        .d3s1 { background: #122B24; color: #F7F8F5; }
+        .d3s1-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 68%;
+        }
+        .d3s1-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.92) 34%, rgba(18,43,36,0.0) 50%, rgba(18,43,36,0.45) 100%);
+        }
+        .d3s1-copy {
+          position: relative; z-index: 6;
+          padding: 96px 88px 0 88px;
+        }
+        .d3s1-lead {
+          font-family: 'Inter', sans-serif;
+          font-size: 28px; font-weight: 600; color: rgba(247,248,245,0.82);
+          margin-bottom: 12px;
+        }
+        .d3s1-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 86px; font-weight: 800; line-height: 0.96; letter-spacing: -0.028em;
+          color: #F7F8F5;
+        }
+        .d3s1-sub {
+          margin-top: 22px;
+          font-family: 'Inter', sans-serif;
+          font-size: 29px; font-weight: 500; line-height: 1.40; color: rgba(247,248,245,0.88);
+          max-width: 820px;
+        }
+        .d3s1-sub strong { color: #C8E64C; font-weight: 800; }
+        .d3s1-swipe {
+          margin-top: 20px;
+          display: inline-flex; align-items: center; gap: 8px;
+          font-family: 'Inter Display', sans-serif;
+          font-size: 25px; font-weight: 800; color: #C8E64C;
+        }
+        .d3s1-note {
+          position: absolute;
+          right: 84px; top: 642px;
+          z-index: 9; text-align: right; color: #C8E64C;
+        }
+        """,
+        f"""
+        <div class="slide d3s1">
+          <img class="d3s1-art" src="{uris['s1']}" alt="" />
+          <div class="d3s1-grad"></div>
+
+          <div class="d3s1-copy">
+            <p class="d3s1-lead">A monkey builds the finest bridge in the jungle.</p>
+            <h1 class="d3s1-h">Then hangs a sign:<br><span class="marker">&ldquo;FREE FOREVER.&rdquo;</span></h1>
+            <p class="d3s1-sub">The other monkeys laugh behind his back.<br><strong>&ldquo;What an idiot. How does he even eat?&rdquo;</strong></p>
+            <div class="d3s1-swipe">Swipe &rarr;</div>
+          </div>
+
+          <div class="d3s1-note">
+            <div class="hand" style="font-size:34px; transform:rotate(3deg);">they have no idea</div>
+            <svg width="64" height="58" viewBox="0 0 64 58" fill="none" style="margin-left:auto; margin-right:64px; display:block;">
+              <path d="M44 6 C36 24, 24 38, 12 48" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M26 49 L10 49 L14 33" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.72);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>01 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 2 — Light Graph Paper + Framed New Yorker Cartoon Panel (The Habit)
+    s2 = base_shell(
+        """
+        .d3s2 { padding: 100px 92px 112px 92px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d3s2-hl {
+          font-family: 'Inter Display', 'Inter', sans-serif;
+          font-size: 46px; font-weight: 800; line-height: 1.24; letter-spacing: -0.028em;
+          display: inline;
+        }
+        .d3s2-prose {
+          margin-top: 30px;
+          font-family: 'EB Garamond', 'IBM Plex Serif', Georgia, serif;
+          font-size: 36px; line-height: 1.38; color: #1A2F28;
+          display: flex; flex-direction: column; gap: 18px;
+        }
+        .d3s2-prose strong { color: #122B24; font-weight: 700; }
+        .d3-ny-frame {
+          position: relative;
+          margin-top: 20px;
+          background: #FFFFFF;
+          border: 2.5px solid #122B24;
+          padding: 18px 20px 22px 20px;
+          box-shadow: 0 12px 28px rgba(18,43,36,0.09);
+        }
+        .d3-ny-img-wrap {
+          width: 100%;
+          aspect-ratio: 3 / 2;
+          overflow: hidden;
+          background: #FBFBF9;
+        }
+        .d3-ny-img-wrap img {
+          width: 100%; height: 100%; object-fit: cover;
+        }
+        .d3-ny-cap {
+          margin-top: 14px;
+          font-family: 'EB Garamond', Georgia, serif;
+          font-style: italic; font-size: 28px; color: #122B24; text-align: center;
+        }
+        """,
+        f"""
+        <div class="slide graph-paper d3s2">
+          <div>
+            <div><span class="d3s2-hl marker">Ten times a day. Zero toll.</span></div>
+            <div class="d3s2-prose">
+              <p>Soon, every monkey crosses his bridge for a berry, a leaf, or a quick favour. No toll. No friction.</p>
+              <p>Within a month, <strong>nobody remembers any other path.</strong></p>
+            </div>
+          </div>
+
+          <div class="d3-ny-frame">
+            <div class="d3-ny-img-wrap">
+              <img src="{uris['s2']}" alt="" />
+            </div>
+            <div class="d3-ny-cap">&ldquo;Why take the long way when this bridge is free?&rdquo;</div>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>02 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 3 — Full-Bleed Deep Pine Close-Up (The Notebook: Hand-Circled Word + Tally Margin Note)
+    s3 = base_shell(
+        """
+        .d3s3 { background: #122B24; color: #F7F8F5; }
+        .d3s3-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 68%;
+        }
+        .d3s3-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.90) 34%, rgba(18,43,36,0.0) 50%, rgba(18,43,36,0.40) 100%);
+        }
+        .d3s3-copy {
+          position: relative; z-index: 6;
+          padding: 96px 92px 0 92px;
+        }
+        .d3s3-kicker {
+          font-family: 'DkgHandwriting', cursive; font-size: 36px; color: #C8E64C;
+          transform: rotate(-1.8deg); display: inline-block; margin-bottom: 10px;
+        }
+        .d3s3-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 72px; font-weight: 800; line-height: 1.01; letter-spacing: -0.025em;
+          color: #F7F8F5;
+        }
+        .circle-watch {
+          position: relative; display: inline-block; color: #C8E64C; padding: 0 12px;
+        }
+        .circle-watch svg {
+          position: absolute; left: -14px; top: -8px; width: calc(100% + 28px); height: calc(100% + 22px);
+          pointer-events: none;
+        }
+        .d3s3-p {
+          margin-top: 24px;
+          font-family: 'Inter', sans-serif;
+          font-size: 30px; line-height: 1.42; color: rgba(247,248,245,0.90);
+          max-width: 840px;
+        }
+        .d3s3-p strong { color: #C8E64C; font-weight: 700; }
+        .d3s3-note {
+          position: absolute; left: 88px; top: 534px; z-index: 8; color: #C8E64C;
+        }
+        """,
+        f"""
+        <div class="slide d3s3">
+          <img class="d3s3-art" src="{uris['s3']}" alt="" />
+          <div class="d3s3-grad"></div>
+
+          <div class="d3s3-copy">
+            <div class="d3s3-kicker">while the jungle thinks he&rsquo;s running a charity...</div>
+            <h2 class="d3s3-h">
+              He sits quietly at the gate,<br>
+              <span class="circle-watch">watching.
+                <svg viewBox="0 0 320 96" fill="none" preserveAspectRatio="none">
+                  <path d="M18 54 C14 16, 120 6, 224 12 C298 16, 310 54, 290 74 C258 92, 66 92, 24 68 C8 58, 12 34, 48 22" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h2>
+            <p class="d3s3-p">He sees who crosses with <strong>full pockets,</strong> who crosses broke, and who runs short <strong>every Friday.</strong></p>
+          </div>
+
+          <div class="d3s3-note">
+            <div class="hand" style="font-size:33px; transform:rotate(-3deg);">quietly tallying every habit</div>
+            <svg width="110" height="72" viewBox="0 0 110 72" fill="none" style="display:block; margin:4px 0 0 90px;">
+              <path d="M12 8 C34 38, 66 52, 98 56" stroke="#C8E64C" stroke-width="4" stroke-linecap="round"/>
+              <path d="M84 44 L101 56 L84 67" stroke="#C8E64C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.68);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>03 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 4 — Full-Bleed Deep Pine Monsoon Rain (The Rainy Season + Unobstructed Tag Callout)
+    s4 = base_shell(
+        """
+        .d3s4 { background: #122B24; color: #F7F8F5; }
+        .d3s4-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 70%;
+        }
+        .d3s4-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.90) 34%, rgba(18,43,36,0.0) 50%, rgba(18,43,36,0.40) 100%);
+        }
+        .d3s4-copy {
+          position: relative; z-index: 6;
+          padding: 94px 92px 0 92px;
+        }
+        .d3s4-kicker {
+          font-family: 'DkgHandwriting', cursive; font-size: 38px; color: #C8E64C;
+          transform: rotate(-1.5deg); display: inline-block; margin-bottom: 10px;
+        }
+        .d3s4-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 64px; font-weight: 800; line-height: 1.02; letter-spacing: -0.025em;
+          color: #F7F8F5; max-width: 860px;
+        }
+        .d3s4-p {
+          margin-top: 22px;
+          font-family: 'Inter', sans-serif;
+          font-size: 29px; line-height: 1.42; color: rgba(247,248,245,0.90);
+          max-width: 840px;
+        }
+        .d3s4-p strong { color: #C8E64C; font-weight: 800; }
+        .d3s4-tag-note {
+          position: absolute;
+          left: 88px; top: 506px;
+          z-index: 9; color: #C8E64C;
+        }
+        .d3s4-tag-num {
+          position: absolute;
+          left: 556px; top: 1058px;
+          font-family: 'Inter Display', sans-serif;
+          font-size: 26px; font-weight: 900; color: #122B24;
+          transform: rotate(-16deg);
+          z-index: 8; pointer-events: none;
+        }
+        """,
+        f"""
+        <div class="slide d3s4">
+          <img class="d3s4-art" src="{uris['s4']}" alt="" />
+          <div class="d3s4-grad"></div>
+
+          <div class="d3s4-copy">
+            <div class="d3s4-kicker">then the monsoon hits.</div>
+            <h2 class="d3s4-h">One monkey needs an umbrella.<br>Another needs a loan.</h2>
+            <p class="d3s4-p">Who is standing right in front of them, the one face they already trust?<br><strong>The friendly monkey from the free bridge.</strong></p>
+          </div>
+
+          <div class="d3s4-tag-note">
+            <div class="hand" style="font-size:32px; transform:rotate(-3deg);">spot the handle tag</div>
+            <svg width="76" height="54" viewBox="0 0 76 54" fill="none" style="display:block; margin:2px 0 0 64px;">
+              <path d="M12 6 C24 26, 42 40, 64 46" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M50 36 L67 46 L53 53" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <span class="d3s4-tag-num">₹₹</span>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.72);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>04 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 5 — Light Warm Parchment Aerial Zoom-Out Map (The Real Business + Annotated Map Chips)
+    s5 = base_shell(
+        """
+        .d3s5 { background: #F7F8F5; color: #122B24; }
+        .d3s5-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center bottom;
+        }
+        .d3s5-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(247,248,245,0.98) 0%, rgba(247,248,245,0.90) 28%, rgba(247,248,245,0.0) 41%, rgba(247,248,245,0.0) 100%);
+        }
+        .d3s5-copy {
+          position: relative; z-index: 6;
+          padding: 92px 88px 0 88px;
+        }
+        .d3s5-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 68px; font-weight: 800; line-height: 1.01; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .d3s5-p {
+          margin-top: 20px;
+          font-family: 'Inter', sans-serif;
+          font-size: 28px; font-weight: 500; line-height: 1.40; color: #2D453E;
+          max-width: 850px;
+        }
+        .d3s5-p strong { color: #122B24; font-weight: 800; }
+        .map-chip-dark {
+          position: absolute; z-index: 9;
+          background: #122B24; color: #C8E64C;
+          border: 2.5px solid #122B24;
+          padding: 8px 18px; border-radius: 12px;
+          font-family: 'DkgHandwriting', cursive; font-size: 30px;
+          box-shadow: 6px 6px 0px rgba(18,43,36,0.22);
+        }
+        .map-chip-lime {
+          position: absolute; z-index: 9;
+          background: #C8E64C; color: #122B24;
+          border: 2.8px solid #122B24;
+          padding: 8px 18px; border-radius: 12px;
+          font-family: 'DkgHandwriting', cursive; font-size: 30px;
+          box-shadow: 7px 7px 0px #122B24;
+        }
+        .d3s5-handle-chip {
+          background: rgba(247, 248, 245, 0.92);
+          padding: 4px 12px; border-radius: 6px; color: #122B24;
+        }
+        """,
+        f"""
+        <div class="slide d3s5">
+          <img class="d3s5-art" src="{uris['s5']}" alt="" />
+          <div class="d3s5-grad"></div>
+
+          <div class="d3s5-copy">
+            <h2 class="d3s5-h">The bridge was <span class="marker">never</span><br>the business.</h2>
+            <p class="d3s5-p">He never needed a coin from the crossing. It was how he moved into their muscle memory, so he stood first in line when <strong>real money moved.</strong></p>
+          </div>
+
+          <div class="map-chip-dark" style="left:82px; top:858px; transform:rotate(-3deg);">tiny free bridge &darr;</div>
+          <div class="map-chip-lime" style="right:82px; top:456px; transform:rotate(2.5deg);">giant exit marketplace &darr;</div>
+
+          <div class="footer-mini" style="color:#122B24;">
+            <span class="d3s5-handle-chip"><strong>@chalshubham</strong></span>
+            <span class="d3s5-handle-chip">05 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 6 — cde678cc Tactile Cutout Phone + UPI Funnel Collage (₹20 Chai -> ₹0 -> Loans, Insurance, Credit)
+    s6 = base_shell(
+        """
+        .d3s6 { padding: 92px 88px 118px 88px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d3s6-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 62px; font-weight: 800; line-height: 1.05; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .price-sans {
+          font-family: 'Inter Display', 'Inter', sans-serif;
+          font-size: 54px; font-weight: 900; letter-spacing: -0.03em;
+        }
+        .upi-stage {
+          position: relative;
+          height: 548px;
+          margin: 8px -6px;
+        }
+        /* Minimalist Deep Pine Smartphone Cutout */
+        .phone-cutout {
+          position: absolute; left: 10px; top: 32px;
+          width: 316px; height: 484px;
+          background: #122B24;
+          border: 4px solid #0B1B16;
+          border-radius: 36px;
+          box-shadow: 14px 14px 0px #C8E64C;
+          transform: rotate(-2.2deg);
+          padding: 24px 24px 26px 24px;
+          display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+          color: #F7F8F5;
+          z-index: 6;
+        }
+        .phone-notch {
+          width: 96px; height: 12px; border-radius: 99px;
+          background: rgba(247,248,245,0.16);
+        }
+        .qr-box {
+          width: 152px; height: 152px;
+          background: #F7F8F5; border-radius: 16px;
+          padding: 14px;
+          display: flex; align-items: center; justify-content: center;
+        }
+        .phone-amt {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 60px; font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+          color: #C8E64C;
+        }
+        .phone-zero-badge {
+          width: 100%; text-align: center;
+          background: rgba(200,230,76,0.14);
+          border: 1.8px solid rgba(200,230,76,0.55);
+          border-radius: 10px;
+          padding: 9px 10px;
+          font-family: 'DM Mono', monospace;
+          font-size: 14px; font-weight: 700; letter-spacing: 0.08em;
+          color: #C8E64C;
+        }
+        .funnel-arrows {
+          position: absolute; left: 322px; top: 52px;
+          width: 168px; height: 444px;
+          z-index: 4; pointer-events: none;
+        }
+        .funnel-stack {
+          position: absolute; right: 6px; top: 24px;
+          width: 410px;
+          display: flex; flex-direction: column; gap: 22px;
+          z-index: 7;
+        }
+        .f-card {
+          border-radius: 16px;
+          padding: 18px 22px;
+          display: flex; align-items: center; gap: 18px;
+        }
+        .f-card-w {
+          background: #FFFFFF; border: 2.8px solid #122B24; color: #122B24;
+          box-shadow: 9px 9px 0px rgba(18,43,36,0.14);
+        }
+        .f-card-l {
+          background: #C8E64C; border: 2.8px solid #122B24; color: #122B24;
+          box-shadow: 10px 10px 0px #122B24;
+        }
+        .f-card-p {
+          background: #122B24; border: 2.8px solid #122B24; color: #F7F8F5;
+          box-shadow: 10px 10px 0px #C8E64C;
+        }
+        .f-ico {
+          width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+          display: flex; align-items: center; justify-content: center;
+        }
+        .f-tag {
+          font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700;
+          letter-spacing: 0.12em; opacity: 0.72;
+        }
+        .f-title {
+          font-family: 'Inter Display', sans-serif; font-size: 29px; font-weight: 900;
+          letter-spacing: -0.025em; line-height: 1.08; margin-top: 2px;
+        }
+        .f-sub {
+          font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500;
+          line-height: 1.3; margin-top: 4px;
+        }
+        .d3s6-bottom {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 31px; font-weight: 800; line-height: 1.28; letter-spacing: -0.022em;
+          color: #122B24;
+        }
+        """,
+        """
+        <div class="slide graph-paper d3s6">
+          <div>
+            <div class="hand" style="font-size:34px; color:#122B24; margin-bottom:6px;">now look at your own phone &darr;</div>
+            <h2 class="d3s6-h">Your <span class="price-sans">₹20</span> UPI chai earns<br>the app <span class="price-sans marker">₹0.</span></h2>
+          </div>
+
+          <div class="upi-stage">
+            <!-- Left Deep Pine Phone Cutout -->
+            <div class="phone-cutout">
+              <div class="phone-notch"></div>
+              <div class="qr-box">
+                <svg width="120" height="120" viewBox="0 0 120 120" fill="#122B24">
+                  <rect x="4" y="4" width="34" height="34" rx="4" fill="none" stroke="#122B24" stroke-width="6"/>
+                  <rect x="14" y="14" width="14" height="14" rx="2"/>
+                  <rect x="82" y="4" width="34" height="34" rx="4" fill="none" stroke="#122B24" stroke-width="6"/>
+                  <rect x="92" y="14" width="14" height="14" rx="2"/>
+                  <rect x="4" y="82" width="34" height="34" rx="4" fill="none" stroke="#122B24" stroke-width="6"/>
+                  <rect x="14" y="92" width="14" height="14" rx="2"/>
+                  <rect x="50" y="8" width="10" height="10"/><rect x="64" y="20" width="10" height="10"/>
+                  <rect x="48" y="48" width="24" height="24" rx="4" fill="#C8E64C" stroke="#122B24" stroke-width="4"/>
+                  <rect x="8" y="52" width="12" height="12"/><rect x="26" y="60" width="10" height="10"/>
+                  <rect x="82" y="50" width="12" height="12"/><rect x="102" y="56" width="12" height="12"/>
+                  <rect x="52" y="84" width="12" height="12"/><rect x="70" y="98" width="14" height="14"/>
+                  <rect x="92" y="82" width="22" height="10"/><rect x="96" y="100" width="18" height="14"/>
+                </svg>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-family:'DM Mono',monospace; font-size:14px; letter-spacing:0.12em; color:#8F9C94;">DAILY CHAI SCAN</div>
+                <div class="phone-amt">₹20</div>
+              </div>
+              <div class="phone-zero-badge">APP EARNS: ₹0 (ZERO MDR)</div>
+            </div>
+
+            <!-- Branching Funnel Arrows -->
+            <svg class="funnel-arrows" viewBox="0 0 168 444" fill="none">
+              <path d="M8 222 C66 222, 76 62, 152 62" stroke="#122B24" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>
+              <path d="M138 50 L156 62 L138 74" stroke="#122B24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <path d="M8 222 C64 222, 92 222, 152 222" stroke="#122B24" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M138 210 L156 222 L138 234" stroke="#122B24" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <path d="M8 222 C66 222, 76 382, 152 382" stroke="#122B24" stroke-width="4" stroke-dasharray="8 7" stroke-linecap="round"/>
+              <path d="M138 370 L156 382 L138 394" stroke="#122B24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Right 3 Monetization Cutout Stickers -->
+            <div class="funnel-stack">
+              <div class="f-card f-card-w" style="transform: rotate(1.4deg);">
+                <div class="f-ico" style="background:#F0F5E4; border:2px solid #122B24;">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#122B24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="f-tag">FRONT DOOR 01</div>
+                  <div class="f-title">Instant Loans</div>
+                  <div class="f-sub" style="color:#364F46;">High-margin personal &amp; merchant loans.</div>
+                </div>
+              </div>
+
+              <div class="f-card f-card-l" style="transform: rotate(-1.5deg);">
+                <div class="f-ico" style="background:#122B24;">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8E64C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="f-tag" style="opacity:0.85;">FRONT DOOR 02</div>
+                  <div class="f-title">Insurance</div>
+                  <div class="f-sub" style="color:#122B24; font-weight:600;">One-tap bike, health &amp; travel cover.</div>
+                </div>
+              </div>
+
+              <div class="f-card f-card-p" style="transform: rotate(1.1deg);">
+                <div class="f-ico" style="background:rgba(200,230,76,0.16); border:2px solid #C8E64C;">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8E64C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="f-tag" style="color:#C8E64C; opacity:1;">FRONT DOOR 03</div>
+                  <div class="f-title">Credit &amp; Wealth</div>
+                  <div class="f-sub" style="color:rgba(247,248,245,0.85);">Co-branded cards &amp; mutual funds.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="d3s6-bottom">You don&rsquo;t open your bank app ten times a day. You open your UPI app without thinking. <span class="marker">That reflex pays for a million free scans.</span></p>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>06 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 7 — Deep Pine Poetic Closer (Tiny Bridge in Distance -> Glowing Exit Doorway + Hand-Circled Reveal)
+    s7 = base_shell(
+        """
+        .d3s7 { background: #122B24; color: #F7F8F5; }
+        .d3s7-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 68%;
+        }
+        .d3s7-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.92) 39%, rgba(18,43,36,0.0) 55%, rgba(18,43,36,0.38) 100%);
+        }
+        .d3s7-copy {
+          position: relative; z-index: 6;
+          padding: 96px 92px 0 92px;
+        }
+        .d3s7-hand-top {
+          font-size: 35px; color: #C8E64C; transform: rotate(-1.5deg); display: inline-block; margin-bottom: 14px;
+        }
+        .d3s7-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 72px; font-weight: 800; line-height: 1.01; letter-spacing: -0.025em;
+          color: #F7F8F5;
+        }
+        .circle-exit {
+          position: relative; display: inline-block; color: #C8E64C; padding: 0 12px;
+        }
+        .circle-exit svg {
+          position: absolute; left: -16px; top: -10px; width: calc(100% + 32px); height: calc(100% + 24px);
+          pointer-events: none;
+        }
+        .d3s7-body {
+          margin-top: 26px;
+          font-family: 'Inter', sans-serif;
+          font-size: 32px; line-height: 1.42; color: rgba(247,248,245,0.92);
+          max-width: 840px;
+        }
+        .d3s7-body strong { color: #C8E64C; font-weight: 800; }
+        .d3s7-bridge-note {
+          position: absolute; left: 96px; top: 816px; z-index: 8; color: rgba(247,248,245,0.72);
+        }
+        .d3s7-door-note {
+          position: absolute; right: 92px; top: 562px; z-index: 8; color: #C8E64C; text-align: right;
+        }
+        """,
+        f"""
+        <div class="slide d3s7">
+          <img class="d3s7-art" src="{uris['s7']}" alt="" />
+          <div class="d3s7-grad"></div>
+
+          <div class="d3s7-copy">
+            <div class="hand d3s7-hand-top">when a billion-dollar company gives it away free...</div>
+            <h2 class="d3s7-h">
+              Stop asking how they survive.<br>Look
+              <span class="circle-exit">at the exit.
+                <svg viewBox="0 0 340 96" fill="none" preserveAspectRatio="none">
+                  <path d="M18 54 C14 16, 128 6, 240 12 C318 16, 330 54, 308 74 C272 92, 68 92, 24 68 C8 58, 12 34, 52 22" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h2>
+            <p class="d3s7-body">Walk to the end of the free bridge, and see <strong>what they built waiting for you at the exit.</strong></p>
+          </div>
+
+          <div class="d3s7-bridge-note">
+            <div class="hand" style="font-size:29px; transform:rotate(-3deg);">the free hook &darr;</div>
+          </div>
+
+          <div class="d3s7-door-note">
+            <div class="hand" style="font-size:34px; transform:rotate(2deg);">the real business</div>
+            <svg width="56" height="58" viewBox="0 0 56 58" fill="none" style="margin-left:auto; margin-right:52px; display:block;">
+              <path d="M26 4 C28 22, 26 38, 24 50" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M13 40 L24 53 L36 41" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.68);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>07 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 8 — Dedicated Like / Save / Share / Follow CTA (Contextual to Day 3, Zero Em-Dashes)
+    s8 = build_slide8_cta(
+        cta_kicker="next time an app fights to give you something free...",
+        cta_share_copy="Send to someone who wonders how UPI apps make money.",
+        headline_line1="Keep this lesson",
+        headline_accent="in your pocket.",
+        total_slides=8,
+    )
+
+    return [s1, s2, s3, s4, s5, s6, s7, s8]
+
+
+def render_slides_to_dir(
+    html_slides: list[str],
+    out_dir: Path,
+    label: str = "V2",
+    forbid_em_dash: bool = False,
+) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     launch_kwargs = {"headless": True}
     if Path(CHROME_EXE).exists():
@@ -1677,6 +2346,10 @@ def render_slides_to_dir(html_slides: list[str], out_dir: Path, label: str = "V2
             for idx, html_doc in enumerate(html_slides, start=1):
                 page.set_content(html_doc, wait_until="load")
                 page.evaluate("() => document.fonts.ready")
+                if forbid_em_dash:
+                    visible_text = page.evaluate("() => document.body.innerText || ''")
+                    if "\u2014" in visible_text or "\u2013" in visible_text:
+                        raise RuntimeError(f"Slide {idx} contains forbidden em/en-dash character!")
                 overflow = page.evaluate(
                     """() => {
                         const s = document.querySelector('.slide');
@@ -1714,7 +2387,7 @@ def render_slides_to_dir(html_slides: list[str], out_dir: Path, label: str = "V2
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render Version 2 Story-First Editorial Fable carousels.")
-    parser.add_argument("--day", type=int, choices=[1, 2], default=1, help="Day number in 2026-w53 to render.")
+    parser.add_argument("--day", type=int, choices=[1, 2, 3], default=1, help="Day number in 2026-w53 to render.")
     parser.add_argument("--out", type=Path, required=True, help="Output directory for 1080x1350 JPEGs.")
     args = parser.parse_args()
 
@@ -1726,6 +2399,10 @@ def main() -> int:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-02"
         slides = build_day2_w53_slides(art_dir)
         render_slides_to_dir(slides, args.out, label="2026-w53-02")
+    elif args.day == 3:
+        art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-03"
+        slides = build_day3_w53_slides(art_dir)
+        render_slides_to_dir(slides, args.out, label="2026-w53-03", forbid_em_dash=True)
     return 0
 
 
