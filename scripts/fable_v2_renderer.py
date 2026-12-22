@@ -2978,6 +2978,620 @@ def build_day4_w53_slides(art_dir: Path) -> list[str]:
     return [s1, s2, s3, s4, s5, s6, s7, s8]
 
 
+def build_day5_w53_slides(art_dir: Path) -> list[str]:
+    """Day 5 (2026-w53-05-ai-data-moat-myth): Complete 8-slide Version 2 Editorial Fable. Zero em-dashes."""
+    uris = {f"s{i}": b64_uri(art_dir / f"s{i}.jpg") for i in (1, 2, 3, 4, 5, 7)}
+
+    # Slide 1 — Dark Deep Pine Hero Cover (Elder Scroll Cave vs Young Monkey with Glowing Compass)
+    s1 = base_shell(
+        """
+        .d5s1 { background: #122B24; color: #F7F8F5; }
+        .d5s1-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 72%;
+        }
+        .d5s1-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.92) 36%, rgba(18,43,36,0.0) 50%, rgba(18,43,36,0.42) 100%);
+        }
+        .d5s1-copy {
+          position: relative; z-index: 6;
+          padding: 92px 88px 0 88px;
+        }
+        .d5s1-lead {
+          font-family: 'Inter', sans-serif;
+          font-size: 27px; font-weight: 600; color: rgba(247,248,245,0.82);
+          margin-bottom: 12px;
+        }
+        .d5s1-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 76px; font-weight: 800; line-height: 0.99; letter-spacing: -0.028em;
+          color: #F7F8F5;
+        }
+        .d5s1-sub {
+          margin-top: 20px;
+          font-family: 'Inter', sans-serif;
+          font-size: 29px; font-weight: 500; line-height: 1.40; color: rgba(247,248,245,0.88);
+          max-width: 820px;
+        }
+        .d5s1-sub strong { color: #C8E64C; font-weight: 800; }
+        .d5s1-swipe {
+          margin-top: 18px;
+          font-family: 'Inter Display', sans-serif;
+          font-size: 25px; font-weight: 800; color: #C8E64C;
+        }
+        .d5s1-note {
+          position: absolute; right: 54px; top: 626px; z-index: 9;
+          text-align: right; color: #C8E64C;
+        }
+        """,
+        f"""
+        <div class="slide d5s1">
+          <img class="d5s1-art" src="{uris['s1']}" alt="" />
+          <div class="d5s1-grad"></div>
+
+          <div class="d5s1-copy">
+            <p class="d5s1-lead">An elder monkey guards a cave stacked with ten years of scrolls.</p>
+            <h1 class="d5s1-h">&ldquo;Look at my pile.&rdquo;<br>Then a young monkey walks past <span class="marker">empty-handed.</span></h1>
+            <p class="d5s1-sub"><strong>And takes his whole crowd in a weekend.</strong></p>
+            <div class="d5s1-swipe">Swipe &rarr;</div>
+          </div>
+
+          <div class="d5s1-note">
+            <div class="hand" style="font-size:33px; transform:rotate(2deg);">just one live compass</div>
+            <svg width="58" height="62" viewBox="0 0 58 62" fill="none" style="margin-left:auto; margin-right:18px; display:block;">
+              <path d="M22 4 C30 22, 34 38, 34 54" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M22 44 L34 56 L46 44" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.72);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>01 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 2 — Light Graph Paper + Framed New Yorker Cartoon (The Old Law: Scroll Hoarders)
+    s2 = base_shell(
+        """
+        .d5s2 { padding: 98px 92px 112px 92px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d5s2-hl {
+          font-family: 'Inter Display', 'Inter', sans-serif;
+          font-size: 44px; font-weight: 800; line-height: 1.24; letter-spacing: -0.028em;
+          display: inline;
+        }
+        .d5s2-prose {
+          margin-top: 26px;
+          font-family: 'EB Garamond', 'IBM Plex Serif', Georgia, serif;
+          font-size: 35px; line-height: 1.38; color: #1A2F28;
+          display: flex; flex-direction: column; gap: 16px;
+        }
+        .d5s2-prose strong { color: #122B24; font-weight: 700; }
+        .d5-ny-frame {
+          position: relative;
+          margin-top: 16px;
+          background: #FFFFFF;
+          border: 2.5px solid #122B24;
+          padding: 18px 20px 22px 20px;
+          box-shadow: 0 12px 28px rgba(18,43,36,0.09);
+        }
+        .d5-ny-img-wrap {
+          width: 100%;
+          aspect-ratio: 3 / 2;
+          overflow: hidden;
+          background: #FBFBF9;
+        }
+        .d5-ny-img-wrap img {
+          width: 100%; height: 100%; object-fit: cover;
+        }
+        .d5-ny-cap {
+          margin-top: 14px;
+          font-family: 'EB Garamond', Georgia, serif;
+          font-style: italic; font-size: 27px; color: #122B24; text-align: center;
+        }
+        """,
+        f"""
+        <div class="slide graph-paper d5s2">
+          <div>
+            <div><span class="d5s2-hl marker">The old law: hoard the biggest pile.</span></div>
+            <div class="d5s2-prose">
+              <p>For years, the jungle ran on one sacred rule: whoever hoards the most old maps wins.</p>
+              <p>Every monkey spent seasons stuffing caves with bark and notes, calling it an <strong>&ldquo;unbreakable fortress.&rdquo;</strong></p>
+            </div>
+          </div>
+
+          <div class="d5-ny-frame">
+            <div class="d5-ny-img-wrap">
+              <img src="{uris['s2']}" alt="" />
+            </div>
+            <div class="d5-ny-cap">&ldquo;Quick, check if his scroll pile is taller than mine.&rdquo;</div>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>02 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 3 — Full-Bleed Deep Pine Overhead Contour Map (The Overnight Shift + Map Callouts)
+    s3 = base_shell(
+        """
+        .d5s3 { background: #122B24; color: #F7F8F5; }
+        .d5s3-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center bottom;
+        }
+        .d5s3-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.90) 35%, rgba(18,43,36,0.0) 49%, rgba(18,43,36,0.0) 82%, rgba(18,43,36,0.68) 100%);
+        }
+        .d5s3-copy {
+          position: relative; z-index: 6;
+          padding: 94px 88px 0 88px;
+        }
+        .d5s3-kicker {
+          font-family: 'DkgHandwriting', cursive; font-size: 38px; color: #C8E64C;
+          transform: rotate(-1.5deg); display: inline-block; margin-bottom: 12px;
+        }
+        .d5s3-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 66px; font-weight: 800; line-height: 1.02; letter-spacing: -0.025em;
+          color: #F7F8F5;
+        }
+        .circle-stop {
+          position: relative; display: inline-block; color: #C8E64C; padding: 0 24px 0 18px;
+        }
+        .circle-stop svg {
+          position: absolute; left: -16px; top: -10px; width: calc(100% + 36px); height: calc(100% + 24px);
+          pointer-events: none;
+        }
+        .d5s3-p {
+          margin-top: 22px;
+          font-family: 'Inter', sans-serif;
+          font-size: 29px; line-height: 1.42; color: rgba(247,248,245,0.90);
+          max-width: 850px;
+        }
+        .d5s3-chip {
+          position: absolute; z-index: 9;
+          background: rgba(18, 43, 36, 0.92);
+          border: 2.2px solid #C8E64C;
+          color: #C8E64C;
+          padding: 7px 16px; border-radius: 10px;
+          font-family: 'DkgHandwriting', cursive; font-size: 29px;
+        }
+        """,
+        f"""
+        <div class="slide d5s3">
+          <img class="d5s3-art" src="{uris['s3']}" alt="" />
+          <div class="d5s3-grad"></div>
+
+          <div class="d5s3-copy">
+            <div class="d5s3-kicker">then the sky cleared.</div>
+            <h2 class="d5s3-h">
+              His cave didn&rsquo;t lose a single page.<br>
+              It just
+              <span class="circle-stop">stopped mattering.
+                <svg viewBox="0 0 500 96" fill="none" preserveAspectRatio="none">
+                  <path d="M18 54 C12 16, 180 6, 368 12 C486 16, 496 54, 474 74 C412 92, 88 92, 26 68 C8 58, 12 34, 66 22" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h2>
+            <p class="d5s3-p">Suddenly, any monkey in the forest could look up and read the whole terrain without ever opening a scroll.</p>
+          </div>
+
+          <div class="d5s3-chip" style="right:84px; top:514px; background:#C8E64C; color:#122B24; transform:rotate(2deg);">entire terrain lit clearly &darr;</div>
+          <div class="d5s3-chip" style="left:82px; bottom:296px; transform:rotate(-2.5deg);">10 years of scrolls (tiny) &darr;</div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.86);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>03 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 4 — Full-Bleed Deep Pine Dramatic Close-Up (The Museum: Crumbling Scroll)
+    s4 = base_shell(
+        """
+        .d5s4 { background: #122B24; color: #F7F8F5; }
+        .d5s4-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 72%;
+        }
+        .d5s4-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.92) 34%, rgba(18,43,36,0.0) 50%, rgba(18,43,36,0.40) 100%);
+        }
+        .d5s4-copy {
+          position: relative; z-index: 6;
+          padding: 94px 88px 0 88px;
+        }
+        .d5s4-lead {
+          font-family: 'Inter', sans-serif;
+          font-size: 27px; font-weight: 700; color: #C8E64C; margin-bottom: 12px;
+        }
+        .d5s4-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 64px; font-weight: 800; line-height: 1.03; letter-spacing: -0.025em;
+          color: #F7F8F5; max-width: 860px;
+        }
+        .d5s4-sub {
+          margin-top: 18px;
+          font-family: 'Inter', sans-serif;
+          font-size: 29px; line-height: 1.40; color: rgba(247,248,245,0.86);
+        }
+        .d5s4-pill {
+          display: inline-block; margin-top: 22px;
+          background: #C8E64C; color: #122B24;
+          padding: 13px 24px; border-radius: 12px;
+          font-family: 'Inter Display', sans-serif; font-size: 25px; font-weight: 900;
+          box-shadow: 0 12px 26px rgba(0,0,0,0.34);
+        }
+        """,
+        f"""
+        <div class="slide d5s4">
+          <img class="d5s4-art" src="{uris['s4']}" alt="" />
+          <div class="d5s4-grad"></div>
+
+          <div class="d5s4-copy">
+            <p class="d5s4-lead">Look inside the cave.</p>
+            <h2 class="d5s4-h">Half his scrolls mapped rivers that dried up three summers ago.</h2>
+            <p class="d5s4-sub">The other half were too messy to read.</p>
+            <div class="d5s4-pill">He wasn&rsquo;t guarding a fortress. He was paying rent on a museum.</div>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.72);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>04 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 5 — Light Warm Parchment Storybook Poster (The Real Edge: Live Glowing Trail)
+    s5 = base_shell(
+        """
+        .d5s5 { background: #F7F8F5; color: #122B24; }
+        .d5s5-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 68%;
+        }
+        .d5s5-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(247,248,245,0.98) 0%, rgba(247,248,245,0.92) 30%, rgba(247,248,245,0.0) 44%, rgba(247,248,245,0.0) 100%);
+        }
+        .d5s5-copy {
+          position: relative; z-index: 6;
+          padding: 92px 88px 0 88px;
+        }
+        .d5s5-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 64px; font-weight: 800; line-height: 1.03; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .d5s5-p {
+          margin-top: 20px;
+          font-family: 'Inter', sans-serif;
+          font-size: 28px; font-weight: 500; line-height: 1.42; color: #2D453E;
+          max-width: 860px;
+        }
+        .d5s5-p strong { color: #122B24; font-weight: 800; }
+        .d5s5-note {
+          position: absolute; right: 112px; top: 446px; z-index: 8;
+          color: #122B24; text-align: right;
+        }
+        .d5s5-chip {
+          background: rgba(247, 248, 245, 0.92);
+          padding: 4px 12px; border-radius: 6px; color: #122B24;
+        }
+        """,
+        f"""
+        <div class="slide d5s5">
+          <img class="d5s5-art" src="{uris['s5']}" alt="" />
+          <div class="d5s5-grad"></div>
+
+          <div class="d5s5-copy">
+            <h2 class="d5s5-h">He wasn&rsquo;t hoarding old maps.<br>He was <span class="marker">walking beside them.</span></h2>
+            <p class="d5s5-p">Watching every stumble, every shortcut, every turn travelers took today, and redrawing the trail <strong>in real time.</strong></p>
+          </div>
+
+          <div class="d5s5-note">
+            <div class="hand" style="font-size:33px; transform:rotate(2deg);">watching every shortcut live</div>
+            <svg width="72" height="58" viewBox="0 0 72 58" fill="none" style="margin-left:auto; margin-right:64px; display:block;">
+              <path d="M54 6 C40 22, 26 36, 14 48" stroke="#122B24" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M28 49 L12 49 L16 33" stroke="#122B24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini" style="color:#122B24;">
+            <span class="d5s5-chip"><strong>@chalshubham</strong></span>
+            <span class="d5s5-chip">05 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 6 — Light Graph Paper + Torn-Paper Side-by-Side Architecture Collage (Archive vs Live Workflow)
+    s6 = base_shell(
+        """
+        .d5s6 { padding: 90px 88px 110px 88px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d5s6-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 62px; font-weight: 800; line-height: 1.04; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .moat-split-wrap {
+          position: relative;
+          height: 556px;
+          margin: 12px -4px;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          border-radius: 22px;
+          overflow: hidden;
+          border: 3.5px solid #122B24;
+          box-shadow: 14px 14px 0px rgba(18,43,36,0.16);
+        }
+        .moat-left {
+          background: #E2E7E3;
+          color: #2B3B34;
+          padding: 36px 40px 34px 34px;
+          display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .moat-right {
+          background: #122B24;
+          color: #F7F8F5;
+          padding: 36px 34px 34px 46px;
+          display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .moat-seam {
+          position: absolute; left: 50%; top: 0; width: 32px; height: 556px;
+          transform: translateX(-50%); z-index: 8; pointer-events: none;
+        }
+        .moat-tag {
+          font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 700;
+          letter-spacing: 0.14em; text-transform: uppercase;
+        }
+        .moat-title {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 46px; font-weight: 800; line-height: 1.02; margin-top: 6px;
+        }
+        .moat-visual {
+          height: 236px;
+          display: flex; align-items: center; justify-content: center;
+        }
+        .moat-badge-gray {
+          display: inline-block; align-self: flex-start;
+          background: #C4CEC8; color: #1F3029;
+          padding: 9px 16px; border-radius: 10px;
+          font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.08em;
+        }
+        .moat-badge-lime {
+          display: inline-block; align-self: flex-start;
+          background: #C8E64C; color: #122B24;
+          padding: 9px 16px; border-radius: 10px;
+          font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 0.08em;
+        }
+        .moat-points {
+          font-family: 'Inter', sans-serif; font-size: 19px; font-weight: 500; line-height: 1.38;
+        }
+        .d5s6-bottom {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 31px; font-weight: 800; line-height: 1.32; letter-spacing: -0.022em;
+          color: #122B24;
+        }
+        """,
+        """
+        <div class="slide graph-paper d5s6">
+          <div>
+            <div class="hand" style="font-size:34px; color:#122B24; margin-bottom:20px;">every AI founder still says: &ldquo;our data is our moat.&rdquo;</div>
+            <h2 class="d5s6-h">A static database isn&rsquo;t a moat.<br>It&rsquo;s a <span class="marker">storage bill.</span></h2>
+          </div>
+
+          <div class="moat-split-wrap">
+            <!-- Left: Static Archive -->
+            <div class="moat-left">
+              <div>
+                <div class="moat-tag" style="color:#5A6C64;">OLD PLAYBOOK</div>
+                <div class="moat-title">Archive</div>
+              </div>
+
+              <div class="moat-visual">
+                <svg width="218" height="202" viewBox="0 0 218 202" fill="none">
+                  <!-- Stacked dusty static database cylinders -->
+                  <ellipse cx="105" cy="162" rx="76" ry="20" fill="#B2BEB7" stroke="#5A6C64" stroke-width="3"/>
+                  <path d="M29 128 V162 C29 173 63 182 105 182 C147 182 181 173 181 162 V128" fill="#C6D0CA" stroke="#5A6C64" stroke-width="3"/>
+                  <ellipse cx="105" cy="128" rx="76" ry="20" fill="#D4DDD7" stroke="#5A6C64" stroke-width="3"/>
+
+                  <path d="M29 92 V126 C29 137 63 146 105 146 C147 146 181 137 181 126 V92" fill="#C6D0CA" stroke="#5A6C64" stroke-width="3"/>
+                  <ellipse cx="105" cy="92" rx="76" ry="20" fill="#D4DDD7" stroke="#5A6C64" stroke-width="3"/>
+
+                  <path d="M29 56 V90 C29 101 63 110 105 110 C147 110 181 101 181 90 V56" fill="#C6D0CA" stroke="#5A6C64" stroke-width="3"/>
+                  <ellipse cx="105" cy="56" rx="76" ry="20" fill="#E6ECE8" stroke="#5A6C64" stroke-width="3"/>
+                  <!-- Delicate cobweb on top-right shoulder -->
+                  <g stroke="#6D7D75" stroke-width="1.6" stroke-linecap="round" opacity="0.78">
+                    <line x1="196" y1="16" x2="148" y2="42"/>
+                    <line x1="196" y1="16" x2="170" y2="58"/>
+                    <line x1="196" y1="16" x2="196" y2="66"/>
+                    <path d="M180 25 Q183 34 196 34" fill="none"/>
+                    <path d="M164 34 Q173 46 196 50" fill="none"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div>
+                <p class="moat-points" style="margin-bottom:14px;">Off-the-shelf AI already reasons out of the box. Old rows decay quietly.</p>
+                <span class="moat-badge-gray">STORAGE BILL</span>
+              </div>
+            </div>
+
+            <!-- Jagged Torn-Paper Vertical Seam -->
+            <svg class="moat-seam" viewBox="0 0 32 556" preserveAspectRatio="none">
+              <path d="M11 0 L20 28 L9 58 L22 92 L10 126 L21 162 L9 198 L22 236 L10 274 L21 312 L9 352 L22 392 L10 432 L21 474 L9 514 L18 556 L25 556 L17 514 L27 474 L16 432 L28 392 L16 352 L27 312 L16 274 L28 236 L16 198 L27 162 L16 126 L28 92 L16 58 L26 28 L18 0 Z" fill="#F7F8F5"/>
+            </svg>
+
+            <!-- Right: Live Workflow Feedback Loop -->
+            <div class="moat-right">
+              <div>
+                <div class="moat-tag" style="color:#C8E64C;">REAL AI MOAT</div>
+                <div class="moat-title" style="color:#F7F8F5;">Live Workflow</div>
+              </div>
+
+              <div class="moat-visual">
+                <svg width="268" height="218" viewBox="0 0 268 218" fill="none">
+                  <defs>
+                    <filter id="limeGlowLoop" x="-25%" y="-25%" width="150%" height="150%">
+                      <feGaussianBlur stdDeviation="5" result="b"/>
+                      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                  </defs>
+                  <!-- Luminous circular feedback arcs -->
+                  <path d="M134 26 A82 82 0 0 1 216 108" stroke="#C8E64C" stroke-width="5" stroke-linecap="round" filter="url(#limeGlowLoop)"/>
+                  <polygon points="216,118 206,100 226,100" fill="#C8E64C"/>
+
+                  <path d="M216 110 A82 82 0 0 1 134 192" stroke="#C8E64C" stroke-width="5" stroke-linecap="round" filter="url(#limeGlowLoop)"/>
+                  <polygon points="124,192 142,182 142,202" fill="#C8E64C"/>
+
+                  <path d="M132 192 A82 82 0 0 1 52 110" stroke="#C8E64C" stroke-width="5" stroke-linecap="round" filter="url(#limeGlowLoop)"/>
+                  <polygon points="52,100 42,118 62,118" fill="#C8E64C"/>
+
+                  <path d="M52 108 A82 82 0 0 1 132 26" stroke="#C8E64C" stroke-width="5" stroke-linecap="round" filter="url(#limeGlowLoop)"/>
+                  <polygon points="142,26 124,16 124,36" fill="#C8E64C"/>
+
+                  <!-- 4 Crisp Node Pills -->
+                  <rect x="86" y="8" width="96" height="32" rx="8" fill="#1A3B31" stroke="#C8E64C" stroke-width="2"/>
+                  <text x="134" y="29" text-anchor="middle" fill="#F7F8F5" font-family="DM Mono, monospace" font-size="13" font-weight="700">ACTION</text>
+
+                  <rect x="172" y="92" width="90" height="32" rx="8" fill="#1A3B31" stroke="#C8E64C" stroke-width="2"/>
+                  <text x="217" y="113" text-anchor="middle" fill="#F7F8F5" font-family="DM Mono, monospace" font-size="13" font-weight="700">CONTEXT</text>
+
+                  <rect x="86" y="176" width="96" height="32" rx="8" fill="#C8E64C"/>
+                  <text x="134" y="197" text-anchor="middle" fill="#122B24" font-family="DM Mono, monospace" font-size="13" font-weight="700">SHARPER</text>
+
+                  <rect x="6" y="92" width="90" height="32" rx="8" fill="#1A3B31" stroke="#C8E64C" stroke-width="2"/>
+                  <text x="51" y="113" text-anchor="middle" fill="#F7F8F5" font-family="DM Mono, monospace" font-size="13" font-weight="700">HABIT</text>
+
+                  <!-- Center core spark -->
+                  <circle cx="134" cy="109" r="24" fill="rgba(200,230,76,0.14)" stroke="#C8E64C" stroke-width="2"/>
+                  <text x="134" y="114" text-anchor="middle" fill="#C8E64C" font-family="Inter Display, sans-serif" font-size="16" font-weight="900">LIVE</text>
+                </svg>
+              </div>
+
+              <div>
+                <p class="moat-points" style="color:rgba(247,248,245,0.88); margin-bottom:14px;">Every user click sharpens the product in real time.</p>
+                <span class="moat-badge-lime">COMPOUNDS DAILY</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="d5s6-bottom">Real moats are live workflows where<br><span class="marker">every user action sharpens the product.</span></p>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>06 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 7 — Dark Deep Pine Minimalist Closer (Rearview Mirror -> Forward Glowing Arrow + Hand-Circled Reveal)
+    s7 = base_shell(
+        """
+        .d5s7 { background: #122B24; color: #F7F8F5; }
+        .d5s7-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 68%;
+        }
+        .d5s7-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.92) 39%, rgba(18,43,36,0.0) 54%, rgba(18,43,36,0.34) 100%);
+        }
+        .d5s7-copy {
+          position: relative; z-index: 6;
+          padding: 96px 88px 0 88px;
+        }
+        .d5s7-hand-top {
+          font-size: 36px; color: #C8E64C; transform: rotate(-1.5deg); display: inline-block; margin-bottom: 14px;
+        }
+        .d5s7-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 68px; font-weight: 800; line-height: 1.02; letter-spacing: -0.025em;
+          color: #F7F8F5;
+        }
+        .circle-wheel {
+          position: relative; display: inline-block; color: #C8E64C; padding: 0 24px 0 18px;
+        }
+        .circle-wheel svg {
+          position: absolute; left: -16px; top: -10px; width: calc(100% + 36px); height: calc(100% + 24px);
+          pointer-events: none;
+        }
+        .d5s7-body {
+          margin-top: 26px;
+          font-family: 'Inter', sans-serif;
+          font-size: 31px; line-height: 1.44; color: rgba(247,248,245,0.92);
+          max-width: 840px;
+        }
+        .d5s7-body strong { color: #C8E64C; font-weight: 800; }
+        .d5s7-mirror-lbl {
+          position: absolute; left: 96px; top: 820px; z-index: 8; color: rgba(247,248,245,0.74);
+        }
+        .d5s7-arrow-lbl {
+          position: absolute; right: 102px; top: 572px; z-index: 8; color: #C8E64C; text-align: right;
+        }
+        """,
+        f"""
+        <div class="slide d5s7">
+          <img class="d5s7-art" src="{uris['s7']}" alt="" />
+          <div class="d5s7-grad"></div>
+
+          <div class="d5s7-copy">
+            <div class="hand d5s7-hand-top">old data is a rearview mirror.</div>
+            <h2 class="d5s7-h">
+              Distribution, trust, and workflow<br>are the
+              <span class="circle-wheel">steering wheel.
+                <svg viewBox="0 0 430 96" fill="none" preserveAspectRatio="none">
+                  <path d="M18 54 C12 16, 154 6, 316 12 C416 16, 426 54, 404 74 C352 92, 78 92, 24 68 C8 58, 12 34, 60 22" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h2>
+            <p class="d5s7-body">Stop bragging about how big your cave is.<br><strong>Ask who actually walks your trail.</strong></p>
+          </div>
+
+          <div class="d5s7-mirror-lbl">
+            <div class="hand" style="font-size:29px; transform:rotate(-2deg);">old scrolls in the mirror</div>
+            <svg width="56" height="54" viewBox="0 0 56 54" fill="none" style="display:block; margin:2px 0 0 54px;">
+              <path d="M18 4 C22 20, 26 34, 30 46" stroke="rgba(247,248,245,0.72)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M19 39 L30 48 L38 36" stroke="rgba(247,248,245,0.72)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="d5s7-arrow-lbl">
+            <div class="hand" style="font-size:33px; transform:rotate(2deg);">where the crowd walks &rarr;</div>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.68);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>07 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 8 — Dedicated Like / Save / Share / Follow CTA (Contextual to Day 5, Zero Em-Dashes)
+    s8 = build_slide8_cta(
+        cta_kicker="next time a deck brags about its data moat...",
+        cta_share_copy="Send to a founder or builder thinking about AI moats.",
+        headline_line1="Keep this lens",
+        headline_accent="in your pocket.",
+        total_slides=8,
+    )
+
+    return [s1, s2, s3, s4, s5, s6, s7, s8]
+
+
 def render_slides_to_dir(
     html_slides: list[str],
     out_dir: Path,
@@ -3038,7 +3652,7 @@ def render_slides_to_dir(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render Version 2 Story-First Editorial Fable carousels.")
-    parser.add_argument("--day", type=int, choices=[1, 2, 3, 4], default=1, help="Day number in 2026-w53 to render.")
+    parser.add_argument("--day", type=int, choices=[1, 2, 3, 4, 5], default=1, help="Day number in 2026-w53 to render.")
     parser.add_argument("--out", type=Path, required=True, help="Output directory for 1080x1350 JPEGs.")
     args = parser.parse_args()
 
@@ -3058,6 +3672,10 @@ def main() -> int:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-04"
         slides = build_day4_w53_slides(art_dir)
         render_slides_to_dir(slides, args.out, label="2026-w53-04", forbid_em_dash=True)
+    elif args.day == 5:
+        art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-05"
+        slides = build_day5_w53_slides(art_dir)
+        render_slides_to_dir(slides, args.out, label="2026-w53-05", forbid_em_dash=True)
     return 0
 
 
