@@ -134,7 +134,7 @@ def build_slide8_cta(
       color: #122B24;
       transform: rotate(-1.5deg);
       display: inline-block;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
     .v2s8-h {
       font-family: 'EB Garamond', Georgia, serif;
@@ -2327,6 +2327,657 @@ def build_day3_w53_slides(art_dir: Path) -> list[str]:
     return [s1, s2, s3, s4, s5, s6, s7, s8]
 
 
+def build_day4_w53_slides(art_dir: Path) -> list[str]:
+    """Day 4 (2026-w53-04-zeigarnik-open-loops): Complete 8-slide Version 2 Editorial Fable. Zero em-dashes."""
+    uris = {f"s{i}": b64_uri(art_dir / f"s{i}.jpg") for i in (1, 2, 3, 4, 5, 7)}
+
+    # Slide 1 — Dark Deep Pine Split-Night Cover with Torn-Paper Vertical Seam
+    s1 = base_shell(
+        """
+        .d4s1 { background: #122B24; color: #F7F8F5; }
+        .d4s1-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 76%;
+        }
+        .d4s1-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.99) 0%, rgba(18,43,36,0.96) 36%, rgba(18,43,36,0.0) 50%, rgba(18,43,36,0.44) 100%);
+        }
+        .d4s1-torn {
+          position: absolute; left: 50%; top: 534px; width: 28px; height: 816px;
+          transform: translateX(-50%); z-index: 6; pointer-events: none;
+        }
+        .d4s1-copy {
+          position: relative; z-index: 8;
+          padding: 92px 88px 0 88px;
+        }
+        .d4s1-lead {
+          font-family: 'Inter', sans-serif;
+          font-size: 27px; font-weight: 600; color: rgba(247,248,245,0.82);
+          margin-bottom: 12px;
+        }
+        .d4s1-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 80px; font-weight: 800; line-height: 0.97; letter-spacing: -0.028em;
+          color: #F7F8F5;
+        }
+        .d4s1-sub {
+          margin-top: 20px;
+          font-family: 'Inter', sans-serif;
+          font-size: 28px; font-weight: 500; line-height: 1.40; color: rgba(247,248,245,0.88);
+        }
+        .d4s1-sub strong { color: #C8E64C; font-weight: 800; }
+        .d4s1-swipe {
+          margin-top: 18px;
+          font-family: 'Inter Display', sans-serif;
+          font-size: 25px; font-weight: 800; color: #C8E64C;
+        }
+        .split-pill-l {
+          position: absolute; left: 88px; top: 576px; z-index: 9;
+          background: rgba(18,43,36,0.88); border: 2px solid rgba(247,248,245,0.35);
+          color: rgba(247,248,245,0.88);
+          padding: 7px 16px; border-radius: 10px;
+          font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
+        }
+        .split-pill-r {
+          position: absolute; right: 88px; top: 576px; z-index: 9;
+          background: #C8E64C; color: #122B24;
+          padding: 7px 16px; border-radius: 10px;
+          font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
+          box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+        }
+        """,
+        f"""
+        <div class="slide d4s1">
+          <img class="d4s1-art" src="{uris['s1']}" alt="" />
+          <div class="d4s1-grad"></div>
+
+          <!-- Torn-paper night split seam -->
+          <svg class="d4s1-torn" viewBox="0 0 28 820" preserveAspectRatio="none">
+            <path d="M10 0 L18 36 L8 78 L20 122 L9 170 L19 220 L8 272 L20 326 L9 380 L19 434 L8 490 L20 546 L9 602 L19 658 L8 714 L20 768 L11 820 L18 820 L25 768 L14 714 L25 658 L15 602 L26 546 L14 490 L25 434 L15 380 L26 326 L14 272 L25 220 L15 170 L26 122 L14 78 L24 36 L17 0 Z" fill="#F7F8F5" opacity="0.92"/>
+          </svg>
+
+          <div class="d4s1-copy">
+            <p class="d4s1-lead">One monkey harvests 100 mangoes and sleeps like a rock.</p>
+            <h1 class="d4s1-h">Another drops <span class="marker">just one</span><br>in the dark.</h1>
+            <p class="d4s1-sub">He stares at the canopy until sunrise. <strong>His brain won&rsquo;t let him rest.</strong></p>
+            <div class="d4s1-swipe">Swipe &rarr;</div>
+          </div>
+
+          <div class="split-pill-l">100 / 100 &middot; ASLEEP</div>
+          <div class="split-pill-r">99 / 100 &middot; WIDE AWAKE</div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.72);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>01 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 2 — Light Graph Paper + Framed New Yorker Cartoon (Faded 99 Basket vs Screaming 1 Mango)
+    s2 = base_shell(
+        """
+        .d4s2 { padding: 100px 92px 112px 92px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d4s2-hl {
+          font-family: 'Inter Display', 'Inter', sans-serif;
+          font-size: 46px; font-weight: 800; line-height: 1.24; letter-spacing: -0.028em;
+          display: inline;
+        }
+        .d4s2-prose {
+          margin-top: 28px;
+          font-family: 'EB Garamond', 'IBM Plex Serif', Georgia, serif;
+          font-size: 36px; line-height: 1.38; color: #1A2F28;
+          display: flex; flex-direction: column; gap: 16px;
+        }
+        .d4s2-prose strong { color: #122B24; font-weight: 700; }
+        .d4-ny-frame {
+          position: relative;
+          margin-top: 18px;
+          background: #FFFFFF;
+          border: 2.5px solid #122B24;
+          padding: 18px 20px 22px 20px;
+          box-shadow: 0 12px 28px rgba(18,43,36,0.09);
+        }
+        .d4-ny-img-wrap {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 3 / 2;
+          overflow: hidden;
+          background: #FBFBF9;
+        }
+        .d4-ny-img-wrap img {
+          width: 100%; height: 100%; object-fit: cover;
+        }
+        .faded-lbl {
+          position: absolute; left: 24px; top: 22px;
+          font-family: 'DkgHandwriting', cursive; font-size: 30px; color: #7C8B84;
+          transform: rotate(-2deg);
+        }
+        .loud-lbl {
+          position: absolute; right: 24px; top: 22px;
+          background: #C8E64C; color: #122B24;
+          padding: 3px 12px; border-radius: 8px;
+          font-family: 'DkgHandwriting', cursive; font-size: 30px;
+          transform: rotate(2deg);
+        }
+        .d4-ny-cap {
+          margin-top: 14px;
+          font-family: 'EB Garamond', Georgia, serif;
+          font-style: italic; font-size: 27px; color: #122B24; text-align: center;
+        }
+        """,
+        f"""
+        <div class="slide graph-paper d4s2">
+          <div>
+            <div><span class="d4s2-hl marker">99 finished. 1 screaming.</span></div>
+            <div class="d4s2-prose">
+              <p>It doesn&rsquo;t matter that his basket is overflowing. The ninety-nine he finished? His mind already filed them away.</p>
+              <p>The one left undone? <strong>It&rsquo;s screaming at full volume.</strong></p>
+            </div>
+          </div>
+
+          <div class="d4-ny-frame">
+            <div class="d4-ny-img-wrap">
+              <img src="{uris['s2']}" alt="" />
+              <span class="faded-lbl">99 done (archived) &darr;</span>
+              <span class="loud-lbl">1 undone (ringing!) &darr;</span>
+            </div>
+            <div class="d4-ny-cap">&ldquo;Your brain forgets what you finished and amplifies what you dropped.&rdquo;</div>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>02 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 3 — Full-Bleed Deep Pine Atmospheric Zine (The Invisible Weight: Tiny Glowing Thread)
+    s3 = base_shell(
+        """
+        .d4s3 { background: #122B24; color: #F7F8F5; }
+        .d4s3-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 68%;
+        }
+        .d4s3-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.90) 35%, rgba(18,43,36,0.0) 50%, rgba(18,43,36,0.38) 100%);
+        }
+        .d4s3-copy {
+          position: relative; z-index: 6;
+          padding: 96px 92px 0 92px;
+        }
+        .d4s3-kicker {
+          font-family: 'DkgHandwriting', cursive; font-size: 38px; color: #C8E64C;
+          transform: rotate(-1.5deg); display: inline-block; margin-bottom: 10px;
+        }
+        .d4s3-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 68px; font-weight: 800; line-height: 1.02; letter-spacing: -0.025em;
+          color: #F7F8F5;
+        }
+        .circle-unfin {
+          position: relative; display: inline-block; color: #C8E64C; padding: 0 14px;
+        }
+        .circle-unfin svg {
+          position: absolute; left: -18px; top: -10px; width: calc(100% + 36px); height: calc(100% + 24px);
+          pointer-events: none;
+        }
+        .d4s3-p {
+          margin-top: 24px;
+          font-family: 'Inter', sans-serif;
+          font-size: 30px; line-height: 1.42; color: rgba(247,248,245,0.90);
+          max-width: 820px;
+        }
+        .d4s3-note {
+          position: absolute; left: 88px; top: 836px; z-index: 8; color: #C8E64C;
+        }
+        """,
+        f"""
+        <div class="slide d4s3">
+          <img class="d4s3-art" src="{uris['s3']}" alt="" />
+          <div class="d4s3-grad"></div>
+
+          <div class="d4s3-copy">
+            <div class="d4s3-kicker">by morning...</div>
+            <h2 class="d4s3-h">
+              He isn&rsquo;t tired from climbing trees.<br>
+              He&rsquo;s carrying one
+              <span class="circle-unfin">unfinished
+                <svg viewBox="0 0 340 96" fill="none" preserveAspectRatio="none">
+                  <path d="M18 54 C14 16, 124 6, 236 12 C314 16, 326 54, 304 74 C268 92, 68 92, 24 68 C8 58, 12 34, 52 22" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              thought.
+            </h2>
+            <p class="d4s3-p">It followed him into every branch, every meal, every silence.</p>
+          </div>
+
+          <div class="d4s3-note">
+            <div class="hand" style="font-size:33px; transform:rotate(-3deg);">feels like a boulder</div>
+            <svg width="78" height="72" viewBox="0 0 78 72" fill="none" style="display:block; margin:4px 0 0 112px;">
+              <path d="M22 6 C28 28, 42 46, 56 62" stroke="#C8E64C" stroke-width="3.8" stroke-linecap="round"/>
+              <path d="M40 58 L58 64 L57 46" stroke="#C8E64C" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.68);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>03 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 4 — Full-Bleed Deep Pine Wide Canopy (The Burnout Trap: Floating Notification Dots)
+    s4 = base_shell(
+        """
+        .d4s4 { background: #122B24; color: #F7F8F5; }
+        .d4s4-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 72%;
+        }
+        .d4s4-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.92) 34%, rgba(18,43,36,0.0) 50%, rgba(18,43,36,0.40) 100%);
+        }
+        .d4s4-copy {
+          position: relative; z-index: 6;
+          padding: 94px 88px 0 88px;
+        }
+        .d4s4-lead {
+          font-family: 'Inter', sans-serif;
+          font-size: 27px; font-weight: 700; color: #C8E64C; margin-bottom: 12px;
+        }
+        .d4s4-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 66px; font-weight: 800; line-height: 1.02; letter-spacing: -0.025em;
+          color: #F7F8F5;
+        }
+        .d4s4-pill {
+          display: inline-block; margin-top: 24px;
+          background: #C8E64C; color: #122B24;
+          padding: 13px 24px; border-radius: 12px;
+          font-family: 'Inter Display', sans-serif; font-size: 26px; font-weight: 900;
+          box-shadow: 0 12px 26px rgba(0,0,0,0.34);
+        }
+        .d4s4-note {
+          position: absolute; right: 186px; top: 572px; z-index: 8;
+          color: #C8E64C; text-align: right;
+        }
+        """,
+        f"""
+        <div class="slide d4s4">
+          <img class="d4s4-art" src="{uris['s4']}" alt="" />
+          <div class="d4s4-grad"></div>
+
+          <div class="d4s4-copy">
+            <p class="d4s4-lead">Look around the rest of the jungle.</p>
+            <h2 class="d4s4-h">Half-built nests. Half-peeled fruit.<br>Half-finished arguments.</h2>
+            <div class="d4s4-pill">None of them look busy. Yet every single one is mentally fried.</div>
+          </div>
+
+          <div class="d4s4-note">
+            <div class="hand" style="font-size:33px; transform:rotate(2deg);">silent mental alarms</div>
+            <svg width="64" height="58" viewBox="0 0 64 58" fill="none" style="margin-left:auto; margin-right:52px; display:block;">
+              <path d="M44 6 C34 24, 22 38, 12 48" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M26 49 L10 49 L14 33" stroke="#C8E64C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(247,248,245,0.68);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>04 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 5 — Light Graph Paper + Bluma Zeigarnik Two-Doors Editorial Spread
+    s5 = base_shell(
+        """
+        .d4s5 { padding: 90px 88px 116px 88px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d4s5-kicker {
+          font-family: 'DkgHandwriting', cursive; font-size: 35px; color: #122B24;
+          transform: rotate(-1.5deg); display: inline-block; margin-bottom: 16px;
+        }
+        .d4s5-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 54px; font-weight: 800; line-height: 1.09; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .doors-frame {
+          position: relative;
+          margin: 12px 0;
+          background: #FFFFFF;
+          border: 2.8px solid #122B24;
+          border-radius: 18px;
+          padding: 16px;
+          box-shadow: 12px 12px 0px rgba(18,43,36,0.12);
+        }
+        .doors-img-wrap {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 3 / 2;
+          overflow: hidden;
+          border-radius: 10px;
+          background: #FBFBF9;
+        }
+        .doors-img-wrap img {
+          width: 100%; height: 100%; object-fit: cover;
+        }
+        .door-badge-l {
+          position: absolute; left: 16%; top: 18px;
+          background: #F7F8F5; color: #4A5B54;
+          border: 2px solid #8F9C94;
+          padding: 5px 14px; border-radius: 8px;
+          font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em;
+        }
+        .door-badge-r {
+          position: absolute; right: 15%; top: 18px;
+          background: #122B24; color: #C8E64C;
+          border: 2px solid #122B24;
+          padding: 5px 14px; border-radius: 8px;
+          font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.1em;
+          box-shadow: 4px 4px 0px #C8E64C;
+        }
+        .d4s5-bottom {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 32px; font-weight: 800; line-height: 1.32; letter-spacing: -0.022em;
+          color: #122B24;
+        }
+        """,
+        f"""
+        <div class="slide graph-paper d4s5">
+          <div>
+            <div class="d4s5-kicker">psychologist Bluma Zeigarnik noticed it in a caf&eacute;:</div>
+            <h2 class="d4s5-h">Waiters remembered unpaid orders word for word.<br>The second the bill was paid, <span class="marker">they forgot.</span></h2>
+          </div>
+
+          <div class="doors-frame">
+            <div class="doors-img-wrap">
+              <img src="{uris['s5']}" alt="" />
+              <span class="door-badge-l">PAID &middot; ARCHIVED</span>
+              <span class="door-badge-r">OPEN &middot; ALARM ON</span>
+            </div>
+          </div>
+
+          <p class="d4s5-bottom">Your brain archives closed doors,<br>and puts <span class="marker">loud alarms on open ones.</span></p>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>05 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 6 — cde678cc Tactile Browser Tabs & Draining Mental Battery Collage (All 12 Tabs Visible!)
+    s6 = base_shell(
+        """
+        .d4s6 { padding: 90px 88px 118px 88px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d4s6-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 62px; font-weight: 800; line-height: 1.04; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .tabs-stage {
+          position: relative;
+          height: 576px;
+          margin: 4px -6px;
+        }
+        /* Browser Window Cutout — sits cleanly below top-right sticker so all 12 tabs stay visible */
+        .browser-win {
+          position: absolute; left: 10px; right: 10px; top: 104px;
+          height: 364px;
+          background: #122B24;
+          border: 3.5px solid #0B1B16;
+          border-radius: 22px;
+          box-shadow: 14px 14px 0px #C8E64C;
+          transform: rotate(-1.1deg);
+          overflow: hidden;
+          display: flex; flex-direction: column;
+          z-index: 4;
+        }
+        .tab-bar {
+          background: #0B1B16;
+          padding: 14px 14px 0 14px;
+          display: flex; align-items: flex-end; gap: 5px;
+          border-bottom: 2px solid #1E4137;
+        }
+        .b-tab {
+          flex: 1;
+          min-width: 0;
+          height: 44px;
+          background: #19382F;
+          border-radius: 10px 10px 0 0;
+          border: 1.5px solid #2A5448;
+          border-bottom: none;
+          padding: 0 7px;
+          display: flex; align-items: center; gap: 5px;
+          overflow: hidden;
+        }
+        .b-tab-active {
+          background: #C8E64C;
+          border-color: #C8E64C;
+        }
+        .tab-dot {
+          width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+          background: #C8E64C;
+        }
+        .tab-dot-red { background: #FF5A4E; }
+        .tab-lbl {
+          font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700;
+          color: rgba(247,248,245,0.84); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .browser-body {
+          flex: 1;
+          padding: 32px 36px 28px 36px;
+          display: flex; flex-direction: column; justify-content: space-between;
+          color: #F7F8F5;
+        }
+        .batt-top {
+          display: flex; align-items: baseline; justify-content: space-between;
+        }
+        .batt-kicker {
+          font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 700;
+          letter-spacing: 0.14em; color: #8F9C94;
+        }
+        .batt-pct {
+          font-family: 'Inter Display', sans-serif; font-size: 56px; font-weight: 900;
+          letter-spacing: -0.04em; color: #FF5A4E; line-height: 1;
+        }
+        .batt-shell {
+          display: flex; align-items: center; gap: 10px; margin-top: 10px;
+        }
+        .batt-track {
+          flex: 1; height: 54px; border-radius: 14px;
+          background: #0B1B16; border: 3px solid rgba(247,248,245,0.28);
+          padding: 6px; display: flex; gap: 6px;
+        }
+        .batt-seg-red {
+          width: 14%; height: 100%; border-radius: 7px;
+          background: linear-gradient(90deg, #FF4D42, #FF8A3D);
+          box-shadow: 0 0 18px rgba(255,90,78,0.55);
+        }
+        .batt-seg-dim {
+          flex: 1; height: 100%; border-radius: 7px;
+          background: repeating-linear-gradient(90deg, rgba(247,248,245,0.06) 0 18px, transparent 18px 26px);
+        }
+        .batt-cap {
+          width: 12px; height: 26px; border-radius: 0 6px 6px 0;
+          background: rgba(247,248,245,0.35);
+        }
+        .batt-warn {
+          margin-top: 14px;
+          font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 700;
+          letter-spacing: 0.08em; color: #C8E64C;
+        }
+        .sticker-2am {
+          position: absolute; right: 6px; top: -4px;
+          width: 342px; background: #FFFFFF;
+          border: 2.8px solid #122B24; border-radius: 14px;
+          padding: 13px 18px;
+          box-shadow: 9px 9px 0px rgba(18,43,36,0.16);
+          transform: rotate(2.0deg);
+          z-index: 8;
+        }
+        .sticker-5tasks {
+          position: absolute; left: 26px; bottom: 0px;
+          width: 486px; background: #C8E64C; color: #122B24;
+          border: 2.8px solid #122B24; border-radius: 14px;
+          padding: 14px 20px;
+          box-shadow: 10px 10px 0px #122B24;
+          transform: rotate(1.4deg);
+          z-index: 9;
+        }
+        .d4s6-bottom {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 32px; font-weight: 800; line-height: 1.32; letter-spacing: -0.022em;
+          color: #122B24;
+        }
+        """,
+        """
+        <div class="slide graph-paper d4s6">
+          <div>
+            <div class="hand" style="font-size:34px; color:#122B24; margin-bottom:10px;">now look inside your head at 2 AM &darr;</div>
+            <h2 class="d4s6-h">Why five <span class="marker">&ldquo;almost done&rdquo;</span> tasks<br>drain your battery faster.</h2>
+          </div>
+
+          <div class="tabs-stage">
+            <!-- Top-right floating cutout sticker cleanly above tab bar -->
+            <div class="sticker-2am">
+              <div style="font-family:'DM Mono',monospace; font-size:13px; font-weight:700; letter-spacing:0.1em; color:#5A6C64;">2:00 AM HAUNTING</div>
+              <div style="font-family:'Inter Display',sans-serif; font-size:21px; font-weight:900; color:#122B24; margin-top:3px; line-height:1.18;">One unreplied text ruins your sleep.</div>
+            </div>
+
+            <!-- Crowded 12-Tab Browser Frame -->
+            <div class="browser-win">
+              <div class="tab-bar">
+                <div class="b-tab b-tab-active"><span class="tab-dot tab-dot-red"></span><span class="tab-lbl" style="color:#122B24;">Text</span></div>
+                <div class="b-tab"><span class="tab-dot"></span><span class="tab-lbl">Draft</span></div>
+                <div class="b-tab"><span class="tab-dot"></span><span class="tab-lbl">Reply</span></div>
+                <div class="b-tab"><span class="tab-dot tab-dot-red"></span><span class="tab-lbl">Bill</span></div>
+                <div class="b-tab"><span class="tab-dot"></span><span class="tab-lbl">Call</span></div>
+                <div class="b-tab"><span class="tab-dot"></span><span class="tab-lbl">Deck</span></div>
+                <div class="b-tab"><span class="tab-dot"></span><span class="tab-lbl">Task</span></div>
+                <div class="b-tab"><span class="tab-dot tab-dot-red"></span><span class="tab-lbl">Mail</span></div>
+                <div class="b-tab"><span class="tab-dot"></span><span class="tab-lbl">Idea</span></div>
+                <div class="b-tab"><span class="tab-dot"></span><span class="tab-lbl">Form</span></div>
+                <div class="b-tab"><span class="tab-dot"></span><span class="tab-lbl">Note</span></div>
+                <div class="b-tab"><span class="tab-dot"></span><span class="tab-lbl">12</span></div>
+              </div>
+              <div class="browser-body">
+                <div class="batt-top">
+                  <span class="batt-kicker">MENTAL BATTERY &middot; 12 HALF-OPEN TABS</span>
+                  <span class="batt-pct">12%</span>
+                </div>
+                <div class="batt-shell">
+                  <div class="batt-track">
+                    <div class="batt-seg-red"></div>
+                    <div class="batt-seg-dim"></div>
+                  </div>
+                  <div class="batt-cap"></div>
+                </div>
+                <div class="batt-warn">&#9888; BACKGROUND DRAIN: CLIFFHANGERS &amp; UNFINISHED LOOPS</div>
+              </div>
+            </div>
+
+            <!-- Bottom-left lime cutout sticker -->
+            <div class="sticker-5tasks">
+              <div style="font-family:'DM Mono',monospace; font-size:13px; font-weight:700; letter-spacing:0.1em; color:#122B24;">THE ZEIGARNIK EFFECT</div>
+              <div style="font-family:'Inter Display',sans-serif; font-size:22px; font-weight:900; color:#122B24; margin-top:4px; line-height:1.2;">5 half-done tasks drain more battery than 1 massive project you actually finished.</div>
+            </div>
+          </div>
+
+          <p class="d4s6-bottom">Finished work rests quietly.<br><span class="marker">Open loops burn battery all night.</span></p>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>06 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 7 — Light Warm Off-White Canvas Closer (Checkmark Box + Peaceful Sleeping Monkey)
+    s7 = base_shell(
+        """
+        .d4s7 { background: #F7F8F5; color: #122B24; }
+        .d4s7-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 62%;
+        }
+        .d4s7-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(247,248,245,0.98) 0%, rgba(247,248,245,0.92) 34%, rgba(247,248,245,0.0) 47%, rgba(247,248,245,0.0) 100%);
+        }
+        .d4s7-copy {
+          position: relative; z-index: 6;
+          padding: 94px 88px 0 88px;
+        }
+        .d4s7-hand-top {
+          font-size: 36px; color: #122B24; transform: rotate(-1.5deg); display: inline-block; margin-bottom: 20px;
+        }
+        .d4s7-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 72px; font-weight: 800; line-height: 1.01; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .d4s7-body {
+          margin-top: 24px;
+          font-family: 'Inter', sans-serif;
+          font-size: 29px; font-weight: 500; line-height: 1.42; color: #2D453E;
+          max-width: 840px;
+        }
+        .d4s7-body strong { color: #122B24; font-weight: 800; }
+        .d4s7-note {
+          position: absolute; right: 88px; top: 586px; z-index: 8;
+          color: #122B24; text-align: right;
+        }
+        """,
+        f"""
+        <div class="slide d4s7">
+          <img class="d4s7-art" src="{uris['s7']}" alt="" />
+          <div class="d4s7-grad"></div>
+
+          <div class="d4s7-copy">
+            <div class="hand d4s7-hand-top">the 60-second fix before bed:</div>
+            <h2 class="d4s7-h">Clarity isn&rsquo;t doing more.<br>It&rsquo;s <span class="marker">closing the loops.</span></h2>
+            <p class="d4s7-body">You don&rsquo;t have to finish everything tonight to shut the alarm off. Just write down the exact next step, and your brain finally believes <strong>the loop is handled.</strong></p>
+          </div>
+
+          <div class="d4s7-note">
+            <div class="hand" style="font-size:33px; transform:rotate(2deg);">write the next step</div>
+            <svg width="96" height="54" viewBox="0 0 96 54" fill="none" style="margin-left:auto; margin-right:64px; display:block;">
+              <path d="M84 6 C62 24, 38 36, 12 42" stroke="#122B24" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M26 48 L10 42 L21 30" stroke="#122B24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini" style="color:rgba(18,43,36,0.62);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>07 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 8 — Dedicated Like / Save / Share / Follow CTA (Contextual to Day 4, Zero Em-Dashes)
+    s8 = build_slide8_cta(
+        cta_kicker="before your brain drags 12 open tabs to bed tonight...",
+        cta_share_copy="Send to a friend who's mentally fried at 2 AM.",
+        headline_line1="Close one loop",
+        headline_accent="before you sleep.",
+        total_slides=8,
+    )
+
+    return [s1, s2, s3, s4, s5, s6, s7, s8]
+
+
 def render_slides_to_dir(
     html_slides: list[str],
     out_dir: Path,
@@ -2387,7 +3038,7 @@ def render_slides_to_dir(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render Version 2 Story-First Editorial Fable carousels.")
-    parser.add_argument("--day", type=int, choices=[1, 2, 3], default=1, help="Day number in 2026-w53 to render.")
+    parser.add_argument("--day", type=int, choices=[1, 2, 3, 4], default=1, help="Day number in 2026-w53 to render.")
     parser.add_argument("--out", type=Path, required=True, help="Output directory for 1080x1350 JPEGs.")
     args = parser.parse_args()
 
@@ -2403,6 +3054,10 @@ def main() -> int:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-03"
         slides = build_day3_w53_slides(art_dir)
         render_slides_to_dir(slides, args.out, label="2026-w53-03", forbid_em_dash=True)
+    elif args.day == 4:
+        art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-04"
+        slides = build_day4_w53_slides(art_dir)
+        render_slides_to_dir(slides, args.out, label="2026-w53-04", forbid_em_dash=True)
     return 0
 
 
