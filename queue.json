@@ -668,7 +668,113 @@
       "container_id": null,
       "published_media_id": null,
       "permalink": null,
-      "last_error": null
+      "last_error": null,
+      "scheduled_date": "2026-12-24",
+      "scheduled_time_ist": "12:00"
+    },
+    {
+      "id": "2026-w53-01-negative-working-capital",
+      "batch_id": "2026-w53",
+      "status": "approved",
+      "topic": "How giant retailers fund expansion with negative working capital",
+      "topic_slug": "how-giant-retailers-fund-expansion-with-negative-working-capital",
+      "pillar": "Business Mechanics",
+      "hook": "One monkey owns zero trees. Yet he built the biggest banana empire using your coins.",
+      "hook_hash": "cae463b7dcd2f90aa1062585ea3825ba8fc51404236428d1a0476c21816961b5",
+      "caption": "One monkey owns zero trees, zero land, and zero savings, yet he still builds the biggest banana empire in the jungle.\n\nThat is not just a fable. Walk into DMart, order on Amazon, or tap a quick-commerce app tonight: your UPI clears in seconds, while the brands stocking the shelves often wait weeks to get paid.\n\nAmateurs think retail is about selling products. Giants know it is about holding everyone else's cash at 0% interest, and using it to open the next store tomorrow.\n\nSave this for the next time someone asks how giant retailers scale without drowning in bank loans. Follow @chalshubham for one simple story every evening at 6 PM IST on how money, tech, and power actually work.",
+      "hashtags": [
+        "#businessmechanics",
+        "#behavioralfinance",
+        "#indianstartups",
+        "#chalshubham"
+      ],
+      "caption_hash": "74dab91c8a79fb2d85f3ef4f854a1fdf8c2a538a629f0ee669abf1df647797ee",
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-01-negative-working-capital/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 224886,
+          "alt_text": "Editorial graph-paper cover titled 'Zero trees. Zero savings. Biggest banana empire.' with an illustrated monkey beside an empty wooden crate balancing a glowing acid-lime coin on his fingertip."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-01-negative-working-capital/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 286688,
+          "alt_text": "Framed editorial cartoon on off-white graph paper showing a cheerful farmer monkey pushing a full banana cart while the stall monkey hands him a small paper IOU slip."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-01-negative-working-capital/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 352276,
+          "alt_text": "Deep pine twilight zine illustration of jungle monkeys lining up at the banana stall dropping glowing acid-lime coins into a glass jar as the last banana disappears."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-01-negative-working-capital/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 333140,
+          "alt_text": "Jagged torn-paper vertical split contrasting the farmer monkey holding a wrinkled paper IOU in muted sage gray against the stall monkey leaning beside a glowing mountain of coins on deep pine."
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-01-negative-working-capital/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 425708,
+          "alt_text": "Overhead deep pine jungle canopy map showing glowing acid-lime arrows branching from one wooden banana stall into three and then six stalls funded with zero bank loans."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-01-negative-working-capital/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 237311,
+          "alt_text": "Tactile cutout collage on graph paper showing a wooden banana stall morphing into a supermarket barcode scanner, flanked by stickers contrasting Day 0 UPI checkout against snack brand invoices waiting weeks."
+        },
+        {
+          "index": 7,
+          "local_path": "assets/2026-w53-01-negative-working-capital/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 341427,
+          "alt_text": "Deep pine closing poster revealing 'Negative Working Capital' inside a hand-drawn acid-lime oval above a single banana peel next to a glowing golden vault door cracked open."
+        },
+        {
+          "index": 8,
+          "local_path": "assets/2026-w53-01-negative-working-capital/slide_08.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_08.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 318810,
+          "alt_text": "Off-white graph-paper closing card titled 'Keep this fable in your pocket.' with four cutout stickers prompting readers to Like, Save, Share with a friend who thinks retail is just selling, and Follow @chalshubham."
+        }
+      ],
+      "created_at": "2026-12-21T17:51:17.220202+00:00",
+      "approved_at": "2026-12-23T17:49:41.876220+00:00",
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null,
+      "scheduled_date": "2026-12-24",
+      "scheduled_time_ist": "18:00",
+      "mechanism": "Negative working capital: collect cash upfront from shoppers, pay suppliers 30-60 days later (DMart, Amazon, Zara).",
+      "target_slide_count": 8,
+      "style_pack": "pine_fable_zine_v2"
     },
     {
       "id": "2026-w52-05-jevons-paradox-ai",
@@ -838,7 +944,113 @@
       "container_id": null,
       "published_media_id": null,
       "permalink": null,
-      "last_error": null
+      "last_error": null,
+      "scheduled_date": "2026-12-25",
+      "scheduled_time_ist": "12:00"
+    },
+    {
+      "id": "2026-w53-02-anchoring-mrp-discounts",
+      "batch_id": "2026-w53",
+      "status": "approved",
+      "topic": "Why 50 percent off festive discounts are engineered price anchors",
+      "topic_slug": "why-50-percent-off-festive-discounts-are-engineered-price-anchor",
+      "pillar": "Behavioral Economics",
+      "hook": "Monkey walks into the market needing nothing. Walks out grinning: 'Half price.'",
+      "hook_hash": "8e4d972d55ebb0089ec009a790c1fe9998d4670783d34c2994954be836197b0a",
+      "caption": "Monkey walks into the market needing nothing, and walks out grinning like he just robbed the shopkeeper.\n\nAn hour earlier, nobody wanted that coconut for 5 coins. The shopkeeper did not drop the price or make the coconut sweeter. He just wrote 10 coins above it, drew one bold line through it, and left the exact same 5 coins underneath.\n\nThat is Price Anchoring. Next time a loud '50% OFF' festive tag (₹4,000 -> ₹1,999) makes your pulse jump, cover the crossed-out number with your thumb. If the plain price left still stings, you did not find a deal. You found the bait.\n\nSave this before the next mega sale, and send it to that friend who always buys things 'because they were half off.' Follow @chalshubham for one simple story every evening at 6 PM IST.",
+      "hashtags": [
+        "#behavioraleconomics",
+        "#consumerpsychology",
+        "#pricingstrategy",
+        "#chalshubham"
+      ],
+      "caption_hash": "0f13c5a17e7e9e0ba016eda90816475c3cea2f187f5a2b52862c1db90d0e356d",
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 374896,
+          "alt_text": "Editorial graph-paper cover titled 'Walks out grinning: Half price.' with an illustrated monkey strutting away hugging a giant coconut while a shopkeeper monkey quietly smirks from his wooden stall behind him."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 293411,
+          "alt_text": "Framed editorial cartoon on off-white graph paper showing a lonely coconut on a wooden table with a plain charcoal tag marked 5, while three bored monkeys walk right past muttering 'Too expensive.'"
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 310676,
+          "alt_text": "Close-up editorial illustration on deep pine green showing a shopkeeper monkey's hand using a glowing acid-lime marker to slash across the number 10 on a hanging price tag, leaving the number 5 untouched below."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 278240,
+          "alt_text": "Dramatic deep pine illustration of a wide-eyed monkey lunging toward a spotlighted price tag showing 10 crossed out to 5, ignoring the coconut on the ground, paired with a torn-paper split contrasting 'A 5-coin coconut' vs '5 coins saved.'"
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 418621,
+          "alt_text": "Warm editorial illustration of a proud monkey hoisting his giant coconut on a tree branch while a large sage-gray shadow of a curved fishing hook curls behind the hanging price tag."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 238428,
+          "alt_text": "Tactile cutout collage on graph paper featuring a deep pine retail hang tag with ₹4,000 slashed in acid-lime above ₹1,999, flanked by stickers explaining Anchoring and crossed-out MRPs."
+        },
+        {
+          "index": 7,
+          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 261925,
+          "alt_text": "Minimalist deep pine poster showing a stylized human thumb covering the upper half of a hanging cream price tag, exposing only the plain price ₹1,999 below, with hand-circled headline 'Cover the top number with your thumb.'"
+        },
+        {
+          "index": 8,
+          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_08.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_08.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 325163,
+          "alt_text": "Off-white graph-paper editorial closing card with four cutout stickers prompting readers to Like, Save, Share with a friend who buys things on sale, and Follow @chalshubham."
+        }
+      ],
+      "created_at": "2026-12-21T17:51:20.810053+00:00",
+      "approved_at": "2026-12-23T17:49:41.876220+00:00",
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null,
+      "scheduled_date": "2026-12-25",
+      "scheduled_time_ist": "18:00",
+      "mechanism": "Price anchoring via inflated MRP and strikethrough reference prices on festive e-commerce sales.",
+      "target_slide_count": 8,
+      "style_pack": "pine_fable_zine_v2"
     },
     {
       "id": "2026-w52-06-veblen-luxury-scarcity",
@@ -1004,7 +1216,113 @@
       "container_id": null,
       "published_media_id": null,
       "permalink": null,
-      "last_error": null
+      "last_error": null,
+      "scheduled_date": "2026-12-26",
+      "scheduled_time_ist": "12:00"
+    },
+    {
+      "id": "2026-w53-03-zero-mdr-upi-funnel",
+      "batch_id": "2026-w53",
+      "status": "approved",
+      "topic": "Why zero-MDR UPI is free and how Indian fintech apps still earn thousands of crores",
+      "topic_slug": "why-zero-mdr-upi-is-free-and-how-indian-fintech-apps-still-earn-",
+      "pillar": "Startup Incentives",
+      "hook": "A monkey builds the finest bridge in the jungle. Then hangs a sign: 'FREE FOREVER.'",
+      "hook_hash": "d0b77824cae6a8bbde2586629d6772868d3154149ab47605b8c8107caaf804d9",
+      "caption": "A monkey builds the finest bridge in the jungle and hangs a giant sign: 'FREE FOREVER.'\n\nEveryone laughs behind his back until the monsoon hits. Because the bridge was never the business. It was how he moved into everyone's muscle memory, so he stood first in line when real money moved.\n\nYour ₹20 UPI chai scan earns the app ₹0 under Zero-MDR rules. You don't open your bank app ten times a day. You open your UPI app without thinking. That daily reflex is the front door to loans, insurance, and credit that pay for a million free scans.\n\nNext time a billion-dollar company fights to give you something for free, stop asking how they survive. Walk to the end of the bridge and see what they built at the exit.\n\nSave this story and send it to someone who still wonders how free UPI apps make money. Follow @chalshubham for one simple fable every evening at 6 PM IST.",
+      "hashtags": [
+        "#startupincentives",
+        "#indianfintech",
+        "#upieconomics",
+        "#chalshubham"
+      ],
+      "caption_hash": "f106f017ecf23569f758403bc0c9833c9d47f04e49cfcef95f978c445f2aa077",
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 392738,
+          "alt_text": "Deep pine editorial cover titled 'Then hangs a sign: FREE FOREVER.' showing a wooden jungle rope bridge with a glowing acid-lime FREE banner while two monkeys laugh in the foreground."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 324159,
+          "alt_text": "Framed editorial cartoon on off-white graph paper showing six jungle monkeys crossing a free rope bridge effortlessly in both directions on autopilot."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 373610,
+          "alt_text": "Deep pine close-up illustration of the calm bridge monkey seated by the exit post tallying glowing acid-lime marks in his notebook as silhouetted monkeys pass with full sacks or empty pockets."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 390770,
+          "alt_text": "Moody monsoon rain scene on deep pine where a shivering monkey looks up at the friendly bridge monkey opening a glowing acid-lime umbrella with a ₹₹ price tag dangling from the handle."
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 595755,
+          "alt_text": "Warm parchment bird's-eye storybook map showing a tiny free rope bridge funneling monkeys directly into a sprawling multi-story jungle marketplace built right at the exit."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 274377,
+          "alt_text": "Tactile cutout collage on graph paper showing a deep pine smartphone scanning a ₹20 UPI chai QR code (app earns ₹0) branching into three cutout cards for Instant Loans, Insurance, and Credit & Wealth."
+        },
+        {
+          "index": 7,
+          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 355816,
+          "alt_text": "Atmospheric deep pine closing poster showing a tiny rope bridge fading into jungle mist while a winding path leads straight to a towering arched stone doorway glowing with bright acid-lime light."
+        },
+        {
+          "index": 8,
+          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_08.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_08.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 331078,
+          "alt_text": "Off-white graph-paper closing card with four cutout stickers prompting readers to Like, Save, Share with someone curious about UPI business models, and Follow @chalshubham."
+        }
+      ],
+      "created_at": "2026-12-21T17:51:24.349091+00:00",
+      "approved_at": "2026-12-23T17:49:41.876220+00:00",
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null,
+      "scheduled_date": "2026-12-26",
+      "scheduled_time_ist": "18:00",
+      "mechanism": "Zero-MDR distribution: acquire users cheaply via free UPI, then monetize via loans, soundboxes, and insurance (PhonePe, Google Pay).",
+      "target_slide_count": 8,
+      "style_pack": "pine_fable_zine_v2"
     },
     {
       "id": "2026-w52-07-goodharts-law-metrics",
@@ -1174,158 +1492,207 @@
       "container_id": null,
       "published_media_id": null,
       "permalink": null,
-      "last_error": null
+      "last_error": null,
+      "scheduled_date": "2026-12-27",
+      "scheduled_time_ist": "12:00"
     },
     {
-      "id": "2026-w53-01-negative-working-capital",
+      "id": "2026-w53-04-zeigarnik-open-loops",
       "batch_id": "2026-w53",
-      "status": "draft",
-      "topic": "How giant retailers fund expansion with negative working capital",
-      "topic_slug": "how-giant-retailers-fund-expansion-with-negative-working-capital",
-      "pillar": "Business Mechanics",
-      "hook": "How giant retailers grow using someone *else's* money.",
-      "hook_hash": "320365f20067864e805140a7fa949850564184b6350c71d97cbc2ce5e8ba3968",
-      "caption": "Most businesses need a bank loan just to buy stock before they can sell it.\n\nRetail giants flip the clock completely. Amazon collects your UPI or card cash on Day 0, moves inventory fast, and settles vendor invoices up to 90 days later—giving it a roughly -32 day cash conversion cycle. Inditex (Zara) runs over €4 billion in negative operating working capital the exact same way.\n\nAnd look at DMart in India: it collects cash in ~2 days and flips stock in 34 days, then uses that cash velocity to pay suppliers early in exchange for steep bulk discounts.\n\nDifferent playbooks, same engine: whoever controls the cash clock owns the market.\n\nSave this breakdown for your next business analysis.",
+      "status": "approved",
+      "topic": "Why unfinished tasks and progress bars hijack human attention via open loops",
+      "topic_slug": "why-unfinished-tasks-and-progress-bars-hijack-human-attention-vi",
+      "pillar": "Psychology",
+      "hook": "One monkey harvests 100 mangoes and sleeps like a rock. Another drops just one in the dark.",
+      "hook_hash": "282ce400916357cb0f0dfb012503737f84adaf55524d14b5fc19733854d890ac",
+      "caption": "One monkey harvests 100 mangoes and sleeps like a rock. Another harvests 99, drops just one in the dark, and stares at the canopy until sunrise.\n\nPsychologist Bluma Zeigarnik noticed the exact same glitch in a café. Waiters remembered complex unpaid orders word for word, then forgot them the second the bill was paid. Your brain archives closed doors and puts loud alarms on open ones.\n\nThat is why one unreplied text haunts you at 2 AM, and why five 'almost done' tasks drain more mental battery than one huge project you actually finished.\n\nYou don't even have to finish everything tonight to shut the alarm off. Just write down the exact next step before bed. Once it's on paper, your brain finally believes the loop is handled.\n\nSave this for the next sleepless night and send it to a friend who is mentally fried at 2 AM. Follow @chalshubham for one simple fable every evening at 6 PM IST.",
       "hashtags": [
-        "#businessmechanics",
-        "#workingcapital",
-        "#retailstrategy",
-        "#finance"
+        "#psychology",
+        "#zeigarnikeffect",
+        "#mentalclarity",
+        "#chalshubham"
       ],
-      "caption_hash": "ac69227abc376ee40fde088db26da33cfd4291db454e59d1bfa800d65fcfb013",
+      "caption_hash": "ad771f055b5bb34f360cbbe83b3fef34e48faca160fb2acfb4d72310f1d8b1eb",
       "slides": [
         {
-          "layout": "cover_hook",
-          "theme": "dark",
-          "badge": "CASH VELOCITY",
-          "headline": "How giant retailers grow using someone *else's* money.",
-          "subtitle": "The hidden financing engine behind Amazon, Zara, and DMart.",
-          "alt_text": "Cover slide reading: How giant retailers grow using someone else's money.",
           "index": 1,
-          "local_path": "assets/2026-w53-01-negative-working-capital/slide_01.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_01.jpg",
+          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_01.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 154296
+          "bytes": 345734,
+          "alt_text": "Deep pine split night cover divided by a jagged torn-paper seam. On the left (100/100 asleep), a monkey sleeps beside a full mango basket. On the right (99/100 wide awake), a wide-eyed monkey stares at a single glowing acid-lime mango in the dark bushes."
         },
         {
-          "layout": "stat_row",
-          "theme": "light",
-          "headline": "They get paid *weeks* before they pay.",
-          "rows": [
-            {
-              "value": "-32d",
-              "label": "Amazon cash cycle",
-              "detail": "Collects instant cash; pays vendors up to 90 days later."
-            },
-            {
-              "value": "-€4.1B",
-              "label": "Zara (Inditex) working capital",
-              "detail": "Supplier credit funds global store expansion interest-free."
-            }
-          ],
-          "note": "Negative working capital = free credit that scales with sales.",
-          "alt_text": "Stat slide comparing Amazon's minus 32 day cash cycle and Inditex's negative 4.1 billion euro working capital.",
           "index": 2,
-          "local_path": "assets/2026-w53-01-negative-working-capital/slide_02.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_02.jpg",
+          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_02.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 190008
+          "bytes": 287300,
+          "alt_text": "Framed editorial cartoon on off-white graph paper contrasting a faint, ghosted sage-gray basket of 99 finished mangoes against a single vividly pulsing acid-lime mango on the right."
         },
         {
-          "layout": "step_pill",
-          "theme": "dark",
-          "badge": "MECHANIC 01 · THE FLOAT",
-          "headline": "Normal companies *bleed* cash as they grow.",
-          "body": "A typical factory buys stock today, holds it for weeks, and chases client invoices for 60 days. Growth drains its bank account.",
-          "callout": "Retail giants invert the clock: customer cash lands first, vendor bills leave last.",
-          "alt_text": "Step slide explaining why normal businesses drain cash while growing whereas retail giants collect cash upfront.",
           "index": 3,
-          "local_path": "assets/2026-w53-01-negative-working-capital/slide_03.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_03.jpg",
+          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_03.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 189133
+          "bytes": 277334,
+          "alt_text": "Deep pine editorial illustration of an exhausted monkey trudging hunched forward along a dark branch, dragging a comically tiny glowing acid-lime thread tied to his ankle while feeling like he is pulling a boulder."
         },
         {
-          "layout": "visual_metaphor",
-          "theme": "light",
-          "image_path": "assets/2026-w53-01-negative-working-capital/metaphor.jpg",
-          "ribbon": "THE CASH CLOCK",
-          "headline": "Fast inflow, *controlled* outflow.",
-          "body": "Every new store generates extra float on Day 1—turning sales volume itself into zero-interest expansion capital.",
-          "alt_text": "Visual metaphor of a tilted obsidian hourglass with glowing orange cash flowing swiftly into a reservoir held by a narrow gate.",
           "index": 4,
-          "local_path": "assets/2026-w53-01-negative-working-capital/slide_04.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_04.jpg",
+          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_04.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 219582
+          "bytes": 332267,
+          "alt_text": "Wide deep pine canopy illustration showing four tired idle monkeys slumped beside half-built nests and half-peeled fruit, each with glowing acid-lime notification dots hovering over their heads."
         },
         {
-          "layout": "contrast_split",
-          "theme": "dark",
-          "headline": "Two elite ways to *weaponize* cash speed.",
-          "left_label": "AMAZON & ZARA PLAYBOOK",
-          "left_text": "Collect Day 0 via cards or UPI. Pay vendors in 60–90 days and invest the float.",
-          "right_label": "DMART'S INDIA TWIST",
-          "right_text": "Collect cash in 2 days, flip stock in 34, and pay early for steep vendor discounts.",
-          "note": "Cash velocity creates leverage either way.",
-          "alt_text": "Comparison between Amazon and Zara stretching supplier payables versus DMart using 2-day cash collection to earn early-pay vendor discounts.",
           "index": 5,
-          "local_path": "assets/2026-w53-01-negative-working-capital/slide_05.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_05.jpg",
+          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_05.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 186743
+          "bytes": 283588,
+          "alt_text": "Off-white graph-paper spread explaining Bluma Zeigarnik's café observation above an architectural sketch of two doors: a quiet closed gray door labeled Paid/Archived and a cracked-open deep pine door spilling bright acid-lime light labeled Open/Alarm On."
         },
         {
-          "layout": "lime_card",
-          "theme": "dark",
-          "badge": "3 REQUIREMENTS",
-          "headline": "Why most startups can't copy this.",
-          "points": [
-            {
-              "title": "Instant collection",
-              "detail": "Consumers pay upfront; zero B2B credit chasing."
-            },
-            {
-              "title": "Rapid shelf turns",
-              "detail": "Stock sells before supplier invoices come due."
-            },
-            {
-              "title": "Scale leverage",
-              "detail": "Vendors accept long terms because they need your shelves."
-            }
-          ],
-          "alt_text": "Feature card listing three requirements for negative working capital: instant collection, rapid shelf turns, and scale leverage.",
           "index": 6,
-          "local_path": "assets/2026-w53-01-negative-working-capital/slide_06.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_06.jpg",
+          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_06.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 192767
+          "bytes": 272974,
+          "alt_text": "Tactile cutout collage on graph paper featuring a tilted deep pine browser window with 12 crowded half-open tabs draining a mental battery bar down to 12%, flanked by stickers explaining the Zeigarnik Effect."
         },
         {
-          "layout": "cta_close",
-          "theme": "dark",
-          "eyebrow": "THE MENTAL MODEL",
-          "headline": "Don't just read profit. Read the *cash clock*.",
-          "body": "A business with thin margins and negative working capital can out-compound a high-margin rival stuck waiting on receivables.",
-          "cta_button": "Save this · Follow @chalshubham",
-          "cta_sub": "New breakdown every day at 6 PM IST.",
-          "alt_text": "Closing mental model slide: Don't just read profit. Read the cash clock.",
           "index": 7,
-          "local_path": "assets/2026-w53-01-negative-working-capital/slide_07.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-01-negative-working-capital/slide_07.jpg",
+          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_07.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 181300
+          "bytes": 404635,
+          "alt_text": "Serene off-white closing poster showing the monkey finally curled up fast asleep on soft leaves directly beneath a single crisp dark-pine checkbox holding a bright acid-lime checkmark."
+        },
+        {
+          "index": 8,
+          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_08.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_08.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 327295,
+          "alt_text": "Off-white graph-paper closing card titled 'Close one loop before you sleep.' with four cutout stickers prompting readers to Like, Save, Share with a friend who is mentally fried at 2 AM, and Follow @chalshubham."
         }
       ],
-      "created_at": "2026-12-21T17:51:17.220202+00:00",
-      "approved_at": null,
+      "created_at": "2026-12-21T17:51:27.977747+00:00",
+      "approved_at": "2026-12-23T17:49:41.876220+00:00",
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null,
+      "scheduled_date": "2026-12-27",
+      "scheduled_time_ist": "18:00",
+      "mechanism": "The Zeigarnik Effect: why \"Profile 80% complete\" bars, streaks, and open loops keep apps stuck in your head.",
+      "target_slide_count": 8,
+      "style_pack": "pine_fable_zine_v2"
+    },
+    {
+      "id": "2026-w53-05-ai-data-moat-myth",
+      "batch_id": "2026-w53",
+      "status": "approved",
+      "topic": "Why raw proprietary data is a weak AI moat compared to distribution and workflow lock-in",
+      "topic_slug": "why-raw-proprietary-data-is-a-weak-ai-moat-compared-to-distribut",
+      "pillar": "Tech & AI Mechanics",
+      "hook": "An elder monkey guards ten years of scrolls. A young monkey walks past empty-handed and takes his crowd.",
+      "hook_hash": "b14f8349bf3c01c3c80b98caca38341df39ba89ab0328be90dc801824c9fbbed",
+      "caption": "An elder monkey guards a cave stacked with ten years of scrolls. 'Look at my pile,' he laughs. Then a young monkey walks past empty-handed with one live compass, and takes his whole crowd in a weekend.\n\nFor years, the jungle ran on one sacred rule: hoard the biggest pile of old maps and call it an unbreakable fortress. Then the sky cleared. Any monkey could look up and read the whole terrain without opening a single scroll. Half the elder's cave mapped rivers that dried up three summers ago. He wasn't guarding a fortress. He was paying rent on a museum.\n\nMeanwhile, the young monkey wasn't hoarding old archives. He walked beside travelers, watched every stumble and shortcut today, and redrew the trail in real time.\n\nEvery AI founder still recites the same line: 'Our proprietary data is our moat.' When off-the-shelf models already reason out of the box, a static database isn't a moat. It's a storage bill. Real moats are live workflows where every user action sharpens the product daily.\n\nOld data is a rearview mirror. Distribution, trust, and daily workflow are the steering wheel.\n\nSave this before the next AI pitch deck hits your feed, and send it to a founder or builder thinking about moats. Follow @chalshubham for one simple fable every evening at 6 PM IST.",
+      "hashtags": [
+        "#techandaimechanics",
+        "#aistrategy",
+        "#startupmoats",
+        "#chalshubham"
+      ],
+      "caption_hash": "a3f526a3b15a251878df7ecd289a0e00fa02c6ac9bc0af3f27455b018c666bfa",
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 361325,
+          "alt_text": "Deep pine cover illustration showing a smug grey-whiskered elder monkey sitting arms crossed atop a towering pile of old scrolls inside a cave, while a calm young monkey strides past holding a single glowing acid-lime compass with other monkeys following him."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 398711,
+          "alt_text": "Framed editorial cartoon on off-white graph paper depicting four anxious monkeys hauling heavy bundles of dusty scrolls and books toward a cave while glancing sideways at each other's pile heights."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 491483,
+          "alt_text": "Overhead deep pine topographic illustration of an entire jungle valley illuminated in glowing acid-lime contour lines, making the elder monkey's scroll cave in the bottom-left corner look tiny and forgotten."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 396663,
+          "alt_text": "Cinematic deep pine close-up inside a cobwebbed cave where the elder monkey looks dismayed as an ancient scroll crumbles into dust in his hands, below an acid-lime punchline reading 'He wasn't guarding a fortress. He was paying rent on a museum.'"
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 503249,
+          "alt_text": "Light storybook illustration showing the young monkey striding beside backpacked travelers while his glowing compass projects a live acid-lime dotted trail across the terrain beneath their feet."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 259434,
+          "alt_text": "Tactile torn-paper comparison graphic on graph paper contrasting a muted gray cobwebbed static database labeled 'Archive / Storage Bill' on the left against a deep pine glowing circular feedback loop labeled 'Live Workflow / Compounds Daily' connecting Action, Context, Sharper, and Habit on the right."
+        },
+        {
+          "index": 7,
+          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 272233,
+          "alt_text": "Deep pine minimalist closing visual showing a small stack of old scrolls fading inside a dark rearview mirror while a bright glowing acid-lime arrow curves powerfully forward, paired with the headline 'Distribution, trust, and workflow are the steering wheel.'"
+        },
+        {
+          "index": 8,
+          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_08.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_08.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 321382,
+          "alt_text": "Off-white graph-paper closing card titled 'Keep this lens in your pocket.' with four cutout cards prompting readers to Like, Save, Share with a founder or builder thinking about AI moats, and Follow @chalshubham."
+        }
+      ],
+      "created_at": "2026-12-21T17:51:31.485947+00:00",
+      "approved_at": "2026-12-23T17:49:41.876220+00:00",
       "published_at": null,
       "container_id": null,
       "published_media_id": null,
@@ -1333,628 +1700,9 @@
       "last_error": null,
       "scheduled_date": "2026-12-28",
       "scheduled_time_ist": "18:00",
-      "mechanism": "Negative working capital: collect cash upfront from shoppers, pay suppliers 30-60 days later (DMart, Amazon, Zara).",
-      "target_slide_count": 7,
-      "style_pack": "solar_ember"
-    },
-    {
-      "id": "2026-w53-02-anchoring-mrp-discounts",
-      "batch_id": "2026-w53",
-      "status": "draft",
-      "topic": "Why 50 percent off festive discounts are engineered price anchors",
-      "topic_slug": "why-50-percent-off-festive-discounts-are-engineered-price-anchor",
-      "pillar": "Behavioral Economics",
-      "hook": "Why \"50% off\" was *never* a discount.",
-      "hook_hash": "34720bd2730b1c9e78a122365a0959e42cb399335779b4f0f9b1b769c8619fb9",
-      "caption": "Nobody knows what a pair of sneakers or a Bluetooth speaker is actually worth in isolation. Your brain needs a reference number first.\n\nThat's why festive e-commerce sales put a massive ₹7,999 strikethrough right above ₹3,999. You weren't given a ₹4,000 gift—₹3,999 was the real target price all along. The MRP just existed to make checkout feel like a steal.\n\nProof? In 2012, JCPenney tried killing fake discounts and charging honest everyday low prices. Shoppers hated it. Comparable sales plunged 25% and the retailer lost $985 million in a year.\n\nNext festive sale, hide the strikethrough and ask one question: would I pay this exact price today?",
-      "hashtags": [
-        "#behavioraleconomics",
-        "#pricingpsychology",
-        "#anchoring",
-        "#consumerbehavior"
-      ],
-      "caption_hash": "e2939bfddefbd878d7826e3a15e658e83bd8046d862cc2c82de15452f3cf95ba",
-      "slides": [
-        {
-          "layout": "cover_hook",
-          "theme": "dark",
-          "badge": "PRICE ANCHORING",
-          "headline": "Why \"50% off\" was *never* a discount.",
-          "subtitle": "How strikethrough MRPs hijack your sense of fair value.",
-          "alt_text": "Cover slide reading: Why 50 percent off was never a discount.",
-          "index": 1,
-          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_01.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_01.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 144281
-        },
-        {
-          "layout": "step_pill",
-          "theme": "light",
-          "badge": "THE BRAIN GLITCH",
-          "headline": "Humans can't price things in a *vacuum*.",
-          "body": "Show ₹2,499 earbuds alone and people hesitate. Cross out ₹5,999 beside it and ₹2,499 suddenly feels like a steal.",
-          "callout": "You don't judge the price—you judge the gap from the anchor.",
-          "alt_text": "Step slide explaining that humans judge prices relative to the first anchor number shown, not in isolation.",
-          "index": 2,
-          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_02.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_02.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 178328
-        },
-        {
-          "layout": "stat_row",
-          "theme": "dark",
-          "headline": "What happened when a giant tried *honest* pricing.",
-          "rows": [
-            {
-              "value": "-25%",
-              "label": "JCPenney sales crash (2012)",
-              "detail": "Dropped fake coupons for honest \"Fair & Square\" tags."
-            },
-            {
-              "value": "$985M",
-              "label": "Single-year net loss",
-              "detail": "Same shirts, same low prices—just zero slashed MRPs."
-            }
-          ],
-          "note": "Shoppers didn't miss lower prices. They missed feeling clever.",
-          "alt_text": "Stat slide showing JCPenney's 25 percent comparable sales drop and 985 million dollar loss in 2012 after removing fake discounts.",
-          "index": 3,
-          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_03.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_03.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 204819
-        },
-        {
-          "layout": "visual_metaphor",
-          "theme": "light",
-          "image_path": "assets/2026-w53-02-anchoring-mrp-discounts/metaphor.jpg",
-          "ribbon": "THE ANCHOR ILLUSION",
-          "headline": "A giant fake weight makes the real cost feel *tiny*.",
-          "body": "Brands print inflated MRPs on boxes purely so festive sales can slash them 50%—and still protect full target margins.",
-          "alt_text": "Visual metaphor of a dark carbon balance scale where a massive basalt block makes a small glowing orange cube look weightless.",
-          "index": 4,
-          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_04.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_04.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 220905
-        },
-        {
-          "layout": "contrast_split",
-          "theme": "dark",
-          "headline": "Same ₹1,999 jacket. Two *opposite* reactions.",
-          "left_label": "PLAIN TAG: ₹1,999",
-          "left_text": "Triggers scrutiny: \"Do I even need another jacket? Let me compare three more apps.\"",
-          "right_label": "ANCHORED: ₹4,999 → ₹1,999 (60% OFF)",
-          "right_text": "Triggers urgency: \"I'm saving ₹3,000 if I tap buy before midnight.\"",
-          "note": "You didn't save ₹3,000. You spent ₹1,999.",
-          "alt_text": "Contrast between a plain 1,999 rupee tag causing hesitation and a crossed-out 4,999 rupee tag triggering impulse buying.",
-          "index": 5,
-          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_05.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_05.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 186983
-        },
-        {
-          "layout": "pill_stack",
-          "theme": "light",
-          "headline": "How to spot a *fake* festive deal.",
-          "body": "Use this 10-second filter before any flash sale:",
-          "pills": [
-            "Check 90-day price trackers, never the box MRP",
-            "Hide the slashed tag—still worth the net price?",
-            "Skip \"sale-only\" SKUs built purely for discount optics"
-          ],
-          "alt_text": "Three numbered pills showing how to filter out fake festive discounts using price history and covering the strikethrough price.",
-          "index": 6,
-          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_06.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_06.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 198773
-        },
-        {
-          "layout": "cta_close",
-          "theme": "dark",
-          "eyebrow": "THE MENTAL MODEL",
-          "headline": "A discount on an *invented* price is just retail theater.",
-          "body": "Every time a website shouts how much you're \"saving,\" pause and look only at what leaves your bank account.",
-          "cta_button": "Save this · Follow @chalshubham",
-          "cta_sub": "New breakdown every day at 6 PM IST.",
-          "alt_text": "Closing takeaway slide: A discount on an invented price is just retail theater.",
-          "index": 7,
-          "local_path": "assets/2026-w53-02-anchoring-mrp-discounts/slide_07.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-02-anchoring-mrp-discounts/slide_07.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 180573
-        }
-      ],
-      "created_at": "2026-12-21T17:51:20.810053+00:00",
-      "approved_at": null,
-      "published_at": null,
-      "container_id": null,
-      "published_media_id": null,
-      "permalink": null,
-      "last_error": null,
-      "scheduled_date": "2026-12-29",
-      "scheduled_time_ist": "18:00",
-      "mechanism": "Price anchoring via inflated MRP and strikethrough reference prices on festive e-commerce sales.",
-      "target_slide_count": 7,
-      "style_pack": "solar_ember"
-    },
-    {
-      "id": "2026-w53-03-zero-mdr-upi-funnel",
-      "batch_id": "2026-w53",
-      "status": "draft",
-      "topic": "Why zero-MDR UPI is free and how Indian fintech apps still earn thousands of crores",
-      "topic_slug": "why-zero-mdr-upi-is-free-and-how-indian-fintech-apps-still-earn-",
-      "pillar": "Startup Incentives",
-      "hook": "Why UPI is *free*—and how apps still profit.",
-      "hook_hash": "813c74cebbc96a6fd6d15267ac3d1fe3e69ebb5ae7be6b93136324d778798537",
-      "caption": "India processed 24.7 billion UPI transactions worth ₹31.1 lakh crore in November 2026 alone—and apps charge zero MDR on consumer UPI payments.\n\nSo how did PhonePe post ₹4,889 crore and Paytm post ₹5,096 crore in H1 FY27 operating revenue?\n\nBecause UPI isn't the product. UPI is the cheapest customer-acquisition funnel ever built. Free daily scans earn habit, trust, and live cash-flow data. Then apps monetize one layer up: 1.64 crore paying Paytm merchant devices (Soundboxes), PhonePe's lending revenue jumping 143% to ₹902 crore in six months, plus insurance and brand ads.\n\nShare this with anyone who still asks how free Indian fintech apps make money.",
-      "hashtags": [
-        "#upi",
-        "#indianfintech",
-        "#startupincentives",
-        "#businessmodel"
-      ],
-      "caption_hash": "61a7ec664be2942ceb348ca05edaad9a27301760801896d8a6ba7e9596794820",
-      "slides": [
-        {
-          "layout": "cover_hook",
-          "theme": "dark",
-          "badge": "FINTECH ECONOMICS",
-          "headline": "Why UPI is *free*—and how apps still profit.",
-          "subtitle": "How PhonePe, Google Pay, and Paytm turn 0% fees into ₹5,000 Cr businesses.",
-          "alt_text": "Cover slide reading: Why UPI is free and how apps still profit.",
-          "index": 1,
-          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_01.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_01.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 154555
-        },
-        {
-          "layout": "stat_row",
-          "theme": "light",
-          "headline": "Massive scale. *Zero* payment fee.",
-          "rows": [
-            {
-              "value": "24.7B",
-              "label": "UPI txns in Nov 2026",
-              "detail": "₹31.1 lakh Cr moved—zero MDR on standard scans."
-            },
-            {
-              "value": "₹4,889Cr",
-              "label": "PhonePe H1 FY27 revenue",
-              "detail": "Paytm posted ₹5,096 Cr in the same 6 months."
-            }
-          ],
-          "note": "Zero swipe fees forced Indian fintechs to build sharper funnels.",
-          "alt_text": "Stat slide showing 24.7 billion November 2026 UPI transactions and nearly 5,000 crore rupees half-year revenues at PhonePe and Paytm.",
-          "index": 2,
-          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_02.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_02.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 173466
-        },
-        {
-          "layout": "step_pill",
-          "theme": "dark",
-          "badge": "THE REAL FUNNEL",
-          "headline": "UPI isn't the business. It's the *bait*.",
-          "body": "Paid ads cost hundreds of rupees per fintech signup. Free daily chai-stall UPI scans acquire users for near zero—and open your app 5× daily.",
-          "callout": "Zero-MDR turned payments into India's cheapest habit engine.",
-          "alt_text": "Step slide explaining that free UPI works as a near-zero-cost customer acquisition and daily habit engine.",
-          "index": 3,
-          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_03.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_03.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 180680
-        },
-        {
-          "layout": "visual_metaphor",
-          "theme": "light",
-          "image_path": "assets/2026-w53-03-zero-mdr-upi-funnel/metaphor.jpg",
-          "ribbon": "FREE TOP · HIGH-MARGIN CORE",
-          "headline": "Give away the *pipes*. Sell the finance.",
-          "body": "Every free scan maps merchant cash flow and user intent—feeding high-margin credit, soundbox rentals, and insurance right below.",
-          "alt_text": "Visual metaphor of a matte black geometric funnel pouring white light sparks into a glowing orange crystal vault.",
-          "index": 4,
-          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_04.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_04.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 216148
-        },
-        {
-          "layout": "lime_card",
-          "theme": "dark",
-          "badge": "WHERE THE MONEY LIVES",
-          "headline": "The 3 real profit engines behind UPI.",
-          "points": [
-            {
-              "title": "Merchant Soundboxes",
-              "detail": "Paytm has 1.64 Cr paying merchant device subscriptions."
-            },
-            {
-              "title": "Lending distribution",
-              "detail": "PhonePe lending revenue jumped 143% to ₹902 Cr in H1 FY27."
-            },
-            {
-              "title": "Insurance & bill margins",
-              "detail": "Credit cards, policies, and sponsored checkout placements."
-            }
-          ],
-          "alt_text": "Feature card highlighting the three profit engines behind UPI: merchant soundboxes, lending distribution, and insurance.",
-          "index": 5,
-          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_05.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_05.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 211087
-        },
-        {
-          "layout": "contrast_split",
-          "theme": "light",
-          "headline": "Card networks vs. India's *UPI stack*.",
-          "left_label": "OLD VISA / MASTERCARD MODEL",
-          "left_text": "Tax every swipe 1–2% upfront. High payment margin, slower merchant adoption.",
-          "right_label": "INDIA'S ZERO-MDR MODEL",
-          "right_text": "0% on scans creates universal kirana adoption—then cross-sell loans using real transaction history.",
-          "note": "Free payments bought the underwriting data banks never had.",
-          "alt_text": "Comparison between traditional 1 to 2 percent card swipe fees and India's zero-MDR UPI cross-sell model.",
-          "index": 6,
-          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_06.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_06.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 204535
-        },
-        {
-          "layout": "cta_close",
-          "theme": "dark",
-          "eyebrow": "THE MENTAL MODEL",
-          "headline": "When a utility is free, look *one layer* deeper for the tollbooth.",
-          "body": "Free UPI doesn't lose the game—it lets winners own the distribution layer where lending and subscriptions print money.",
-          "cta_button": "Save this · Follow @chalshubham",
-          "cta_sub": "New breakdown every day at 6 PM IST.",
-          "alt_text": "Closing slide: When a utility is free, look one layer deeper for the tollbooth.",
-          "index": 7,
-          "local_path": "assets/2026-w53-03-zero-mdr-upi-funnel/slide_07.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-03-zero-mdr-upi-funnel/slide_07.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 184958
-        }
-      ],
-      "created_at": "2026-12-21T17:51:24.349091+00:00",
-      "approved_at": null,
-      "published_at": null,
-      "container_id": null,
-      "published_media_id": null,
-      "permalink": null,
-      "last_error": null,
-      "scheduled_date": "2026-12-30",
-      "scheduled_time_ist": "18:00",
-      "mechanism": "Zero-MDR distribution: acquire users cheaply via free UPI, then monetize via loans, soundboxes, and insurance (PhonePe, Google Pay).",
-      "target_slide_count": 7,
-      "style_pack": "solar_ember"
-    },
-    {
-      "id": "2026-w53-04-zeigarnik-open-loops",
-      "batch_id": "2026-w53",
-      "status": "draft",
-      "topic": "Why unfinished tasks and progress bars hijack human attention via open loops",
-      "topic_slug": "why-unfinished-tasks-and-progress-bars-hijack-human-attention-vi",
-      "pillar": "Psychology",
-      "hook": "Why your brain can't ignore an *unfinished* task.",
-      "hook_hash": "0580a6370cebf39bd9d9f789de6ae8df43627ec037fe64d6feebe4dbbb438292",
-      "caption": "Ever noticed how a \"Profile 80% complete\" bar bothers you way more than an empty page? Or why you stare at a Swiggy map when your food is 4 minutes away?\n\nPop psychology usually quotes Bluma Zeigarnik's 1927 waiter study claiming you remember unfinished tasks 90% better. Here's the sharper truth from a July 2025 University of Bern meta-analysis of 59 studies: the magic memory boost barely exists (0.99 ratio). What *is* real? Across 21 studies, people compulsively resumed interrupted tasks 67% of the time.\n\nYour brain isn't just remembering open loops—it's itching to close them. Product teams know this and design streaks, unread badges, and cliffhangers around that exact itch.\n\nSave this and write your unfinished tasks down tonight to quiet the mental noise.",
-      "hashtags": [
-        "#psychology",
-        "#zeigarnikeffect",
-        "#productdesign",
-        "#focus"
-      ],
-      "caption_hash": "c883cf465b61225d5740b19426981c7c15f9301ba0c68018ec03e4af51d415f7",
-      "slides": [
-        {
-          "layout": "cover_hook",
-          "theme": "dark",
-          "badge": "COGNITIVE TENSION",
-          "headline": "Why your brain can't ignore an *unfinished* task.",
-          "subtitle": "The real science behind progress bars, streaks, and mental tabs.",
-          "alt_text": "Cover slide reading: Why your brain can't ignore an unfinished task.",
-          "index": 1,
-          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_01.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_01.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 150980
-        },
-        {
-          "layout": "stat_row",
-          "theme": "light",
-          "headline": "The 2025 update nobody *tells* you.",
-          "rows": [
-            {
-              "value": "0.99",
-              "label": "Memory recall ratio (59 studies)",
-              "detail": "A 2025 Univ. of Bern meta-analysis busted the \"90% better memory\" myth."
-            },
-            {
-              "value": "67%",
-              "label": "Task resumption rate",
-              "detail": "People compulsively return to finish interrupted tasks far above chance."
-            }
-          ],
-          "note": "It's not better memory. It's an itch for closure.",
-          "alt_text": "Stat slide citing the 2025 University of Bern meta-analysis showing a 0.99 memory ratio but a 67 percent task resumption pull.",
-          "index": 2,
-          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_02.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_02.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 187683
-        },
-        {
-          "layout": "step_pill",
-          "theme": "dark",
-          "badge": "MECHANIC 01 · OPEN LOOPS",
-          "headline": "Incomplete goals stay *active* in working memory.",
-          "body": "When you start a task and stop mid-way, your brain keeps a background process running. Until the loop closes, it keeps pinging your focus.",
-          "callout": "That nagging 2 AM thought isn't genius—it's an unclosed browser tab in your head.",
-          "alt_text": "Step slide explaining how started but unfinished goals stay active as nagging background loops in working memory.",
-          "index": 3,
-          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_03.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_03.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 197796
-        },
-        {
-          "layout": "visual_metaphor",
-          "theme": "light",
-          "image_path": "assets/2026-w53-04-zeigarnik-open-loops/metaphor.jpg",
-          "ribbon": "THE MISSING WEDGE",
-          "headline": "Your eyes go straight to the *gap*.",
-          "body": "An 80% progress bar creates far more urgency than 0%—because your brain hates leaving an almost-closed circle broken.",
-          "alt_text": "Visual metaphor of a dark basalt ring missing a small wedge at the top, with glowing orange sparks pulling across the gap.",
-          "index": 4,
-          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_04.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_04.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 221600
-        },
-        {
-          "layout": "pill_stack",
-          "theme": "dark",
-          "headline": "Where apps exploit your *closure* itch.",
-          "body": "Notice how every sticky product deliberately leaves one small piece unfinished:",
-          "pills": [
-            "LinkedIn: \"Your profile is 80% complete — add 1 skill\"",
-            "Duolingo: \"Don't break your 19-day streak tonight\"",
-            "OTT shows: Cutting right before the answer, never after"
-          ],
-          "alt_text": "Three numbered pills showing how LinkedIn progress bars, Duolingo streaks, and OTT cliffhangers exploit open loops.",
-          "index": 5,
-          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_05.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_05.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 203716
-        },
-        {
-          "layout": "contrast_split",
-          "theme": "light",
-          "headline": "How to hack open loops in your *favor*.",
-          "left_label": "WHEN IT HURTS YOU",
-          "left_text": "Juggling 9 half-done errands in your head drains focus and spikes bedtime anxiety.",
-          "right_label": "WHEN IT HELPS YOU",
-          "right_text": "Write a concrete tomorrow plan to silence the loop—or write just 2 lines today to beat procrastination.",
-          "note": "Starting 5% creates momentum; writing a plan grants closure.",
-          "alt_text": "Comparison showing how uncaptured tasks drain focus while writing a concrete plan or starting 5 percent harnesses open loops.",
-          "index": 6,
-          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_06.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_06.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 197698
-        },
-        {
-          "layout": "cta_close",
-          "theme": "dark",
-          "eyebrow": "THE MENTAL MODEL",
-          "headline": "Your brain doesn't crave rest. It craves *closure*.",
-          "body": "Close loops on paper before you sleep—and start tiny 2-minute loops on work you've been avoiding.",
-          "cta_button": "Save this · Follow @chalshubham",
-          "cta_sub": "New breakdown every day at 6 PM IST.",
-          "alt_text": "Closing mental model slide: Your brain doesn't crave rest. It craves closure.",
-          "index": 7,
-          "local_path": "assets/2026-w53-04-zeigarnik-open-loops/slide_07.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-04-zeigarnik-open-loops/slide_07.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 169056
-        }
-      ],
-      "created_at": "2026-12-21T17:51:27.977747+00:00",
-      "approved_at": null,
-      "published_at": null,
-      "container_id": null,
-      "published_media_id": null,
-      "permalink": null,
-      "last_error": null,
-      "scheduled_date": "2026-12-31",
-      "scheduled_time_ist": "18:00",
-      "mechanism": "The Zeigarnik Effect: why \"Profile 80% complete\" bars, streaks, and open loops keep apps stuck in your head.",
-      "target_slide_count": 7,
-      "style_pack": "solar_ember"
-    },
-    {
-      "id": "2026-w53-05-ai-data-moat-myth",
-      "batch_id": "2026-w53",
-      "status": "draft",
-      "topic": "Why raw proprietary data is a weak AI moat compared to distribution and workflow lock-in",
-      "topic_slug": "why-raw-proprietary-data-is-a-weak-ai-moat-compared-to-distribut",
-      "pillar": "Tech & AI Mechanics",
-      "hook": "Why \"we have more data\" is a *weak* AI moat.",
-      "hook_hash": "811d454868d742bb365f0af06d25b4dd7f1439b7d7236d25b9bc9efe6c52f996",
-      "caption": "Every pitch deck from 2018 to 2024 had the exact same Slide 9: \"Our moat is proprietary data.\"\n\nIn 2026, static data hoards are barely a speed bump. Frontier models already know 95% of general domain knowledge out of the box, and rivals can generate high-signal synthetic training pairs in a weekend.\n\nLook at who is actually untouchable: Tally and Zoho in Indian SMBs, or Cursor inside a developer's IDE. Nobody stays because of an old CSV archive—they stay because ripping out the daily workflow breaks ten connected habits.\n\nRaw data is a commodity. Distribution and workflow lock-in are the real fortress.\n\nSave this if you're building or investing in AI.",
-      "hashtags": [
-        "#aistrategy",
-        "#techmechanics",
-        "#startups",
-        "#moats"
-      ],
-      "caption_hash": "7acbd62192fbd071828e3fa194fc6a17dd788551f8339c0a6f1ebbe92f07b92d",
-      "slides": [
-        {
-          "layout": "cover_hook",
-          "theme": "dark",
-          "badge": "AI STRATEGY",
-          "headline": "Why \"we have more data\" is a *weak* AI moat.",
-          "subtitle": "Where real defensibility actually moved in the frontier-model era.",
-          "alt_text": "Cover slide reading: Why we have more data is a weak AI moat.",
-          "index": 1,
-          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_01.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_01.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 150816
-        },
-        {
-          "layout": "step_pill",
-          "theme": "light",
-          "badge": "THE OLD PLAYBOOK",
-          "headline": "Sitting on old files doesn't *protect* you.",
-          "body": "Hoarding historical PDFs used to buy startups years. Today, any rival plugs into a frontier API and matches 90% of that output on Day 1.",
-          "callout": "When intelligence gets cheap, static archives lose their edge.",
-          "alt_text": "Step slide explaining why hoarding static files no longer creates defensibility when frontier AI APIs match baseline output on Day 1.",
-          "index": 2,
-          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_02.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_02.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 186652
-        },
-        {
-          "layout": "contrast_split",
-          "theme": "dark",
-          "headline": "Why raw data erodes *faster* than founders think.",
-          "left_label": "WHAT FOUNDERS PITCH",
-          "left_text": "\"We collected 5 million historical records over 4 years—nobody can catch us.\"",
-          "right_label": "WHAT ACTUALLY HAPPENS",
-          "right_text": "Frontier models + synthetic edge cases close the accuracy gap in weeks, at a fraction of the cost.",
-          "note": "Historical data ages; models keep getting smarter for everyone.",
-          "alt_text": "Contrast between founders pitching historical record counts and frontier models plus synthetic data closing the gap in weeks.",
-          "index": 3,
-          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_03.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_03.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 201264
-        },
-        {
-          "layout": "visual_metaphor",
-          "theme": "light",
-          "image_path": "assets/2026-w53-05-ai-data-moat-myth/metaphor.jpg",
-          "ribbon": "STORAGE VS. SYSTEM",
-          "headline": "A pile of bricks isn't a *fortress*.",
-          "body": "Static data sits on the shelf crumbling. Durable AI moats fuse directly into the daily turbine where teams actually execute work.",
-          "alt_text": "Visual metaphor contrasting a crumbling pile of gray bricks on the left with an interlocked black turbine fused by a glowing orange spine on the right.",
-          "index": 4,
-          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_04.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_04.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 297967
-        },
-        {
-          "layout": "lime_card",
-          "theme": "dark",
-          "badge": "THE 3 REAL AI MOATS",
-          "headline": "What rivals can't clone with an API key.",
-          "points": [
-            {
-              "title": "Workflow lock-in",
-              "detail": "Think Tally or Zoho—ripping it out breaks daily ops."
-            },
-            {
-              "title": "Live action feedback",
-              "detail": "Seeing what users accept, edit, and reject in real time."
-            },
-            {
-              "title": "Existing distribution",
-              "detail": "Already sitting inside the app where work happens (IDE, WhatsApp)."
-            }
-          ],
-          "alt_text": "Feature card detailing three durable AI moats: workflow lock-in, live action feedback loops, and existing distribution.",
-          "index": 5,
-          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_05.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_05.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 207532
-        },
-        {
-          "layout": "pill_stack",
-          "theme": "light",
-          "headline": "Test your AI product's *real* moat.",
-          "body": "Ask three brutal questions right now:",
-          "pills": [
-            "If frontier models double in skill tomorrow, do you win or die?",
-            "How many daily habits break if a customer leaves?",
-            "Does every user edit improve tomorrow's output?"
-          ],
-          "alt_text": "Three diagnostic questions for testing whether an AI startup has real workflow defensibility.",
-          "index": 6,
-          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_06.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_06.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 197481
-        },
-        {
-          "layout": "cta_close",
-          "theme": "dark",
-          "eyebrow": "THE MENTAL MODEL",
-          "headline": "Don't hoard data. Own the *workflow* that creates it.",
-          "body": "Anyone can rent intelligence now. The winners own the daily surface where decisions happen and outcomes get recorded.",
-          "cta_button": "Save this · Follow @chalshubham",
-          "cta_sub": "New breakdown every day at 6 PM IST.",
-          "alt_text": "Closing mental model slide: Don't hoard data. Own the workflow that creates it.",
-          "index": 7,
-          "local_path": "assets/2026-w53-05-ai-data-moat-myth/slide_07.jpg",
-          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-05-ai-data-moat-myth/slide_07.jpg",
-          "width": 1080,
-          "height": 1350,
-          "bytes": 184337
-        }
-      ],
-      "created_at": "2026-12-21T17:51:31.485947+00:00",
-      "approved_at": null,
-      "published_at": null,
-      "container_id": null,
-      "published_media_id": null,
-      "permalink": null,
-      "last_error": null,
-      "scheduled_date": "2027-01-01",
-      "scheduled_time_ist": "18:00",
       "mechanism": "Synthetic data and frontier models erode raw data advantages; durable moats shift toward distribution and workflow lock-in.",
-      "target_slide_count": 7,
-      "style_pack": "solar_ember"
+      "target_slide_count": 8,
+      "style_pack": "pine_fable_zine_v2"
     },
     {
       "id": "2026-w53-06-razor-blade-lockin",

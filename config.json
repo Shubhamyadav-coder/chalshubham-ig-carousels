@@ -11,7 +11,7 @@
   },
   "publishing": {
     "max_carousels_per_run": 1,
-    "min_hours_between_posts": 18,
+    "min_hours_between_posts": 5,
     "min_hashtags": 3,
     "max_hashtags": 5,
     "max_caption_length": 2200,

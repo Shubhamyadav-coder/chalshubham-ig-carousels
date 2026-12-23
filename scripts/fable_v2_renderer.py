@@ -806,7 +806,7 @@ def build_day1_w53_slides(art_dir: Path) -> list[str]:
           <div class="v2s5-grad"></div>
           <div class="v2s5-copy">
             <h2 class="v2s5-h">Wait to pay the farmer back?<br><span class="marker" style="font-family:'Inter Display',sans-serif; font-size:56px;">Never.</span></h2>
-            <p class="v2s5-sub">He uses today&rsquo;s cash to build three new stalls tomorrow&mdash;turning the whole jungle into his <strong>interest-free bank.</strong></p>
+            <p class="v2s5-sub">He uses today&rsquo;s cash to build three new stalls tomorrow, turning the whole jungle into his <strong>interest-free bank.</strong></p>
           </div>
 
           <div class="map-callout" style="left:82px; top:692px; transform:rotate(-3deg);">today&rsquo;s cash &darr;</div>
@@ -821,7 +821,7 @@ def build_day1_w53_slides(art_dir: Path) -> list[str]:
         """,
     )
 
-    # Slide 6 — Cutout Stickers Collage + Stall-to-Scanner Morph
+    # Slide 6: Cutout Stickers Collage + Stall-to-Scanner Morph
     s6 = base_shell(
         """
         .v2s6 { padding: 100px 88px 110px 88px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -886,7 +886,7 @@ def build_day1_w53_slides(art_dir: Path) -> list[str]:
             </div>
           </div>
 
-          <p class="v2s6-bottom">They don&rsquo;t borrow from banks to expand&mdash;<br>they expand on <span class="marker">your checkout line.</span></p>
+          <p class="v2s6-bottom">They don&rsquo;t borrow from banks to expand.<br>They expand on <span class="marker">your checkout line.</span></p>
 
           <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
             <span style="color:#122B24;"><strong>@chalshubham</strong></span>
@@ -896,7 +896,7 @@ def build_day1_w53_slides(art_dir: Path) -> list[str]:
         """,
     )
 
-    # Slide 7 — Deep Pine Technical Reveal (Cleanly hands off to dedicated Slide 8 CTA!)
+    # Slide 7: Deep Pine Technical Reveal (Cleanly hands off to dedicated Slide 8 CTA!)
     s7 = base_shell(
         """
         .v2s7 { background: #122B24; color: #F7F8F5; }
@@ -942,7 +942,7 @@ def build_day1_w53_slides(art_dir: Path) -> list[str]:
                 <path d="M24 68 C18 20, 240 6, 495 14 C658 20, 686 58, 654 88 C596 112, 160 112, 38 86 C10 78, 16 42, 78 26" stroke="#C8E64C" stroke-width="4.5" stroke-linecap="round" opacity="0.9"/>
               </svg>
             </div>
-            <p class="v2s7-body">Amateurs think retail is about selling things.<br>Giants know it&rsquo;s about <strong>holding everyone else&rsquo;s money&mdash;without paying interest.</strong></p>
+            <p class="v2s7-body">Amateurs think retail is about selling things.<br>Giants know it&rsquo;s about <strong>holding everyone else&rsquo;s money, without paying interest.</strong></p>
           </div>
           <div class="footer-mini" style="color:rgba(247,248,245,0.62);">
             <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
@@ -1377,7 +1377,7 @@ def build_day2_w53_slides(art_dir: Path) -> list[str]:
           <div class="d2s5-grad"></div>
           <div class="d2s5-copy">
             <h2 class="d2s5-h">His brain mistook<br><span class="marker">spending</span> for winning.</h2>
-            <p class="d2s5-p">He snatches it before another monkey can and walks home proud&mdash;not because he needed it.</p>
+            <p class="d2s5-p">He snatches it before another monkey can and walks home proud, not because he needed it.</p>
             <div class="d2s5-pill">That first number wasn&rsquo;t a price. It was a trapdoor.</div>
           </div>
 
@@ -1397,7 +1397,7 @@ def build_day2_w53_slides(art_dir: Path) -> list[str]:
         """,
     )
 
-    # Slide 6 — cde678cc Tactile Cutout Shopping Tag Collage (₹4,000 -> ₹1,999 · Anchoring)
+    # Slide 6: cde678cc Tactile Cutout Shopping Tag Collage (₹4,000 -> ₹1,999 · Anchoring)
     s6 = base_shell(
         """
         .d2s6 { padding: 94px 88px 120px 88px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -1551,7 +1551,7 @@ def build_day2_w53_slides(art_dir: Path) -> list[str]:
             </div>
           </div>
 
-          <p class="d2s6-bottom">Plant a fake high number first&mdash;<br>and <span class="marker">any real price underneath</span> feels like a steal.</p>
+          <p class="d2s6-bottom">Plant a fake high number first,<br>and <span class="marker">any real price underneath</span> feels like a steal.</p>
 
           <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
             <span style="color:#122B24;"><strong>@chalshubham</strong></span>
@@ -3659,11 +3659,11 @@ def main() -> int:
     if args.day == 1:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-01"
         slides = build_day1_w53_slides(art_dir)
-        render_slides_to_dir(slides, args.out, label="2026-w53-01")
+        render_slides_to_dir(slides, args.out, label="2026-w53-01", forbid_em_dash=True)
     elif args.day == 2:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-02"
         slides = build_day2_w53_slides(art_dir)
-        render_slides_to_dir(slides, args.out, label="2026-w53-02")
+        render_slides_to_dir(slides, args.out, label="2026-w53-02", forbid_em_dash=True)
     elif args.day == 3:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-03"
         slides = build_day3_w53_slides(art_dir)
