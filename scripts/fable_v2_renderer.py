@@ -24,7 +24,7 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-REPO_ROOT = Path("/home/antigravity/chalshubham-ig-carousels")
+REPO_ROOT = Path(__file__).resolve().parent.parent
 CHROME_EXE = "/usr/bin/google-chrome"
 
 
@@ -73,6 +73,12 @@ def base_shell(styles: str, body: str) -> str:
     font-family: 'DkgHandwriting', 'Comic Neue', cursive;
     line-height: 1.15;
   }}
+  .hand-bold {{
+    font-family: 'DkgHandwriting', 'Comic Neue', cursive;
+    line-height: 1.15;
+    -webkit-text-stroke: 0.9px currentColor;
+    letter-spacing: 0.015em;
+  }}
   .serif-display {{
     font-family: 'EB Garamond', 'IBM Plex Serif', Georgia, serif;
   }}
@@ -110,6 +116,7 @@ def build_slide8_cta(
     headline_line1: str = "Keep this fable",
     headline_accent: str = "in your pocket.",
     next_teaser: str = "One sharp fable every evening at 6 PM IST. Zero textbook fluff.",
+    bold_readability: bool = False,
 ) -> str:
     """
     Signature Version 2 Slide 8 Editorial CTA (Off-White Graph Paper + 4 Tactile Cutout Stickers):
@@ -121,6 +128,28 @@ def build_slide8_cta(
     h_acc_esc = html.escape(headline_accent)
     teaser_esc = html.escape(next_teaser)
     counter = f"{total_slides:02d} / {total_slides:02d}"
+    hand_cls = "hand-bold" if bold_readability else "hand"
+    bold_overrides = """
+    .v2s8 { padding: 82px 82px 116px 82px; }
+    .v2s8-kicker {
+      font-size: 42px;
+      background: rgba(200, 230, 76, 0.34);
+      padding: 6px 18px 15px 18px;
+      border-radius: 10px;
+      border: 2.2px solid #122B24;
+      margin-bottom: 24px;
+    }
+    .v2s8-h { font-size: 82px; }
+    .v2s8-sub { font-size: 30px; font-weight: 600; max-width: 890px; margin-top: 16px; }
+    .save-arrow-note { top: -74px; }
+    .cta-card { min-height: 250px; padding: 25px 26px 23px 26px; }
+    .cta-step-tag { font-size: 17px; opacity: 0.88; }
+    .cta-title { font-size: 36px; }
+    .cta-title-serif { font-size: 43px; }
+    .cta-desc { font-size: 23.5px; font-weight: 600; line-height: 1.34; }
+    .footer-mini { left: 82px; right: 82px; font-size: 20px; font-weight: 700; }
+    """ if bold_readability else ""
+    first_note_sz = "38px" if bold_readability else "32px"
 
     styles = """
     .v2s8 {
@@ -267,19 +296,19 @@ def build_slide8_cta(
       border-radius: 999px;
       letter-spacing: -0.01em;
     }
-    """
+    """ + bold_overrides
 
     body = f"""
     <div class="slide graph-paper v2s8">
       <div>
-        <div class="hand v2s8-kicker">{kicker_esc}</div>
+        <div class="{hand_cls} v2s8-kicker">{kicker_esc}</div>
         <h2 class="v2s8-h">{h1_esc}<br><span class="marker">{h_acc_esc}</span></h2>
         <p class="v2s8-sub">One simple 60-second story on how money, tech, and power actually work. Zero textbook jargon.</p>
       </div>
 
       <div class="cta-grid-wrap">
         <div class="save-arrow-note">
-          <span class="hand" style="font-size:32px; transform:rotate(2deg); padding-bottom:10px;">do this first</span>
+          <span class="{hand_cls}" style="font-size:{first_note_sz}; transform:rotate(2deg); padding-bottom:10px;">do this first</span>
           <svg width="46" height="50" viewBox="0 0 46 50" fill="none">
             <path d="M36 4 C34 24, 24 38, 10 44" stroke="#122B24" stroke-width="3.6" stroke-linecap="round"/>
             <path d="M21 47 L8 45 L15 34" stroke="#122B24" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -359,13 +388,13 @@ def build_slide8_cta(
 
       <div class="v2s8-signoff">
         <div class="signoff-left">
-          <span class="hand" style="font-size:34px; color:#122B24;">daily fables at 6 PM IST</span>
+          <span class="{hand_cls}" style="font-size:{'41px' if bold_readability else '34px'}; color:#122B24;">{'new fable daily at 6 PM' if bold_readability else 'daily fables at 6 PM IST'}</span>
           <svg width="64" height="24" viewBox="0 0 64 24" fill="none">
-            <path d="M3 13 C22 11, 40 12, 57 12" stroke="#122B24" stroke-width="3.2" stroke-linecap="round"/>
-            <path d="M47 5 L59 12 L47 19" stroke="#122B24" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 13 C22 11, 40 12, 57 12" stroke="#122B24" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M47 5 L59 12 L47 19" stroke="#122B24" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <span class="handle-pill">@chalshubham</span>
+        <span class="handle-pill" style="{'font-size:26px; padding:12px 26px;' if bold_readability else ''}">@chalshubham</span>
       </div>
 
       <div class="footer-mini" style="color:rgba(18,43,36,0.58);">
@@ -3592,6 +3621,1402 @@ def build_day5_w53_slides(art_dir: Path) -> list[str]:
     return [s1, s2, s3, s4, s5, s6, s7, s8]
 
 
+def build_day6_w53_slides(art_dir: Path) -> list[str]:
+    """Day 6 (2026-w53-06-razor-blade-lockin): Complete 8-slide V2 Editorial Fable with enlarged bold readability and zero em-dashes."""
+    uris = {f"s{i}": b64_uri(art_dir / f"s{i}.jpg") for i in (1, 2, 3, 4, 5, 7)}
+
+    # Slide 1 — Graph-Paper Magazine Cover + Left Bold Story Stack + Right Tilted Hero Cutout
+    s1 = base_shell(
+        """
+        .d6s1 { padding: 82px 82px 0 82px; }
+        .d6s1-lead {
+          font-family: 'Inter', sans-serif;
+          font-size: 33px; font-weight: 700; line-height: 1.3; color: #264239;
+          margin-bottom: 14px; max-width: 900px;
+        }
+        .d6s1-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 92px; font-weight: 800; line-height: 0.96; letter-spacing: -0.03em;
+          color: #122B24; max-width: 910px;
+        }
+        .d6s1-left {
+          margin-top: 42px;
+          width: 414px;
+          display: flex; flex-direction: column; gap: 22px;
+          position: relative; z-index: 8;
+        }
+        .d6s1-quote {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 42px; font-weight: 700; font-style: italic; line-height: 1.18;
+          color: #122B24;
+        }
+        .d6s1-sub {
+          font-family: 'Inter', sans-serif;
+          font-size: 34px; font-weight: 600; line-height: 1.34; color: #233C34;
+        }
+        .d6s1-sub strong {
+          color: #122B24; font-weight: 800;
+          text-decoration: underline; text-decoration-color: #C8E64C; text-decoration-thickness: 5px;
+          text-underline-offset: 5px;
+        }
+        .d6s1-swipe {
+          align-self: flex-start;
+          margin-top: 4px;
+          background: #122B24; color: #C8E64C;
+          padding: 12px 26px; border-radius: 999px;
+          font-family: 'Inter Display', sans-serif;
+          font-size: 27px; font-weight: 800; letter-spacing: -0.01em;
+          box-shadow: 6px 6px 0px #C8E64C;
+        }
+        .d6s1-note {
+          position: absolute;
+          left: 82px; bottom: 204px;
+          z-index: 12;
+        }
+        .d6s1-sticker {
+          display: inline-block;
+          background: #C8E64C; color: #122B24;
+          border: 3px solid #122B24;
+          box-shadow: 7px 7px 0px #122B24;
+          padding: 8px 20px 14px 20px;
+          border-radius: 14px;
+          font-size: 43px;
+          transform: rotate(-2.5deg);
+        }
+        .d6s1-cutout {
+          position: absolute;
+          right: 74px; bottom: 124px;
+          width: 472px; height: 626px;
+          border-radius: 26px;
+          overflow: hidden;
+          border: 4px solid #122B24;
+          box-shadow: 16px 16px 0px #C8E64C;
+          background: #F7F8F5;
+          transform: rotate(1.3deg);
+          z-index: 6;
+        }
+        .d6s1-cutout img {
+          width: 100%; height: 100%;
+          object-fit: cover; object-position: 50% 96%;
+          transform: scale(1.48);
+          transform-origin: 50% 96%;
+        }
+        .d6-footer {
+          left: 82px; right: 82px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide graph-paper d6s1">
+          <p class="d6s1-lead">A merchant monkey sells a gorgeous nutcracker for a single coin.</p>
+          <h1 class="d6s1-h">The buyer smirks and<br><span class="marker">grabs it fast.</span></h1>
+
+          <div class="d6s1-left">
+            <p class="d6s1-quote">&ldquo;What a fool. He&rsquo;s practically giving it away.&rdquo;</p>
+            <p class="d6s1-sub">He never checks the <strong>shape of the slot.</strong></p>
+            <div class="d6s1-swipe">Swipe &rarr;</div>
+          </div>
+
+          <div class="d6s1-note">
+            <span class="hand-bold d6s1-sticker">look at the slot</span>
+            <svg width="318" height="114" viewBox="0 0 318 114" fill="none" style="display:block; margin: -4px 0 0 182px;">
+              <path d="M10 90 C112 98, 224 68, 304 16" stroke="#122B24" stroke-width="5" stroke-linecap="round"/>
+              <path d="M277 13 L307 14 L296 41" stroke="#122B24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="d6s1-cutout">
+            <img src="{uris['s1']}" alt="" />
+          </div>
+
+          <div class="footer-mini d6-footer" style="color:rgba(18,43,36,0.72);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>01 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 2 — Framed New Yorker Cartoon Panel on Graph Paper (Enlarged Story Prose)
+    s2 = base_shell(
+        """
+        .d6s2 { padding: 86px 84px 112px 84px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d6s2-hl {
+          font-family: 'Inter Display', 'Inter', sans-serif;
+          font-size: 50px; font-weight: 900; line-height: 1.22; letter-spacing: -0.028em;
+          display: inline;
+        }
+        .d6s2-prose {
+          margin-top: 28px;
+          font-family: 'EB Garamond', 'IBM Plex Serif', Georgia, serif;
+          font-size: 44px; font-weight: 500; line-height: 1.3; color: #162B24;
+          display: flex; flex-direction: column; gap: 18px;
+        }
+        .d6s2-prose strong { color: #122B24; font-weight: 800; }
+        .d6-ny-frame {
+          position: relative;
+          margin-top: 16px;
+          background: #FFFFFF;
+          border: 3px solid #122B24;
+          border-radius: 14px;
+          padding: 18px 20px 22px 20px;
+          box-shadow: 12px 12px 0px rgba(18,43,36,0.14);
+        }
+        .d6-ny-img-wrap {
+          width: 100%;
+          aspect-ratio: 3 / 2;
+          overflow: hidden;
+          background: #FBFBF9;
+          border-radius: 6px;
+        }
+        .d6-ny-img-wrap img {
+          width: 100%; height: 100%; object-fit: cover;
+        }
+        .d6-ny-cap {
+          margin-top: 16px;
+          font-family: 'EB Garamond', Georgia, serif;
+          font-style: italic; font-weight: 700; font-size: 34px; color: #122B24; text-align: center;
+        }
+        .d6-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide graph-paper d6s2">
+          <div>
+            <div><span class="d6s2-hl marker">The first week feels like magic.</span></div>
+            <div class="d6s2-prose">
+              <p>Effortless cracks. Zero sore teeth. He brags to every monkey on his branch.</p>
+              <p><strong>&ldquo;Greatest bargain in jungle history.&rdquo;</strong></p>
+            </div>
+          </div>
+
+          <div class="d6-ny-frame">
+            <div class="d6-ny-img-wrap">
+              <img src="{uris['s2']}" alt="" />
+            </div>
+            <div class="d6-ny-cap">&ldquo;One coin! And the fool threw in a starter pack for free.&rdquo;</div>
+          </div>
+
+          <div class="footer-mini d6-footer" style="color:rgba(18,43,36,0.72);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>02 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 3 — Full-Bleed Deep Pine Editorial Zine + Hand-Circled Reveal (Round Walnuts vs Square Slot)
+    s3 = base_shell(
+        """
+        .d6s3 { background: #122B24; color: #F7F8F5; }
+        .d6s3-art {
+          position: absolute; left: 0; top: 48px; width: 1080px; height: 1302px;
+          object-fit: cover; object-position: center bottom;
+        }
+        .d6s3-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.99) 0%, rgba(18,43,36,0.92) 33%, rgba(18,43,36,0.0) 44%, rgba(18,43,36,0.58) 100%);
+        }
+        .d6s3-copy {
+          position: relative; z-index: 6;
+          padding: 82px 84px 0 84px;
+        }
+        .d6s3-kicker {
+          font-size: 44px; color: #C8E64C;
+          transform: rotate(-1.5deg); display: inline-block; margin-bottom: 20px;
+        }
+        .d6s3-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 78px; font-weight: 800; line-height: 1.01; letter-spacing: -0.026em;
+          color: #F7F8F5;
+        }
+        .circle-sq {
+          position: relative; display: inline-block; color: #C8E64C; padding: 0 26px 0 18px;
+        }
+        .circle-sq svg {
+          position: absolute; left: -16px; top: -10px; width: calc(100% + 36px); height: calc(100% + 24px);
+          pointer-events: none;
+        }
+        .d6s3-p {
+          margin-top: 24px;
+          font-family: 'Inter', sans-serif;
+          font-size: 35px; font-weight: 500; line-height: 1.38; color: rgba(247,248,245,0.94);
+          max-width: 890px;
+        }
+        .d6s3-badge {
+          position: absolute; right: 70px; top: 536px; z-index: 9;
+          text-align: right;
+        }
+        .d6s3-chip {
+          display: inline-block;
+          background: #C8E64C; color: #122B24;
+          border: 3px solid #122B24;
+          padding: 8px 20px 15px 20px;
+          border-radius: 12px;
+          font-size: 40px;
+          transform: rotate(2deg);
+          box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+        }
+        .d6-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide d6s3">
+          <img class="d6s3-art" src="{uris['s3']}" alt="" />
+          <div class="d6s3-grad"></div>
+
+          <div class="d6s3-copy">
+            <div class="hand-bold d6s3-kicker">week 2: his starter pack runs out.</div>
+            <h2 class="d6s3-h">
+              Normal walnuts don&rsquo;t fit.<br>
+              The jaws only take
+              <span class="circle-sq">square nuts.
+                <svg viewBox="0 0 430 98" fill="none" preserveAspectRatio="none">
+                  <path d="M18 54 C12 16, 154 6, 316 12 C416 16, 426 54, 404 75 C352 93, 78 93, 24 69 C8 58, 12 34, 60 22" stroke="#C8E64C" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h2>
+            <p class="d6s3-p">He grabs round walnuts off the forest floor and squeezes. Not even close.</p>
+          </div>
+
+          <div class="d6s3-badge">
+            <span class="hand-bold d6s3-chip">round nut won&rsquo;t fit!</span>
+            <svg width="118" height="72" viewBox="0 0 118 72" fill="none" style="display:block; margin: 6px 96px 0 auto;">
+              <path d="M108 6 C80 36, 48 52, 12 58" stroke="#C8E64C" stroke-width="4.8" stroke-linecap="round"/>
+              <path d="M31 67 L10 58 L26 42" stroke="#C8E64C" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini d6-footer" style="color:rgba(247,248,245,0.84);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>03 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 4 — Dramatic Deep Pine Close-Up (The Tollbooth: Merchant + 10x Square Nuts Basket)
+    s4 = base_shell(
+        """
+        .d6s4 { background: #122B24; color: #F7F8F5; }
+        .d6s4-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 90%;
+        }
+        .d6s4-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.99) 0%, rgba(18,43,36,0.93) 38%, rgba(18,43,36,0.0) 53%, rgba(18,43,36,0.62) 100%);
+        }
+        .d6s4-copy {
+          position: relative; z-index: 6;
+          padding: 84px 84px 0 84px;
+        }
+        .d6s4-eyebrow {
+          display: inline-block;
+          background: rgba(200,230,76,0.16);
+          border: 2px solid #C8E64C;
+          color: #C8E64C;
+          padding: 6px 16px; border-radius: 8px;
+          font-family: 'DM Mono', monospace;
+          font-size: 20px; font-weight: 700; letter-spacing: 0.12em;
+          margin-bottom: 16px;
+        }
+        .d6s4-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 76px; font-weight: 800; line-height: 1.01; letter-spacing: -0.025em;
+          color: #F7F8F5; max-width: 900px;
+        }
+        .d6s4-sub {
+          margin-top: 22px;
+          font-family: 'Inter', sans-serif;
+          font-size: 35px; font-weight: 500; line-height: 1.38; color: rgba(247,248,245,0.94);
+          max-width: 890px;
+        }
+        .d6s4-sub strong { color: #C8E64C; font-weight: 800; }
+        .d6s4-price-tag {
+          position: absolute;
+          right: 74px; top: 556px;
+          z-index: 9;
+          text-align: center;
+        }
+        .d6s4-price-card {
+          background: #C8E64C; color: #122B24;
+          border: 3.5px solid #122B24;
+          border-radius: 16px;
+          padding: 12px 24px 14px 24px;
+          transform: rotate(3deg);
+          box-shadow: 0 14px 30px rgba(0,0,0,0.42);
+        }
+        .d6-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide d6s4">
+          <img class="d6s4-art" src="{uris['s4']}" alt="" />
+          <div class="d6s4-grad"></div>
+
+          <div class="d6s4-copy">
+            <div class="d6s4-eyebrow">BACK AT THE STALL</div>
+            <h2 class="d6s4-h">The merchant smiles and slides out a tiny basket.</h2>
+            <p class="d6s4-sub">The price? <strong>Ten coins a handful.</strong><br>And nobody else in the forest grows them.</p>
+          </div>
+
+          <div class="d6s4-price-tag">
+            <div class="d6s4-price-card">
+              <div style="font-family:'DM Mono',monospace; font-size:16px; font-weight:700; letter-spacing:0.12em;">SQUARE REFILLS</div>
+              <div style="font-family:'Inter Display',sans-serif; font-size:46px; font-weight:900; line-height:1.05; letter-spacing:-0.03em;">10x PRICE</div>
+            </div>
+            <svg width="78" height="106" viewBox="0 0 78 106" fill="none" style="display:block; margin: 6px auto 0 26px;">
+              <path d="M52 6 C54 42, 42 74, 20 96" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+              <path d="M38 94 L17 98 L21 77" stroke="#C8E64C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini d6-footer" style="color:rgba(247,248,245,0.86);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>04 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 5 — Warm Parchment Storybook Poster (The Leash: Dotted Trail Back to Stall)
+    s5 = base_shell(
+        """
+        .d6s5 { background: #F7F8F5; color: #122B24; }
+        .d6s5-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center 94%;
+        }
+        .d6s5-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(247,248,245,0.99) 0%, rgba(247,248,245,0.95) 34%, rgba(247,248,245,0.0) 47%, rgba(247,248,245,0.0) 100%);
+        }
+        .d6s5-copy {
+          position: relative; z-index: 6;
+          padding: 82px 84px 0 84px;
+        }
+        .d6s5-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 80px; font-weight: 800; line-height: 1.0; letter-spacing: -0.028em;
+          color: #122B24;
+        }
+        .d6s5-p {
+          margin-top: 22px;
+          font-family: 'Inter', sans-serif;
+          font-size: 34px; font-weight: 600; line-height: 1.42; color: #1E372F;
+          max-width: 910px;
+        }
+        .d6s5-p strong {
+          color: #122B24; font-weight: 800;
+          background: rgba(200,230,76,0.52);
+          padding: 2px 12px 4px 12px; border-radius: 8px;
+          white-space: nowrap;
+        }
+        .d6s5-leash-note {
+          position: absolute;
+          right: 76px; bottom: 136px;
+          z-index: 9;
+        }
+        .d6s5-leash-sticker {
+          display: inline-block;
+          background: #FFFFFF; color: #122B24;
+          border: 3px solid #122B24;
+          box-shadow: 8px 8px 0px #C8E64C;
+          padding: 8px 20px 14px 20px;
+          border-radius: 14px;
+          font-size: 40px;
+          transform: rotate(-1.8deg);
+        }
+        .d6s5-foot-chip {
+          background: rgba(247, 248, 245, 0.94);
+          border: 1.5px solid rgba(18,43,36,0.18);
+          padding: 5px 14px; border-radius: 8px; color: #122B24;
+        }
+        .d6-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide d6s5">
+          <img class="d6s5-art" src="{uris['s5']}" alt="" />
+          <div class="d6s5-grad"></div>
+
+          <div class="d6s5-copy">
+            <h2 class="d6s5-h">He never sold him a tool.<br>He sold him <span class="marker">a leash.</span></h2>
+            <p class="d6s5-p">Throw it away? Too annoying, he is already used to it.<br>Every week, he walks back and <strong>pays the quiet tax.</strong></p>
+          </div>
+
+          <div class="d6s5-leash-note">
+            <svg width="76" height="62" viewBox="0 0 76 62" fill="none" style="display:block; margin: 0 0 6px 210px;">
+              <path d="M22 56 C26 38, 34 22, 46 8" stroke="#122B24" stroke-width="4.6" stroke-linecap="round"/>
+              <path d="M27 14 L47 7 L47 28" stroke="#122B24" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="hand-bold d6s5-leash-sticker">tied to the stall every week</span>
+          </div>
+
+          <div class="footer-mini d6-footer" style="color:#122B24;">
+            <span class="d6s5-foot-chip"><strong>@chalshubham</strong></span>
+            <span class="d6s5-foot-chip">05 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 6 — Pure HTML/CSS/SVG Real-World Collage: Tiny ₹3,500 Printer Casting a Massive ₹2,800 Ink Shadow
+    s6 = base_shell(
+        """
+        .d6s6 { padding: 80px 82px 110px 82px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d6s6-kicker {
+          display: inline-block;
+          font-size: 42px; color: #122B24;
+          background: rgba(200,230,76,0.36);
+          border: 2.2px solid #122B24;
+          padding: 6px 18px 15px 18px;
+          border-radius: 10px;
+          transform: rotate(-1.2deg);
+          margin-bottom: 20px;
+        }
+        .d6s6-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 74px; font-weight: 800; line-height: 1.03; letter-spacing: -0.026em;
+          color: #122B24;
+        }
+        .price-sans {
+          font-family: 'Inter Display', 'Inter', sans-serif;
+          font-size: 64px; font-weight: 900; letter-spacing: -0.03em;
+        }
+        .shadow-stage {
+          position: relative;
+          height: 530px;
+          margin: 6px 0;
+        }
+        /* Left Day 1 Cheap Machine Card */
+        .bait-card {
+          position: absolute;
+          left: 0; bottom: 22px;
+          width: 344px;
+          background: #FFFFFF;
+          border: 3.5px solid #122B24;
+          border-radius: 22px;
+          padding: 24px 24px 22px 24px;
+          box-shadow: 10px 10px 0px rgba(18,43,36,0.14);
+          z-index: 6;
+        }
+        .bait-tag {
+          font-family: 'DM Mono', monospace;
+          font-size: 16px; font-weight: 700; letter-spacing: 0.12em;
+          color: #4D635B;
+        }
+        .bait-price {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 52px; font-weight: 900; letter-spacing: -0.03em;
+          color: #122B24; line-height: 1.05; margin-top: 6px;
+        }
+        .bait-sub {
+          font-family: 'Inter', sans-serif;
+          font-size: 22px; font-weight: 600; line-height: 1.3;
+          color: #2B433B; margin-top: 8px;
+        }
+        /* Right Massive Towering Ink Cartridge Tollbooth Monolith */
+        .toll-monolith {
+          position: absolute;
+          right: 0; top: 12px;
+          width: 504px; height: 498px;
+          background: #122B24;
+          color: #F7F8F5;
+          border: 4px solid #122B24;
+          border-radius: 24px;
+          box-shadow: 14px 14px 0px #C8E64C;
+          padding: 28px 30px 26px 30px;
+          display: flex; flex-direction: column; justify-content: space-between;
+          z-index: 5;
+        }
+        .toll-top {
+          display: flex; align-items: center; justify-content: space-between;
+        }
+        .toll-tag {
+          background: #C8E64C; color: #122B24;
+          padding: 6px 14px; border-radius: 8px;
+          font-family: 'DM Mono', monospace;
+          font-size: 17px; font-weight: 700; letter-spacing: 0.1em;
+        }
+        .toll-big {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 58px; font-weight: 900; letter-spacing: -0.035em;
+          line-height: 1.02; color: #C8E64C; margin-top: 10px;
+        }
+        .toll-sub {
+          font-family: 'Inter', sans-serif;
+          font-size: 25px; font-weight: 600; line-height: 1.32;
+          color: #F7F8F5; margin-top: 6px;
+        }
+        .ecosystem-pills {
+          display: flex; flex-wrap: wrap; gap: 10px;
+          margin-top: 10px;
+        }
+        .eco-pill {
+          background: rgba(200,230,76,0.14);
+          border: 2px solid #C8E64C;
+          color: #F7F8F5;
+          padding: 8px 15px; border-radius: 10px;
+          font-family: 'Inter Display', sans-serif;
+          font-size: 20px; font-weight: 800;
+        }
+        .d6s6-bottom {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 35px; font-weight: 900; line-height: 1.32; letter-spacing: -0.024em;
+          color: #122B24;
+        }
+        .d6-footer {
+          left: 82px; right: 82px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        """
+        <div class="slide graph-paper d6s6">
+          <div>
+            <div class="hand-bold d6s6-kicker">spot this trap on every shelf:</div>
+            <h2 class="d6s6-h">A <span class="price-sans">₹3,500</span> printer.<br>With <span class="price-sans marker">₹2,800</span> ink cartridges.</h2>
+          </div>
+
+          <div class="shadow-stage">
+            <!-- Diagonal Acid-Lime cast shadow beam connecting tiny printer to massive cartridge tower -->
+            <svg width="916" height="530" viewBox="0 0 916 530" fill="none" style="position:absolute; inset:0; z-index:2; pointer-events:none;">
+              <polygon points="276,216 422,20 500,498 276,488" fill="#C8E64C" opacity="0.55"/>
+              <path d="M292 242 L406 60" stroke="#122B24" stroke-width="3" stroke-dasharray="9 9" opacity="0.55"/>
+              <path d="M324 464 L408 480" stroke="#122B24" stroke-width="3" stroke-dasharray="9 9" opacity="0.55"/>
+            </svg>
+
+            <!-- Day 1 Cheap Hardware Bait -->
+            <div class="bait-card">
+              <div class="bait-tag">DAY 1 &middot; THE BAIT</div>
+              <div style="margin: 16px 0 12px 0; display:flex; justify-content:center;">
+                <svg width="196" height="128" viewBox="0 0 196 128" fill="none">
+                  <rect x="44" y="10" width="108" height="36" rx="5" fill="#F7F8F5" stroke="#122B24" stroke-width="3.5"/>
+                  <rect x="18" y="40" width="160" height="62" rx="14" fill="#E3EAE5" stroke="#122B24" stroke-width="3.5"/>
+                  <rect x="34" y="56" width="84" height="12" rx="6" fill="#122B24"/>
+                  <circle cx="152" cy="62" r="8" fill="#C8E64C" stroke="#122B24" stroke-width="2.5"/>
+                  <rect x="48" y="88" width="100" height="30" rx="4" fill="#FFFFFF" stroke="#122B24" stroke-width="3.5"/>
+                  <line x1="62" y1="100" x2="134" y2="100" stroke="#8F9C94" stroke-width="3" stroke-linecap="round"/>
+                  <line x1="62" y1="109" x2="114" y2="109" stroke="#8F9C94" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="bait-price">₹3,500</div>
+              <div class="bait-sub">Sold at zero profit just to get onto your desk.</div>
+            </div>
+
+            <!-- Year 2-4 Towering Proprietary Refill Shadow -->
+            <div class="toll-monolith">
+              <div>
+                <div class="toll-top">
+                  <span class="toll-tag">YEARS 2, 3 &amp; 4 &middot; THE SHADOW</span>
+                  <!-- Crisp ink cartridge icon -->
+                  <svg width="56" height="64" viewBox="0 0 56 64" fill="none">
+                    <rect x="8" y="6" width="40" height="44" rx="7" fill="#C8E64C" stroke="#F7F8F5" stroke-width="2.5"/>
+                    <rect x="16" y="16" width="24" height="14" rx="3" fill="#122B24"/>
+                    <rect x="18" y="50" width="20" height="9" rx="2" fill="#C8E64C"/>
+                  </svg>
+                </div>
+                <div class="toll-big">₹2,800 &times; 10</div>
+                <div class="toll-sub">Locked to chipped cartridges nobody else can sell you.</div>
+              </div>
+
+              <div>
+                <div style="font-family:'DM Mono',monospace; font-size:16px; font-weight:700; letter-spacing:0.12em; color:#C8E64C; margin-bottom:6px;">SAME LOCK-IN PLAYBOOK:</div>
+                <div class="ecosystem-pills">
+                  <span class="eco-pill">Brand-only coffee pods</span>
+                  <span class="eco-pill">Game consoles</span>
+                  <span class="eco-pill">Cloud ecosystems</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="d6s6-bottom">Lose money on Day 1 to <span class="marker">own your wallet</span><br>for Years 2, 3, and 4.</p>
+
+          <div class="footer-mini d6-footer" style="color:rgba(18,43,36,0.72);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>06 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 7 — Minimalist Deep Pine Closer (Square Nut in Bear Trap + Hand-Circled Reveal + Litmus Question)
+    s7 = base_shell(
+        """
+        .d6s7 { background: #122B24; color: #F7F8F5; }
+        .d6s7-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center bottom;
+        }
+        .d6s7-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.99) 0%, rgba(18,43,36,0.95) 45%, rgba(18,43,36,0.0) 60%, rgba(18,43,36,0.52) 100%);
+        }
+        .d6s7-copy {
+          position: relative; z-index: 6;
+          padding: 84px 84px 0 84px;
+        }
+        .d6s7-kicker {
+          font-size: 44px; color: #C8E64C;
+          transform: rotate(-1.5deg); display: inline-block; margin-bottom: 26px;
+        }
+        .d6s7-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 82px; font-weight: 800; line-height: 1.01; letter-spacing: -0.026em;
+          color: #F7F8F5;
+        }
+        .circle-trap {
+          position: relative; display: inline-block; color: #C8E64C; padding: 0 32px 0 26px;
+        }
+        .circle-trap svg {
+          position: absolute; left: -20px; top: -12px; width: calc(100% + 44px); height: calc(100% + 26px);
+          pointer-events: none;
+        }
+        .d6s7-lead {
+          margin-top: 24px;
+          font-family: 'Inter', sans-serif;
+          font-size: 34px; font-weight: 500; line-height: 1.38; color: rgba(247,248,245,0.92);
+          max-width: 900px;
+        }
+        .d6s7-qbox {
+          margin-top: 22px;
+          background: rgba(12, 29, 24, 0.90);
+          border: 2.5px solid rgba(200,230,76,0.55);
+          border-left: 9px solid #C8E64C;
+          border-radius: 16px;
+          padding: 20px 28px;
+          max-width: 912px;
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 43px; font-weight: 700; font-style: italic; line-height: 1.22;
+          color: #F7F8F5;
+          box-shadow: 0 14px 30px rgba(0,0,0,0.34);
+        }
+        .d6-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide d6s7">
+          <img class="d6s7-art" src="{uris['s7']}" alt="" />
+          <div class="d6s7-grad"></div>
+
+          <div class="d6s7-copy">
+            <div class="hand-bold d6s7-kicker">strategy calls this:</div>
+            <h2 class="d6s7-h">
+              The
+              <span class="circle-trap">Razor-and-Blade
+                <svg viewBox="0 0 640 104" fill="none" preserveAspectRatio="none">
+                  <path d="M18 58 C10 14, 218 5, 476 11 C616 15, 632 58, 602 80 C520 97, 108 97, 26 72 C8 62, 12 32, 64 19" stroke="#C8E64C" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+              </span><br>
+              Trap.
+            </h2>
+            <p class="d6s7-lead">Before you celebrate a shockingly cheap machine, ask one question:</p>
+            <div class="d6s7-qbox">
+              &ldquo;Am I buying a product, or signing up for a <span style="color:#C8E64C;">tollbooth?</span>&rdquo;
+            </div>
+          </div>
+
+          <div class="footer-mini d6-footer" style="color:rgba(247,248,245,0.84);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>07 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 8 — Dedicated Like / Save / Share / Follow CTA (Enlarged Bold Readability, Zero Em-Dashes)
+    s8 = build_slide8_cta(
+        cta_kicker="before you buy that cheap machine...",
+        cta_share_copy="Send to someone about to buy a 'cheap' printer or coffee maker.",
+        headline_line1="Keep this filter",
+        headline_accent="in your pocket.",
+        total_slides=8,
+        bold_readability=True,
+    )
+
+    return [s1, s2, s3, s4, s5, s6, s7, s8]
+
+
+def build_day7_w53_slides(art_dir: Path) -> list[str]:
+    """Day 7 (2026-w53-07-braess-paradox-traffic): Complete 8-slide V2 Editorial Fable with enlarged bold readability and zero em-dashes."""
+    uris = {f"s{i}": b64_uri(art_dir / f"s{i}.jpg") for i in (1, 2, 3, 4, 5, 7)}
+
+    # Slide 1 — Full-Bleed Deep Pine Hero Cover (Jammed Glowing Shortcut Bridge)
+    s1 = base_shell(
+        """
+        .d7s1 { background: #122B24; color: #F7F8F5; }
+        .d7s1-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center bottom;
+        }
+        .d7s1-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.99) 0%, rgba(18,43,36,0.94) 37%, rgba(18,43,36,0.0) 51%, rgba(18,43,36,0.64) 100%);
+        }
+        .d7s1-copy {
+          position: relative; z-index: 6;
+          padding: 82px 84px 0 84px;
+        }
+        .d7s1-lead {
+          font-family: 'Inter', sans-serif;
+          font-size: 32px; font-weight: 600; line-height: 1.32; color: rgba(247,248,245,0.88);
+          margin-bottom: 16px; max-width: 900px;
+        }
+        .d7s1-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 80px; font-weight: 800; line-height: 0.99; letter-spacing: -0.028em;
+          color: #F7F8F5; max-width: 916px;
+        }
+        .d7s1-sub {
+          margin-top: 22px;
+          font-family: 'Inter', sans-serif;
+          font-size: 34px; font-weight: 600; line-height: 1.36; color: rgba(247,248,245,0.94);
+          max-width: 870px;
+        }
+        .d7s1-sub strong { color: #C8E64C; font-weight: 800; }
+        .d7s1-meta {
+          margin-top: 22px;
+          display: flex; align-items: center; justify-content: space-between;
+        }
+        .d7s1-swipe {
+          display: inline-block;
+          background: rgba(200,230,76,0.16);
+          border: 2.5px solid #C8E64C;
+          color: #C8E64C;
+          padding: 10px 24px; border-radius: 999px;
+          font-family: 'Inter Display', sans-serif;
+          font-size: 26px; font-weight: 800;
+        }
+        .d7s1-note {
+          position: absolute;
+          right: 78px; top: 536px;
+          z-index: 9;
+          text-align: right;
+        }
+        .d7s1-chip {
+          display: inline-block;
+          background: #C8E64C; color: #122B24;
+          border: 3px solid #122B24;
+          padding: 8px 20px 15px 20px;
+          border-radius: 14px;
+          font-size: 40px;
+          transform: rotate(2deg);
+          box-shadow: 0 12px 26px rgba(0,0,0,0.38);
+        }
+        .d7-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide d7s1">
+          <img class="d7s1-art" src="{uris['s1']}" alt="" />
+          <div class="d7s1-grad"></div>
+
+          <div class="d7s1-copy">
+            <p class="d7s1-lead">Every morning, the jungle jams on the way to the waterfall.</p>
+            <h1 class="d7s1-h">So they build a shiny shortcut.<br>Traffic <span class="marker">gets worse.</span></h1>
+            <p class="d7s1-sub">Everyone cheers on opening night. <strong>Nobody moves an inch the next morning.</strong></p>
+            <div class="d7s1-meta">
+              <span class="d7s1-swipe">Swipe &rarr;</span>
+            </div>
+          </div>
+
+          <div class="d7s1-note">
+            <span class="hand-bold d7s1-chip">the brand-new &ldquo;shortcut&rdquo;</span>
+            <svg width="76" height="84" viewBox="0 0 76 84" fill="none" style="display:block; margin: 6px 56px 0 auto;">
+              <path d="M48 6 C50 34, 40 58, 22 76" stroke="#C8E64C" stroke-width="4.8" stroke-linecap="round"/>
+              <path d="M40 73 L19 78 L23 57" stroke="#C8E64C" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="footer-mini d7-footer" style="color:rgba(247,248,245,0.86);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>01 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 2 — Framed New Yorker Map Cartoon on Graph Paper (Before the "Fix": Two Smooth Outer Trails)
+    s2 = base_shell(
+        """
+        .d7s2 { padding: 86px 84px 112px 84px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d7s2-hl {
+          font-family: 'Inter Display', 'Inter', sans-serif;
+          font-size: 48px; font-weight: 900; line-height: 1.22; letter-spacing: -0.028em;
+          display: inline;
+        }
+        .d7s2-prose {
+          margin-top: 26px;
+          font-family: 'EB Garamond', 'IBM Plex Serif', Georgia, serif;
+          font-size: 43px; font-weight: 500; line-height: 1.3; color: #162B24;
+          display: flex; flex-direction: column; gap: 16px;
+        }
+        .d7s2-prose strong { color: #122B24; font-weight: 800; }
+        .d7-ny-frame {
+          position: relative;
+          margin-top: 14px;
+          background: #FFFFFF;
+          border: 3px solid #122B24;
+          border-radius: 14px;
+          padding: 18px 20px 22px 20px;
+          box-shadow: 12px 12px 0px rgba(18,43,36,0.14);
+        }
+        .d7-ny-img-wrap {
+          width: 100%;
+          aspect-ratio: 3 / 2;
+          overflow: hidden;
+          background: #FBFBF9;
+          border-radius: 6px;
+        }
+        .d7-ny-img-wrap img {
+          width: 100%; height: 100%; object-fit: cover;
+        }
+        .d7-ny-cap {
+          margin-top: 16px;
+          font-family: 'EB Garamond', Georgia, serif;
+          font-style: italic; font-weight: 700; font-size: 33px; color: #122B24; text-align: center;
+        }
+        .d7-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide graph-paper d7s2">
+          <div>
+            <div><span class="d7s2-hl marker">Before the fix: two boring trails.</span></div>
+            <div class="d7s2-prose">
+              <p>Monkeys split cleanly between two old paths. One was steep. One was muddy.</p>
+              <p>Neither felt clever, <strong>but everyone reached the water before noon.</strong></p>
+            </div>
+          </div>
+
+          <div class="d7-ny-frame">
+            <div class="d7-ny-img-wrap">
+              <img src="{uris['s2']}" alt="" />
+            </div>
+            <div class="d7-ny-cap">&ldquo;Steep rocks on the left, mud on the right, steady flow on both.&rdquo;</div>
+          </div>
+
+          <div class="footer-mini d7-footer" style="color:rgba(18,43,36,0.72);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>02 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 3 — Full-Bleed Deep Pine Zine + Hand-Circled Phrase + Quote Box (The "Smart" Monkey Echoes)
+    s3 = base_shell(
+        """
+        .d7s3 { background: #122B24; color: #F7F8F5; }
+        .d7s3-art {
+          position: absolute; left: 0; top: 72px; width: 1080px; height: 1278px;
+          object-fit: cover; object-position: center bottom;
+        }
+        .d7s3-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.99) 0%, rgba(18,43,36,0.94) 36%, rgba(18,43,36,0.0) 46%, rgba(18,43,36,0.58) 100%);
+        }
+        .d7s3-copy {
+          position: relative; z-index: 6;
+          padding: 78px 84px 0 84px;
+        }
+        .d7s3-kicker {
+          font-size: 44px; color: #C8E64C;
+          transform: rotate(-1.4deg); display: inline-block; margin-bottom: 30px;
+        }
+        .d7s3-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 76px; font-weight: 800; line-height: 1.01; letter-spacing: -0.026em;
+          color: #F7F8F5;
+        }
+        .circle-smug {
+          position: relative; display: inline-block; color: #C8E64C; padding: 0 26px 0 20px;
+        }
+        .circle-smug svg {
+          position: absolute; left: -16px; top: -10px; width: calc(100% + 36px); height: calc(100% + 24px);
+          pointer-events: none;
+        }
+        .d7s3-qbox {
+          margin-top: 24px;
+          background: rgba(12, 29, 24, 0.90);
+          border: 2.5px solid rgba(200,230,76,0.52);
+          border-left: 9px solid #C8E64C;
+          border-radius: 16px;
+          padding: 18px 26px;
+          max-width: 908px;
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 40px; font-weight: 700; font-style: italic; line-height: 1.2;
+          color: #F7F8F5;
+          box-shadow: 0 14px 28px rgba(0,0,0,0.34);
+        }
+        .d7-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide d7s3">
+          <img class="d7s3-art" src="{uris['s3']}" alt="" />
+          <div class="d7s3-grad"></div>
+
+          <div class="d7s3-copy">
+            <div class="hand-bold d7s3-kicker">then the golden bridge opens.</div>
+            <h2 class="d7s3-h">
+              Every monkey wakes up with<br>
+              the
+              <span class="circle-smug">exact same
+                <svg viewBox="0 0 390 98" fill="none" preserveAspectRatio="none">
+                  <path d="M18 54 C12 16, 138 6, 286 12 C376 16, 386 54, 364 75 C318 93, 72 93, 22 69 C8 58, 12 34, 56 22" stroke="#C8E64C" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+              smug thought:
+            </h2>
+            <div class="d7s3-qbox">
+              &ldquo;Let the suckers take the old trails. I&rsquo;ll jump the shortcut and beat everyone.&rdquo;
+            </div>
+          </div>
+
+          <div class="footer-mini d7-footer" style="color:rgba(247,248,245,0.86);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>03 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 4 — Annotated Overhead Topographic Map (Empty Outer Trails vs 100% Jammed Center Rope)
+    s4 = base_shell(
+        """
+        .d7s4 { background: #122B24; color: #F7F8F5; }
+        .d7s4-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center bottom;
+        }
+        .d7s4-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.99) 0%, rgba(18,43,36,0.93) 36%, rgba(18,43,36,0.0) 48%, rgba(18,43,36,0.0) 82%, rgba(18,43,36,0.72) 100%);
+        }
+        .d7s4-copy {
+          position: relative; z-index: 6;
+          padding: 82px 84px 0 84px;
+        }
+        .d7s4-eyebrow {
+          display: inline-block;
+          background: rgba(200,230,76,0.16);
+          border: 2px solid #C8E64C;
+          color: #C8E64C;
+          padding: 6px 16px; border-radius: 8px;
+          font-family: 'DM Mono', monospace;
+          font-size: 20px; font-weight: 700; letter-spacing: 0.12em;
+          margin-bottom: 16px;
+        }
+        .d7s4-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 72px; font-weight: 800; line-height: 1.02; letter-spacing: -0.025em;
+          color: #F7F8F5; max-width: 912px;
+        }
+        .d7s4-sub {
+          margin-top: 20px;
+          font-family: 'Inter', sans-serif;
+          font-size: 33px; font-weight: 500; line-height: 1.38; color: rgba(247,248,245,0.94);
+          max-width: 900px;
+        }
+        .d7s4-sub strong { color: #C8E64C; font-weight: 800; }
+        .d7s4-chip-dark {
+          position: absolute; z-index: 9;
+          background: rgba(18, 43, 36, 0.94);
+          border: 2.5px solid #C8E64C;
+          color: #F7F8F5;
+          padding: 8px 20px 24px 20px;
+          border-radius: 12px;
+          font-size: 36px;
+          box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+        }
+        .d7s4-chip-lime {
+          position: absolute; z-index: 9;
+          background: #C8E64C;
+          border: 3px solid #122B24;
+          color: #122B24;
+          padding: 8px 20px 23px 20px;
+          border-radius: 12px;
+          font-size: 38px;
+          box-shadow: 0 12px 28px rgba(0,0,0,0.42);
+        }
+        .d7-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide d7s4">
+          <img class="d7s4-art" src="{uris['s4']}" alt="" />
+          <div class="d7s4-grad"></div>
+
+          <div class="d7s4-copy">
+            <div class="d7s4-eyebrow">THE PILE-UP</div>
+            <h2 class="d7s4-h">When everyone thinks he&rsquo;s the exception, nobody takes the old trails.</h2>
+            <p class="d7s4-sub">The entire jungle piles onto <strong>the exact same rope</strong> at the exact same second.</p>
+          </div>
+
+          <div class="hand-bold d7s4-chip-dark" style="left:64px; top:668px; transform:rotate(-2deg);">old trail: 0 monkeys &darr;</div>
+          <div class="hand-bold d7s4-chip-lime" style="right:74px; top:522px; transform:rotate(2deg);">100% jammed here &swarr;</div>
+          <div class="hand-bold d7s4-chip-dark" style="right:68px; bottom:180px; transform:rotate(1.8deg);">&uarr; right trail: empty</div>
+
+          <div class="footer-mini d7-footer" style="color:rgba(247,248,245,0.88);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>04 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 5 — Warm Parchment Storybook Poster (The Paradox: Stuck Above Two Wide-Open Trails)
+    s5 = base_shell(
+        """
+        .d7s5 { background: #F7F8F5; color: #122B24; }
+        .d7s5-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center bottom;
+        }
+        .d7s5-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(247,248,245,0.99) 0%, rgba(247,248,245,0.95) 36%, rgba(247,248,245,0.0) 48%, rgba(247,248,245,0.0) 100%);
+        }
+        .d7s5-copy {
+          position: relative; z-index: 6;
+          padding: 82px 84px 0 84px;
+        }
+        .d7s5-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 76px; font-weight: 800; line-height: 1.01; letter-spacing: -0.026em;
+          color: #122B24;
+        }
+        .d7s5-p {
+          margin-top: 22px;
+          font-family: 'Inter', sans-serif;
+          font-size: 34px; font-weight: 600; line-height: 1.4; color: #1E372F;
+          max-width: 904px;
+        }
+        .d7s5-p strong {
+          color: #122B24; font-weight: 800;
+          background: rgba(200,230,76,0.52);
+          padding: 2px 12px 4px 12px; border-radius: 8px;
+          white-space: nowrap;
+        }
+        .d7s5-open-note {
+          position: absolute;
+          left: 50%; bottom: 132px;
+          transform: translateX(-50%);
+          z-index: 9;
+          white-space: nowrap;
+        }
+        .d7s5-sticker {
+          display: inline-block;
+          background: #FFFFFF; color: #122B24;
+          border: 3px solid #122B24;
+          box-shadow: 8px 8px 0px #C8E64C;
+          padding: 8px 22px 14px 22px;
+          border-radius: 14px;
+          font-size: 40px;
+          transform: rotate(-1.2deg);
+        }
+        .d7s5-foot-chip {
+          background: rgba(247, 248, 245, 0.94);
+          border: 1.5px solid rgba(18,43,36,0.18);
+          padding: 5px 14px; border-radius: 8px; color: #122B24;
+        }
+        .d7-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide d7s5">
+          <img class="d7s5-art" src="{uris['s5']}" alt="" />
+          <div class="d7s5-grad"></div>
+
+          <div class="d7s5-copy">
+            <h2 class="d7s5-h">Every monkey made the<br><span class="marker">smartest move</span> for himself.</h2>
+            <p class="d7s5-p">And accidentally ruined the trip for everyone.<br>Because the other monkeys are <strong>just as &ldquo;smart&rdquo; as you.</strong></p>
+          </div>
+
+          <div class="d7s5-open-note">
+            <span class="hand-bold d7s5-sticker">&larr; both old trails sit wide open below &rarr;</span>
+          </div>
+
+          <div class="footer-mini d7-footer" style="color:#122B24;">
+            <span class="d7s5-foot-chip"><strong>@chalshubham</strong></span>
+            <span class="d7s5-foot-chip">05 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 6 — Pure HTML/CSS/SVG Real-World Before/After Network Diagram (Braess's Paradox + Seoul 6-Lane Highway)
+    s6 = base_shell(
+        """
+        .d7s6 { padding: 80px 82px 110px 82px; display: flex; flex-direction: column; justify-content: space-between; }
+        .d7s6-kicker {
+          display: inline-block;
+          font-size: 42px; color: #122B24;
+          background: rgba(200,230,76,0.36);
+          border: 2.2px solid #122B24;
+          padding: 6px 18px 15px 18px;
+          border-radius: 10px;
+          transform: rotate(-1.2deg);
+          margin-bottom: 20px;
+        }
+        .d7s6-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 74px; font-weight: 800; line-height: 1.02; letter-spacing: -0.026em;
+          color: #122B24;
+        }
+        .braess-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 28px;
+          margin: 10px 0;
+        }
+        .b-card-white {
+          background: #FFFFFF;
+          border: 3.5px solid #122B24;
+          border-radius: 22px;
+          padding: 26px 26px 24px 26px;
+          box-shadow: 10px 10px 0px rgba(18,43,36,0.14);
+          display: flex; flex-direction: column; justify-content: space-between;
+          min-height: 518px;
+        }
+        .b-card-pine {
+          background: #122B24;
+          color: #F7F8F5;
+          border: 3.5px solid #122B24;
+          border-radius: 22px;
+          padding: 26px 26px 24px 26px;
+          box-shadow: 12px 12px 0px #C8E64C;
+          display: flex; flex-direction: column; justify-content: space-between;
+          min-height: 518px;
+        }
+        .b-tag-muted {
+          display: inline-block; align-self: flex-start;
+          background: #E4EBE6; color: #122B24;
+          border: 2px solid #122B24;
+          padding: 5px 13px; border-radius: 8px;
+          font-family: 'DM Mono', monospace;
+          font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
+        }
+        .b-tag-lime {
+          display: inline-block; align-self: flex-start;
+          background: #C8E64C; color: #122B24;
+          padding: 6px 14px; border-radius: 8px;
+          font-family: 'DM Mono', monospace;
+          font-size: 16px; font-weight: 700; letter-spacing: 0.08em;
+        }
+        .b-title {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 50px; font-weight: 800; line-height: 1.02; margin-top: 12px;
+        }
+        .b-desc {
+          font-family: 'Inter', sans-serif;
+          font-size: 23.5px; font-weight: 600; line-height: 1.34;
+        }
+        .d7s6-bottom {
+          font-family: 'Inter Display', sans-serif;
+          font-size: 33px; font-weight: 900; line-height: 1.34; letter-spacing: -0.024em;
+          color: #122B24;
+        }
+        .d7-footer {
+          left: 82px; right: 82px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        """
+        <div class="slide graph-paper d7s6">
+          <div>
+            <div class="hand-bold d7s6-kicker">real cities hit this exact trap:</div>
+            <h2 class="d7s6-h">Adding a new lane can<br>literally <span class="marker">slow a city down.</span></h2>
+          </div>
+
+          <div class="braess-grid">
+            <!-- Left Card: Adding 1 Shortcut Creates Bottleneck -->
+            <div class="b-card-white">
+              <div>
+                <span class="b-tag-muted">+1 SHORTCUT ADDED</span>
+                <div class="b-title" style="color:#122B24;">Total Jam.</div>
+              </div>
+
+              <div style="display:flex; justify-content:center; margin: 10px 0;">
+                <svg width="376" height="204" viewBox="0 0 376 204" fill="none">
+                  <!-- Outer routes ghosted/abandoned -->
+                  <path d="M36 102 L188 26 L340 102" stroke="#9AA8A0" stroke-width="4" stroke-dasharray="8 8"/>
+                  <path d="M36 102 L188 178 L340 102" stroke="#9AA8A0" stroke-width="4" stroke-dasharray="8 8"/>
+                  <!-- Selfish zig-zag shortcut jammed solid -->
+                  <path d="M36 102 L188 26 L188 178 L340 102" stroke="#122B24" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="188" y1="34" x2="188" y2="170" stroke="#C8E64C" stroke-width="5" stroke-dasharray="10 7"/>
+                  <!-- Jammed dots on center link -->
+                  <circle cx="188" cy="64" r="9" fill="#C8E64C" stroke="#122B24" stroke-width="3"/>
+                  <circle cx="188" cy="90" r="9" fill="#C8E64C" stroke="#122B24" stroke-width="3"/>
+                  <circle cx="188" cy="116" r="9" fill="#C8E64C" stroke="#122B24" stroke-width="3"/>
+                  <circle cx="188" cy="142" r="9" fill="#C8E64C" stroke="#122B24" stroke-width="3"/>
+                  <!-- Start & End nodes -->
+                  <circle cx="36" cy="102" r="14" fill="#122B24"/>
+                  <circle cx="340" cy="102" r="14" fill="#122B24"/>
+                  <rect x="210" y="84" width="118" height="34" rx="8" fill="#122B24"/>
+                  <text x="269" y="106" text-anchor="middle" fill="#C8E64C" font-family="DM Mono, monospace" font-size="15" font-weight="700">100% JAM</text>
+                </svg>
+              </div>
+
+              <p class="b-desc" style="color:#263F36;">Dietrich Braess proved one &ldquo;fast&rdquo; middle link pulls every selfish driver into the same choke point.</p>
+            </div>
+
+            <!-- Right Card: Seoul Tore Down 6-Lane Highway -> Faster Flow -->
+            <div class="b-card-pine">
+              <div>
+                <span class="b-tag-lime">SEOUL &middot; 6 LANES TORN DOWN</span>
+                <div class="b-title" style="color:#C8E64C;">City Sped Up.</div>
+              </div>
+
+              <div style="display:flex; justify-content:center; margin: 10px 0;">
+                <svg width="376" height="204" viewBox="0 0 376 204" fill="none">
+                  <!-- Smooth parallel outer streams flowing fast -->
+                  <path d="M36 62 C126 32, 250 32, 340 62" stroke="#C8E64C" stroke-width="7" stroke-linecap="round"/>
+                  <polygon points="346,64 328,50 325,69" fill="#C8E64C"/>
+                  <path d="M36 142 C126 172, 250 172, 340 142" stroke="#C8E64C" stroke-width="7" stroke-linecap="round"/>
+                  <polygon points="346,140 325,135 328,154" fill="#C8E64C"/>
+
+                  <!-- Torn-down middle highway crossed out -->
+                  <line x1="72" y1="102" x2="304" y2="102" stroke="#5A7268" stroke-width="6" stroke-dasharray="10 10"/>
+                  <g transform="translate(188, 102)">
+                    <circle cx="0" cy="0" r="24" fill="#122B24" stroke="#C8E64C" stroke-width="3"/>
+                    <path d="M-10 -10 L10 10 M10 -10 L-10 10" stroke="#C8E64C" stroke-width="4" stroke-linecap="round"/>
+                  </g>
+                </svg>
+              </div>
+
+              <p class="b-desc" style="color:rgba(247,248,245,0.92);">When Seoul demolished a 6-lane central highway, traffic spread back out and commute times dropped.</p>
+            </div>
+          </div>
+
+          <p class="d7s6-bottom">Mathematicians call it <span class="marker">Braess&rsquo;s Paradox.</span><br>More lanes never help when everyone crowds one shortcut.</p>
+
+          <div class="footer-mini d7-footer" style="color:rgba(18,43,36,0.72);">
+            <span style="color:#122B24;"><strong>@chalshubham</strong></span>
+            <span>06 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 7 — Minimalist Deep Pine Poetic Closer (One Calm Monkey on the Abandoned Outer Trail)
+    s7 = base_shell(
+        """
+        .d7s7 { background: #122B24; color: #F7F8F5; }
+        .d7s7-art {
+          position: absolute; left: 0; top: 64px; width: 1080px; height: 1286px;
+          object-fit: cover; object-position: center bottom;
+        }
+        .d7s7-grad {
+          position: absolute; inset: 0;
+          background: linear-gradient(180deg, rgba(18,43,36,0.99) 0%, rgba(18,43,36,0.94) 36%, rgba(18,43,36,0.0) 46%, rgba(18,43,36,0.58) 100%);
+        }
+        .d7s7-copy {
+          position: relative; z-index: 6;
+          padding: 80px 84px 0 84px;
+        }
+        .d7s7-kicker {
+          font-size: 44px; color: #C8E64C;
+          transform: rotate(-1.5deg); display: inline-block; margin-bottom: 32px;
+        }
+        .d7s7-h {
+          font-family: 'EB Garamond', Georgia, serif;
+          font-size: 76px; font-weight: 800; line-height: 1.03; letter-spacing: -0.026em;
+          color: #F7F8F5;
+        }
+        .circle-aban {
+          position: relative; display: inline-block; color: #C8E64C; padding: 0 30px 0 22px;
+        }
+        .circle-aban svg {
+          position: absolute; left: -18px; top: -15px; width: calc(100% + 42px); height: calc(100% + 34px);
+          pointer-events: none;
+        }
+        .d7s7-body {
+          margin-top: 26px;
+          font-family: 'Inter', sans-serif;
+          font-size: 34px; font-weight: 500; line-height: 1.4; color: rgba(247,248,245,0.94);
+          max-width: 900px;
+        }
+        .d7s7-body strong { color: #C8E64C; font-weight: 800; }
+        .d7s7-jam-note {
+          position: absolute;
+          right: 74px; top: 544px;
+          z-index: 9;
+          text-align: right;
+          color: #C8E64C;
+        }
+        .d7-footer {
+          left: 84px; right: 84px;
+          font-size: 20px; font-weight: 700;
+        }
+        """,
+        f"""
+        <div class="slide d7s7">
+          <img class="d7s7-art" src="{uris['s7']}" alt="" />
+          <div class="d7s7-grad"></div>
+
+          <div class="d7s7-copy">
+            <div class="hand-bold d7s7-kicker">traffic, markets, or careers:</div>
+            <h2 class="d7s7-h">
+              Sometimes the fastest path<br>
+              is the trail
+              <span class="circle-aban">everyone left.
+                <svg viewBox="0 0 470 106" fill="none" preserveAspectRatio="none">
+                  <path d="M18 58 C10 14, 168 4, 348 10 C452 14, 464 58, 440 82 C382 101, 84 101, 24 76 C8 64, 12 32, 56 19" stroke="#C8E64C" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h2>
+            <p class="d7s7-body">When the whole crowd rushes the same <strong>&ldquo;shortcut,&rdquo;</strong> the boring empty road wins.</p>
+          </div>
+
+          <div class="d7s7-jam-note">
+            <div class="hand-bold" style="font-size:38px; transform:rotate(2deg);">crowd still stuck there &darr;</div>
+          </div>
+
+          <div class="footer-mini d7-footer" style="color:rgba(247,248,245,0.86);">
+            <span style="color:#F7F8F5;"><strong>@chalshubham</strong></span>
+            <span>07 / 08</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 8 — Dedicated Like / Save / Share / Follow CTA (Enlarged Bold Readability, Zero Em-Dashes)
+    s8 = build_slide8_cta(
+        cta_kicker="next time everyone rushes one shortcut...",
+        cta_share_copy="Send to someone stuck in traffic, or chasing the hottest trend.",
+        headline_line1="Keep this compass",
+        headline_accent="in your pocket.",
+        total_slides=8,
+        bold_readability=True,
+    )
+
+    return [s1, s2, s3, s4, s5, s6, s7, s8]
+
+
 def render_slides_to_dir(
     html_slides: list[str],
     out_dir: Path,
@@ -3650,32 +5075,832 @@ def render_slides_to_dir(
     return outputs
 
 
+def build_copy_of_a_copy_slides(art_dir: Path) -> list[str]:
+    """The Copy of a Copy (Model Collapse): 9-slide Kinfolk/New Yorker editorial fable (8 story slides + Slide 9 CTA). Zero em-dashes."""
+    uris = {f"s{i}": b64_uri(art_dir / f"s{i}.jpg") for i in (1, 2, 3, 4, 5, 7)}
+
+    grain_css = """
+    .kinfolk::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.032;
+      pointer-events: none;
+      z-index: 30;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+    .kf-masthead {
+      position: relative;
+      z-index: 12;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding-bottom: 22px;
+    }
+    .kf-masthead-dark {
+      color: rgba(247, 248, 245, 0.62);
+      border-bottom: 1px solid rgba(247, 248, 245, 0.16);
+    }
+    .kf-masthead-light {
+      color: rgba(58, 61, 50, 0.68);
+      border-bottom: 1px solid rgba(18, 43, 36, 0.16);
+    }
+    .kf-footer {
+      position: absolute;
+      left: 84px; right: 84px; bottom: 52px;
+      z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 19px; font-weight: 700; letter-spacing: 0.08em;
+    }
+    """
+
+    # Slide 1 — The Hook (Deep Pine #122B24, Instrument Serif Italic 134px punch + masked horizon artwork)
+    s1 = base_shell(
+        grain_css
+        + """
+        .ccs1 {
+          background-color: #122B24;
+          padding: 74px 84px 0 84px;
+          display: flex; flex-direction: column;
+        }
+        .ccs1-head {
+          margin-top: 62px;
+          position: relative; z-index: 10;
+        }
+        .ccs1-setup {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-weight: 500;
+          font-size: 56px;
+          line-height: 1.1;
+          letter-spacing: -0.02em;
+          color: #F7F8F5;
+        }
+        .ccs1-punch {
+          font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif;
+          font-style: italic;
+          font-weight: 400;
+          font-size: 142px;
+          line-height: 0.9;
+          letter-spacing: -0.015em;
+          color: #C8E64C;
+          margin-top: 8px;
+        }
+        .ccs1-sub {
+          margin-top: 26px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 31px; font-weight: 500; line-height: 1.38;
+          color: rgba(247, 248, 245, 0.84);
+          max-width: 780px;
+        }
+        .ccs1-art {
+          position: absolute;
+          bottom: 0; left: 0;
+          width: 1080px; height: 930px;
+          object-fit: cover; object-position: center bottom;
+          -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 26%);
+          mask-image: linear-gradient(to bottom, transparent 0%, black 26%);
+          z-index: 4;
+        }
+        .ccs1-bottom-grad {
+          position: absolute; left: 0; right: 0; bottom: 0; height: 150px;
+          background: linear-gradient(to top, rgba(18,43,36,0.72), transparent);
+          z-index: 8; pointer-events: none;
+        }
+        .ccs1-swipe {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 20px; font-weight: 700; letter-spacing: 0.16em;
+          color: #C8E64C;
+        }
+        """,
+        f"""
+        <div class="slide kinfolk ccs1">
+          <div class="kf-masthead kf-masthead-dark">
+            <span>@CHALSHUBHAM &middot; FABLE NO. 08</span>
+            <span>01 / 09</span>
+          </div>
+
+          <div class="ccs1-head">
+            <p class="ccs1-setup">AI is starting to</p>
+            <h1 class="ccs1-punch">eat itself.</h1>
+            <p class="ccs1-sub">A short story about what happens when copies start copying copies.</p>
+          </div>
+
+          <img class="ccs1-art" src="{uris['s1']}" alt="" />
+          <div class="ccs1-bottom-grad"></div>
+
+          <div class="kf-footer">
+            <span style="color:#F7F8F5;">@chalshubham</span>
+            <span class="ccs1-swipe">SWIPE &rarr;</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 2 — The Original (Off-White #F7F8F5, Monkey #1 on cliff painting raw vibrant sunset)
+    s2 = base_shell(
+        grain_css
+        + """
+        .ccs2 {
+          background-color: #F7F8F5;
+          padding: 74px 84px 0 84px;
+          color: #122B24;
+        }
+        .ccs2-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center bottom;
+          z-index: 2;
+        }
+        .ccs2-mask {
+          position: absolute; inset: 0; z-index: 4;
+          background: linear-gradient(180deg, #F7F8F5 0%, #F7F8F5 37%, rgba(247,248,245,0) 50%);
+        }
+        .ccs2-copy {
+          position: relative; z-index: 10;
+          margin-top: 44px;
+        }
+        .ccs2-h {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 56px; font-weight: 700; line-height: 1.26; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .ccs2-h em {
+          display: inline-block;
+          font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif;
+          font-style: italic; font-weight: 400; font-size: 78px; line-height: 0.94;
+          background: #C8E64C; color: #122B24;
+          padding: 4px 18px 8px 14px; border-radius: 10px;
+          vertical-align: -2px;
+        }
+        .ccs2-p {
+          margin-top: 26px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 33px; font-weight: 500; line-height: 1.42; color: #2F382F;
+          max-width: 900px;
+        }
+        .ccs2-chip {
+          background: rgba(247,248,245,0.92);
+          padding: 5px 14px; border-radius: 8px;
+          border: 1px solid rgba(18,43,36,0.16);
+        }
+        """,
+        f"""
+        <div class="slide kinfolk ccs2">
+          <img class="ccs2-art" src="{uris['s2']}" alt="" />
+          <div class="ccs2-mask"></div>
+
+          <div class="kf-masthead kf-masthead-light">
+            <span>01 &middot; THE ORIGINAL</span>
+            <span>02 / 09</span>
+          </div>
+
+          <div class="ccs2-copy">
+            <h2 class="ccs2-h">Monkey #1 climbs the cliff.<br>It isn&rsquo;t neat. It&rsquo;s <em>alive.</em></h2>
+            <p class="ccs2-p">He watches the real sky burn. He paints the jagged clouds, the crooked branch, and the weird tint of light nobody else noticed.</p>
+          </div>
+
+          <div class="kf-footer" style="color:#122B24;">
+            <span class="ccs2-chip">@chalshubham</span>
+            <span class="ccs2-chip" style="font-weight:600; color:#3A3D32;">02 / 09</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 3 — The First Copy (Off-White #F7F8F5, Monkey #2 back to window smoothing the brushstrokes)
+    s3 = base_shell(
+        grain_css
+        + """
+        .ccs3 {
+          background-color: #F7F8F5;
+          padding: 74px 84px 0 84px;
+          color: #122B24;
+        }
+        .ccs3-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center bottom;
+          z-index: 2;
+        }
+        .ccs3-mask {
+          position: absolute; inset: 0; z-index: 4;
+          background: linear-gradient(180deg, #F7F8F5 0%, #F7F8F5 36%, rgba(247,248,245,0) 48%);
+        }
+        .ccs3-copy {
+          position: relative; z-index: 10;
+          margin-top: 40px;
+        }
+        .ccs3-h {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .ccs3-h em {
+          font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif;
+          font-style: italic; font-weight: 400; font-size: 78px;
+          color: #122B24;
+          text-decoration: underline; text-decoration-color: #C8E64C; text-decoration-thickness: 7px;
+          text-underline-offset: 6px;
+        }
+        .ccs3-p {
+          margin-top: 22px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 31px; font-weight: 500; line-height: 1.42; color: #2F382F;
+          max-width: 900px;
+        }
+        .ccs3-quote {
+          display: inline-block;
+          margin-top: 18px;
+          background: #122B24; color: #C8E64C;
+          padding: 12px 24px; border-radius: 12px;
+          font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif;
+          font-style: italic; font-size: 40px; letter-spacing: 0.01em;
+        }
+        .ccs3-chip {
+          background: rgba(247,248,245,0.92);
+          padding: 5px 14px; border-radius: 8px;
+          border: 1px solid rgba(18,43,36,0.16);
+        }
+        """,
+        f"""
+        <div class="slide kinfolk ccs3">
+          <img class="ccs3-art" src="{uris['s3']}" alt="" />
+          <div class="ccs3-mask"></div>
+
+          <div class="kf-masthead kf-masthead-light">
+            <span>02 &middot; THE FIRST COPY</span>
+            <span>03 / 09</span>
+          </div>
+
+          <div class="ccs3-copy">
+            <h2 class="ccs3-h">Monkey #2 skips the cliff.<br>He <em>cleans up</em> the messy strokes.</h2>
+            <p class="ccs3-p">Why look at the sky when Monkey #1 already painted it? He copies the canvas, and the jungle applauds:</p>
+            <div class="ccs3-quote">&ldquo;So smooth. Even cleaner than the original!&rdquo;</div>
+          </div>
+
+          <div class="kf-footer" style="color:#122B24;">
+            <span class="ccs3-chip">@chalshubham</span>
+            <span class="ccs3-chip" style="font-weight:600; color:#3A3D32;">03 / 09</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 4 — The Quiet Fade (Off-White #F7F8F5, 3 Easels Degrading Left-to-Right + Generation Tags)
+    s4 = base_shell(
+        grain_css
+        + """
+        .ccs4 {
+          background-color: #F7F8F5;
+          padding: 74px 84px 0 84px;
+          color: #122B24;
+        }
+        .ccs4-art {
+          position: absolute; left: 0; top: 34px; width: 1080px; height: 1316px;
+          object-fit: cover; object-position: center bottom;
+          z-index: 2;
+        }
+        .ccs4-mask {
+          position: absolute; inset: 0; z-index: 4;
+          background: linear-gradient(180deg, #F7F8F5 0%, #F7F8F5 39%, rgba(247,248,245,0) 51%);
+        }
+        .ccs4-copy {
+          position: relative; z-index: 10;
+          margin-top: 40px;
+        }
+        .ccs4-h {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 52px; font-weight: 700; line-height: 1.28; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .ccs4-h em {
+          display: inline-block;
+          font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif;
+          font-style: italic; font-weight: 400; font-size: 74px; line-height: 0.94;
+          background: #C8E64C; color: #122B24;
+          padding: 4px 16px 8px 12px; border-radius: 10px;
+          vertical-align: -2px;
+        }
+        .ccs4-p {
+          margin-top: 22px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 31px; font-weight: 500; line-height: 1.44; color: #2F382F;
+          max-width: 904px;
+        }
+        .ccs4-p strong { color: #122B24; font-weight: 700; }
+        .gen-row {
+          position: absolute;
+          left: 84px; right: 84px; bottom: 118px;
+          z-index: 12;
+          display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px;
+          text-align: center;
+        }
+        .gen-pill {
+          display: inline-block;
+          font-family: 'DM Mono', monospace;
+          font-size: 18px; font-weight: 700; letter-spacing: 0.1em;
+          padding: 7px 16px; border-radius: 999px;
+          border: 2px solid #3A3D32;
+          background: #F7F8F5; color: #122B24;
+        }
+        """,
+        f"""
+        <div class="slide kinfolk ccs4">
+          <img class="ccs4-art" src="{uris['s4']}" alt="" />
+          <div class="ccs4-mask"></div>
+
+          <div class="kf-masthead kf-masthead-light">
+            <span>03 &middot; EARLY COLLAPSE</span>
+            <span>04 / 09</span>
+          </div>
+
+          <div class="ccs4-copy">
+            <h2 class="ccs4-h">Monkey #3 copies #2.<br>Nothing looks <em>wrong</em> yet.</h2>
+            <p class="ccs4-p">Monkey #4 copies #3. First the weird clouds disappear. Then the crooked branch. <strong>Every rare detail gets sanded down into the safest average.</strong></p>
+          </div>
+
+          <div class="gen-row">
+            <div><span class="gen-pill" style="background:#C8E64C;">GEN 02 &middot; SMOOTH</span></div>
+            <div><span class="gen-pill">GEN 04 &middot; FLAT</span></div>
+            <div><span class="gen-pill" style="background:#7E8475; color:#F7F8F5; border-color:#7E8475;">GEN 07 &middot; GREY</span></div>
+          </div>
+
+          <div class="kf-footer" style="color:#122B24;">
+            <span>@chalshubham</span>
+            <span style="font-weight:600; color:#3A3D32;">04 / 09</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 5 — The Collapse (Deep Pine #122B24, Circle of Monkeys Painting Identical Grey Squares + Tiny Lime Window)
+    s5 = base_shell(
+        grain_css
+        + """
+        .ccs5 {
+          background-color: #122B24;
+          padding: 74px 84px 0 84px;
+          color: #F7F8F5;
+        }
+        .ccs5-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center bottom;
+          z-index: 2;
+        }
+        .ccs5-mask {
+          position: absolute; inset: 0; z-index: 4;
+          background: linear-gradient(180deg, rgba(18,43,36,0.92) 0%, rgba(18,43,36,0.0) 14%, rgba(18,43,36,0.0) 86%, rgba(18,43,36,0.62) 100%);
+        }
+        .ccs5-copy {
+          position: relative; z-index: 10;
+          margin-top: 40px;
+          max-width: 780px;
+        }
+        .ccs5-h {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 52px; font-weight: 700; line-height: 1.09; letter-spacing: -0.025em;
+          color: #F7F8F5;
+        }
+        .ccs5-h em {
+          font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif;
+          font-style: italic; font-weight: 400; font-size: 80px;
+          color: #C8E64C;
+        }
+        .ccs5-p {
+          margin-top: 22px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 31px; font-weight: 500; line-height: 1.44;
+          color: rgba(247, 248, 245, 0.9);
+          max-width: 770px;
+        }
+        .ccs5-window-note {
+          position: absolute;
+          right: 76px; top: 426px;
+          z-index: 12;
+          display: flex; align-items: center; gap: 8px;
+          font-family: 'DM Mono', monospace;
+          font-size: 18px; font-weight: 700; letter-spacing: 0.08em;
+          color: #C8E64C;
+          background: rgba(18,43,36,0.92);
+          border: 1.8px solid #C8E64C;
+          padding: 7px 14px; border-radius: 8px;
+        }
+        """,
+        f"""
+        <div class="slide kinfolk ccs5">
+          <img class="ccs5-art" src="{uris['s5']}" alt="" />
+          <div class="ccs5-mask"></div>
+
+          <div class="kf-masthead kf-masthead-dark">
+            <span>04 &middot; THE COLLAPSE</span>
+            <span>05 / 09</span>
+          </div>
+
+          <div class="ccs5-copy">
+            <h2 class="ccs5-h">By Monkey #10, they copy<br>a <em>blurry grey square.</em></h2>
+            <p class="ccs5-p">Nobody in the room has stepped outside in months. They argue over whose grey square is smartest. Not one remembers the real sun.</p>
+          </div>
+
+          <div class="ccs5-window-note">REAL SKY &uarr;</div>
+
+          <div class="kf-footer" style="color:rgba(247,248,245,0.86);">
+            <span style="color:#F7F8F5;">@chalshubham</span>
+            <span>05 / 09</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 6 — The Real World (Off-White #F7F8F5, Pure Swiss Editorial Vector Ouroboros + Waveform -> Flatline)
+    s6 = base_shell(
+        grain_css
+        + """
+        .ccs6 {
+          background-color: #F7F8F5;
+          padding: 74px 84px 104px 84px;
+          color: #122B24;
+          display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .ccs6-h {
+          margin-top: 34px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 52px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em;
+          color: #122B24;
+        }
+        .ccs6-h em {
+          font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif;
+          font-style: italic; font-weight: 400; font-size: 76px;
+        }
+        .ccs6-h .lime-pill {
+          background: #C8E64C; color: #122B24;
+          padding: 2px 16px 6px 14px; border-radius: 10px;
+          font-weight: 800;
+        }
+        .ccs6-p {
+          margin-top: 22px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 31px; font-weight: 500; line-height: 1.42; color: #2F382F;
+          max-width: 904px;
+        }
+        .swiss-stage {
+          background: #FFFFFF;
+          border: 2.5px solid #3A3D32;
+          border-radius: 20px;
+          padding: 34px 36px 30px 36px;
+          box-shadow: 12px 12px 0px rgba(18,43,36,0.09);
+          display: flex; flex-direction: column; align-items: center; gap: 28px;
+        }
+        .wave-labels {
+          width: 100%;
+          display: flex; justify-content: space-between;
+          font-family: 'DM Mono', monospace;
+          font-size: 17px; font-weight: 700; letter-spacing: 0.1em;
+          color: #3A3D32;
+          border-top: 1px solid rgba(58,61,50,0.16);
+          padding-top: 16px;
+        }
+        .ccs6-foot-note {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 29px; font-weight: 700; line-height: 1.36; color: #122B24;
+        }
+        """,
+        """
+        <div class="slide kinfolk ccs6">
+          <div>
+            <div class="kf-masthead kf-masthead-light">
+              <span>05 &middot; THE REAL WORLD</span>
+              <span>06 / 09</span>
+            </div>
+
+            <h2 class="ccs6-h">Researchers in <em>Nature</em> call this<br><span class="lime-pill">Model Collapse.</span></h2>
+            <p class="ccs6-p">When AI scrapes a web flooded with AI posts and AI art, it trains on photocopies of photocopies. First the weird human edges vanish. Push it far enough, and intelligence unravels.</p>
+          </div>
+
+          <div class="swiss-stage">
+            <!-- Ouroboros Self-Feeding Loop -->
+            <svg width="820" height="236" viewBox="0 0 820 236" fill="none">
+              <!-- Outer subtle guide ring -->
+              <circle cx="410" cy="118" r="88" stroke="#E4E8E2" stroke-width="22"/>
+              <!-- Crisp Electric Lime ouroboros circular arrow biting its own tail -->
+              <path d="M410 30 A88 88 0 1 1 327 89" stroke="#C8E64C" stroke-width="18" stroke-linecap="round"/>
+              <path d="M410 30 A88 88 0 1 1 327 89" stroke="#3A3D32" stroke-width="3" stroke-linecap="round"/>
+              <!-- Arrowhead biting tail -->
+              <polygon points="315,72 346,79 322,107" fill="#122B24"/>
+              <circle cx="410" cy="30" r="9" fill="#122B24"/>
+
+              <!-- Center label -->
+              <text x="410" y="112" text-anchor="middle" fill="#122B24" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="38">AI trained</text>
+              <text x="410" y="146" text-anchor="middle" fill="#122B24" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="24">ON AI</text>
+
+              <!-- Side Swiss annotations -->
+              <text x="84" y="110" text-anchor="start" fill="#3A3D32" font-family="DM Mono, monospace" font-size="16" font-weight="700">SCRAPED WEB</text>
+              <text x="84" y="134" text-anchor="start" fill="#7E8475" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="600">Unlabeled AI flood</text>
+              <line x1="258" y1="118" x2="306" y2="118" stroke="#3A3D32" stroke-width="2" stroke-dasharray="5 5"/>
+
+              <text x="736" y="110" text-anchor="end" fill="#3A3D32" font-family="DM Mono, monospace" font-size="16" font-weight="700">NEXT MODEL</text>
+              <text x="736" y="134" text-anchor="end" fill="#7E8475" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="600">Loses rare tails first</text>
+              <line x1="514" y1="118" x2="562" y2="118" stroke="#3A3D32" stroke-width="2" stroke-dasharray="5 5"/>
+            </svg>
+
+            <!-- Jagged Human Waveform flattening into dead Sage Gray line -->
+            <svg width="820" height="126" viewBox="0 0 820 126" fill="none">
+              <defs>
+                <linearGradient id="waveFade" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#122B24"/>
+                  <stop offset="48%" stop-color="#3A3D32"/>
+                  <stop offset="100%" stop-color="#7E8475"/>
+                </linearGradient>
+              </defs>
+              <!-- Center reference baseline -->
+              <line x1="12" y1="68" x2="808" y2="68" stroke="#D8DFD9" stroke-width="2" stroke-dasharray="6 6"/>
+              <!-- Electric lime glow behind early human spikes -->
+              <path d="M16 68 L44 16 L76 114 L112 22 L152 108 L194 34 L240 94" stroke="#C8E64C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+              <!-- Crisp degrading waveform -->
+              <path d="M16 68 L44 16 L76 114 L112 22 L152 108 L194 34 L240 94 L290 48 L342 84 L398 58 L456 75 L518 65 L584 69 L654 68 L806 68" stroke="url(#waveFade)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <div class="wave-labels">
+              <span style="color:#122B24;">HUMAN EDGES &amp; TAILS</span>
+              <span style="color:#5B6359;">SAFE POLISHED MIDDLE</span>
+              <span style="color:#7E8475;">FLATLINE COLLAPSE</span>
+            </div>
+          </div>
+
+          <p class="ccs6-foot-note">Shumailov et al. (Nature, 2024): synthetic contamination kills originality long before it turns into gibberish.</p>
+
+          <div class="kf-footer" style="color:#122B24;">
+            <span>@chalshubham</span>
+            <span style="font-weight:600; color:#3A3D32;">06 / 09</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 7 — The Twist Nobody Tells You (50/50 Split: Sage Gray 3x3 Grid vs Deep Pine Cliff Monkey)
+    s7 = base_shell(
+        grain_css
+        + """
+        .ccs7 {
+          position: relative;
+          background: #122B24;
+        }
+        .ccs7-art {
+          position: absolute; inset: 0; width: 1080px; height: 1350px;
+          object-fit: cover; object-position: center bottom;
+          z-index: 2;
+        }
+        .ccs7-top-grad-l {
+          position: absolute; left: 0; top: 0; width: 540px; height: 560px;
+          background: linear-gradient(180deg, rgba(126,132,117,0.98) 0%, rgba(126,132,117,0.88) 72%, rgba(126,132,117,0) 100%);
+          z-index: 4;
+        }
+        .ccs7-top-grad-r {
+          position: absolute; right: 0; top: 0; width: 540px; height: 560px;
+          background: linear-gradient(180deg, rgba(18,43,36,0.98) 0%, rgba(18,43,36,0.88) 72%, rgba(18,43,36,0) 100%);
+          z-index: 4;
+        }
+        .ccs7-masthead {
+          position: relative; z-index: 10;
+          padding: 74px 64px 0 64px;
+          display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+        }
+        .ccs7-m-l {
+          color: #122B24; padding-bottom: 20px; border-bottom: 1.5px solid rgba(18,43,36,0.28);
+        }
+        .ccs7-m-r {
+          color: rgba(247,248,245,0.72); padding-bottom: 20px; border-bottom: 1.5px solid rgba(247,248,245,0.2);
+          text-align: right;
+        }
+        .ccs7-split-copy {
+          position: relative; z-index: 10;
+          padding: 36px 64px 0 64px;
+          display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+        }
+        .ccs7-k-l {
+          font-family: 'DM Mono', monospace; font-size: 19px; font-weight: 700;
+          letter-spacing: 0.1em; color: #122B24; margin-bottom: 14px;
+        }
+        .ccs7-list-l {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 40px; font-weight: 700; line-height: 1.24; letter-spacing: -0.02em;
+          color: #122B24;
+        }
+        .ccs7-sub-l {
+          margin-top: 18px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 27px; font-weight: 600; line-height: 1.38; color: #1A2B24;
+        }
+        .ccs7-k-r {
+          font-family: 'DM Mono', monospace; font-size: 19px; font-weight: 700;
+          letter-spacing: 0.1em; color: #C8E64C; margin-bottom: 8px;
+        }
+        .ccs7-big-r {
+          font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif;
+          font-style: italic; font-weight: 400; font-size: 108px; line-height: 0.94;
+          color: #C8E64C;
+        }
+        .ccs7-sub-r {
+          margin-top: 20px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 28px; font-weight: 500; line-height: 1.4; color: #F7F8F5;
+        }
+        .ccs7-sub-r strong { color: #C8E64C; font-weight: 700; }
+        """,
+        f"""
+        <div class="slide kinfolk ccs7">
+          <img class="ccs7-art" src="{uris['s7']}" alt="" />
+          <div class="ccs7-top-grad-l"></div>
+          <div class="ccs7-top-grad-r"></div>
+
+          <div class="ccs7-masthead">
+            <div class="ccs7-m-l">06 &middot; WHAT DIED FIRST?</div>
+            <div class="ccs7-m-r">07 / 09</div>
+          </div>
+
+          <div class="ccs7-split-copy">
+            <div>
+              <div class="ccs7-k-l">STILL INTACT:</div>
+              <div class="ccs7-list-l">Not grammar.<br>Not polish.<br>Not speed.</div>
+              <p class="ccs7-sub-l">Machines average what already exists.</p>
+            </div>
+
+            <div>
+              <div class="ccs7-k-r">VANISHED FIRST:</div>
+              <div class="ccs7-big-r">Originality.</div>
+              <p class="ccs7-sub-r">The web got painfully average. <strong>Machines never climb the cliff.</strong></p>
+            </div>
+          </div>
+
+          <div class="kf-footer" style="left:64px; right:64px;">
+            <span style="color:#122B24;">@chalshubham</span>
+            <span style="color:#F7F8F5;">07 / 09</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 8 — The Closer (Ultra-Minimalist Deep Pine #122B24 + Hand-Painted Imperfect Electric Lime Sun)
+    s8 = base_shell(
+        grain_css
+        + """
+        .ccs8 {
+          background-color: #122B24;
+          padding: 74px 84px 108px 84px;
+          color: #F7F8F5;
+          display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .ccs8-body {
+          position: relative; z-index: 10;
+          margin-top: 64px;
+        }
+        .ccs8-lead {
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 38px; font-weight: 500; line-height: 1.38;
+          color: rgba(247, 248, 245, 0.86);
+          max-width: 860px;
+        }
+        .ccs8-scars {
+          margin-top: 38px;
+          font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif;
+          font-style: italic; font-weight: 400;
+          font-size: 62px; line-height: 1.12;
+          color: #C8E64C;
+        }
+        .ccs8-closer {
+          margin-top: 36px;
+          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+          font-size: 60px; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em;
+          color: #F7F8F5;
+          max-width: 900px;
+        }
+        .ccs8-closer em {
+          font-family: 'Instrument Serif', 'EB Garamond', Georgia, serif;
+          font-style: italic; font-weight: 400; font-size: 86px;
+          color: #C8E64C;
+        }
+        .ccs8-sun-stage {
+          position: relative; z-index: 8;
+          height: 330px;
+          display: flex; align-items: center; justify-content: flex-end;
+          padding-right: 76px;
+        }
+        """,
+        """
+        <div class="slide kinfolk ccs8">
+          <div>
+            <div class="kf-masthead kf-masthead-dark">
+              <span>07 &middot; THE RAREST MOAT</span>
+              <span>08 / 09</span>
+            </div>
+
+            <div class="ccs8-body">
+              <p class="ccs8-lead">When every monkey in the jungle is copying a copy, being &ldquo;polished&rdquo; is not a flex anymore.</p>
+              <p class="ccs8-scars">Real scars. Weird taste. Looking at the actual sky.</p>
+              <h2 class="ccs8-closer">Being unmistakably <em>human</em> is about to be the rarest moat on the internet.</h2>
+            </div>
+          </div>
+
+          <div class="ccs8-sun-stage">
+            <!-- Deliberately imperfect, organic hand-painted Electric Lime sun -->
+            <svg width="268" height="268" viewBox="0 0 268 268" fill="none">
+              <defs>
+                <filter id="roughBrush" x="-15%" y="-15%" width="130%" height="130%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+                <filter id="sunHalo" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="18" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <!-- Soft ambient glow -->
+              <circle cx="134" cy="134" r="68" fill="#C8E64C" opacity="0.18" filter="url(#sunHalo)"/>
+              <!-- Organic uneven painted sun body -->
+              <g filter="url(#roughBrush)">
+                <path d="M138 66 C174 64, 203 93, 201 131 C199 172, 169 202, 130 200 C91 198, 65 168, 68 128 C71 89, 102 68, 138 66 Z" fill="#C8E64C"/>
+                <circle cx="122" cy="116" r="34" fill="#DDF37B" opacity="0.45"/>
+                <!-- Hand-drawn uneven rays -->
+                <path d="M134 24 L136 48" stroke="#C8E64C" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M132 216 L135 244" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                <path d="M24 132 L50 135" stroke="#C8E64C" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M218 134 L246 131" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                <path d="M56 54 L76 74" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                <path d="M192 190 L214 212" stroke="#C8E64C" stroke-width="5.5" stroke-linecap="round"/>
+                <path d="M212 58 L190 78" stroke="#C8E64C" stroke-width="5" stroke-linecap="round"/>
+                <path d="M78 192 L54 214" stroke="#C8E64C" stroke-width="4.8" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="kf-footer" style="color:rgba(247,248,245,0.82);">
+            <span style="color:#F7F8F5;">@chalshubham</span>
+            <span>08 / 09</span>
+          </div>
+        </div>
+        """,
+    )
+
+    # Slide 9 — Signature @chalshubham Editorial CTA (9th slide, bold readability, zero em-dashes)
+    s9 = build_slide8_cta(
+        cta_kicker="before everything online sounds identical...",
+        cta_share_copy="Send to a creator or builder fighting to stay unmistakably human.",
+        headline_line1="Keep your taste",
+        headline_accent="unmistakably human.",
+        total_slides=9,
+        bold_readability=True,
+    )
+
+    return [s1, s2, s3, s4, s5, s6, s7, s8, s9]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Render Version 2 Story-First Editorial Fable carousels.")
-    parser.add_argument("--day", type=int, choices=[1, 2, 3, 4, 5], default=1, help="Day number in 2026-w53 to render.")
+    parser.add_argument("--day", type=int, choices=[1, 2, 3, 4, 5, 6, 7], default=None, help="Day number in 2026-w53 to render.")
+    parser.add_argument("--slug", type=str, choices=["copy-of-a-copy"], default=None, help="Named standalone fable slug to render.")
     parser.add_argument("--out", type=Path, required=True, help="Output directory for 1080x1350 JPEGs.")
     args = parser.parse_args()
 
-    if args.day == 1:
+    if args.slug == "copy-of-a-copy":
+        art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-08-copy-of-a-copy"
+        slides = build_copy_of_a_copy_slides(art_dir)
+        render_slides_to_dir(slides, args.out, label="copy-of-a-copy", forbid_em_dash=True)
+        return 0
+
+    day = args.day or 1
+    if day == 1:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-01"
         slides = build_day1_w53_slides(art_dir)
         render_slides_to_dir(slides, args.out, label="2026-w53-01", forbid_em_dash=True)
-    elif args.day == 2:
+    elif day == 2:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-02"
         slides = build_day2_w53_slides(art_dir)
         render_slides_to_dir(slides, args.out, label="2026-w53-02", forbid_em_dash=True)
-    elif args.day == 3:
+    elif day == 3:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-03"
         slides = build_day3_w53_slides(art_dir)
         render_slides_to_dir(slides, args.out, label="2026-w53-03", forbid_em_dash=True)
-    elif args.day == 4:
+    elif day == 4:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-04"
         slides = build_day4_w53_slides(art_dir)
         render_slides_to_dir(slides, args.out, label="2026-w53-04", forbid_em_dash=True)
-    elif args.day == 5:
+    elif day == 5:
         art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-05"
         slides = build_day5_w53_slides(art_dir)
         render_slides_to_dir(slides, args.out, label="2026-w53-05", forbid_em_dash=True)
+    elif day == 6:
+        art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-06"
+        slides = build_day6_w53_slides(art_dir)
+        render_slides_to_dir(slides, args.out, label="2026-w53-06", forbid_em_dash=True)
+    elif day == 7:
+        art_dir = REPO_ROOT / "assets" / "story_art" / "2026-w53-07"
+        slides = build_day7_w53_slides(art_dir)
+        render_slides_to_dir(slides, args.out, label="2026-w53-07", forbid_em_dash=True)
     return 0
 
 
