@@ -1888,6 +1888,147 @@
       "caption_hash": "b2f856d9aa53567c6577824880163384e0f946a2dca3356a72e21e8eca87ea08"
     },
     {
+      "id": "2026-w53-08-50-topics-2027",
+      "batch_id": "2026-w53",
+      "scheduled_date": "2026-12-31",
+      "scheduled_time_ist": "18:00",
+      "pillar": "How the World Works",
+      "topic": "2027 Glossary of 50 core mental models across AI and Tech, Business and Markets, Communication, Psychology, and The Human Brain",
+      "topic_slug": "2027-glossary-of-50-core-mental-models-across-ai-business-commun",
+      "hook": "50 topics to nerd out on in 2027. Once you know the name, you spot the pattern everywhere.",
+      "caption": "Once you know the name of a pattern, you stop falling for it as easily.\nMost of what happens in AI, business, media, and our own heads isn't random. It's the same handful of incentives, biases, and paradoxes playing out on repeat.\n\n• A company's own incentive accidentally makes the problem worse: The Cobra Effect (#12)\n• Someone makes a bold claim, then retreats to a safe one when pushed: Motte and Bailey Fallacy (#26)\n• You walk into another room and instantly forget why: The Doorway Effect (#44)\n\nInstead of chasing 500 recycled hot takes in 2027, here's a 50-topic index worth going deep on:\n\n01-10: AI & Tech\n11-20: Business & Markets\n21-30: Communication\n31-40: Psychology\n41-50: The Human Brain\n\nSave this for your 2027 rabbit holes.\n\nDrop 1-2 numbers you've never heard of in the comments. I'll break down the most requested ones next.",
+      "hashtags": [
+        "#MentalModels",
+        "#Psychology",
+        "#BusinessStrategy",
+        "#AIBasics",
+        "#chalshubham"
+      ],
+      "style_pack": "user_editorial_grid",
+      "target_slide_count": 12,
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 264730,
+          "alt_text": "Graph-paper cover titled '2027 Glossary, 50 Concepts: 50 TOPICS to nerd out on in 2027. AI. Business. Communication. Psychology. The Human Brain.' written by @chalshubham."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 285925,
+          "alt_text": "Part 01 (01 to 05) AI and Tech: Moravec's Paradox, The ELIZA Effect, The AI Effect, Jevons Paradox, and Model Collapse."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 294164,
+          "alt_text": "Part 02 (06 to 10) AI and Tech: The Clever Hans Effect, Automation Bias, The Uncanny Valley, Polanyi's Paradox, and The Alignment Tax."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 301081,
+          "alt_text": "Part 03 (11 to 15) Business and Markets: Goodhart's Law, The Cobra Effect, The Innovator's Dilemma, The Lindy Effect, and The Veblen Effect."
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 293596,
+          "alt_text": "Part 04 (16 to 20) Business and Markets: Enshittification, The Red Queen Effect, The Winner's Curse, Parkinson's Law, and The Principal-Agent Problem."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 299918,
+          "alt_text": "Part 05 (21 to 25) Communication: The Curse of Knowledge, Brandolini's Law, The Pratfall Effect, The Framing Effect, and The Illusory Truth Effect."
+        },
+        {
+          "index": 7,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 316386,
+          "alt_text": "Part 06 (26 to 30) Communication: The Motte-and-Bailey Fallacy, The Streisand Effect, The Mere-Exposure Effect, Door-in-the-Face Technique, and Cunningham's Law."
+        },
+        {
+          "index": 8,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_08.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_08.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 308448,
+          "alt_text": "Part 07 (31 to 35) Psychology: The Paradox of Choice, The Spotlight Effect, The Dunning-Kruger Effect, The Ben Franklin Effect, and The IKEA Effect."
+        },
+        {
+          "index": 9,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_09.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_09.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 318460,
+          "alt_text": "Part 08 (36 to 40) Psychology: The Sunk Cost Fallacy, The Abilene Paradox, The Bystander Effect, The Pygmalion Effect, and Fundamental Attribution Error."
+        },
+        {
+          "index": 10,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_10.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_10.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 314332,
+          "alt_text": "Part 09 (41 to 45) The Human Brain: The Zeigarnik Effect, The Baader-Meinhof Phenomenon, The Cocktail Party Effect, The Doorway Effect, and The Stroop Effect."
+        },
+        {
+          "index": 11,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_11.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_11.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 291537,
+          "alt_text": "Part 10 (46 to 50) The Human Brain: The McGurk Effect, The Google Effect, The Peak-End Rule, The Spacing Effect, and Pareidolia."
+        },
+        {
+          "index": 12,
+          "local_path": "assets/2026-w53-08-50-topics-2027/slide_12.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-08-50-topics-2027/slide_12.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 275659,
+          "alt_text": "Wrap-up closing slide titled 'Once you know the name, you spot the pattern everywhere. Save this for 2027. Comment 1 to 2 numbers to decode first.'"
+        }
+      ],
+      "linkedin_pdf": "assets/2026-w53-08-50-topics-2027/linkedin_carousel.pdf",
+      "status": "approved",
+      "created_at": "2026-12-28T20:29:15.080159+00:00",
+      "approved_at": "2026-12-28T20:29:15.080159+00:00",
+      "container_id": null,
+      "published_media_id": null,
+      "published_at": null,
+      "permalink": null,
+      "last_error": null,
+      "hook_hash": "61e274b1a7d32c86d6409d34edd0edeeb0a9480b3c4655cf925c9b549d8a5659",
+      "caption_hash": "54707b7d145ad0200de0f7f649a595c1ab165bb98daab4da7d095d033327f60a"
+    },
+    {
       "id": "2026-w53-06-razor-blade-lockin",
       "batch_id": "2026-w53",
       "status": "draft",
