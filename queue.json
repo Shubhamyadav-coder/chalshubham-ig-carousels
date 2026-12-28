@@ -1783,6 +1783,111 @@
       "caption_hash": "f06db4f0531498e345ee4cee659d1292be92d4cae05b548443efa7e10ef01752"
     },
     {
+      "id": "2026-w53-07-5-ai-terms-decoded",
+      "batch_id": "2026-w53",
+      "scheduled_date": "2026-12-30",
+      "scheduled_time_ist": "18:00",
+      "pillar": "Tech & AI Mechanics",
+      "topic": "Five commonly misused AI terms decoded: RAG vs Fine-Tuning, Automation vs Agent, Model vs Wrapper, Tokens vs Words, and Hallucination vs Reasoning Error",
+      "topic_slug": "five-commonly-misused-ai-terms-decoded-rag-fine-tuning-agent-wra",
+      "hook": "Most people use these 5 AI terms wrong. And AI startups love it when you don't know the difference.",
+      "caption": "Most people use these 5 AI terms wrong, and AI startups love it when you don't know the difference.\n\nSloppy AI vocabulary costs you real money: overpaying for 'custom-trained' tools that are just RAG, mistaking a fixed Zapier flow for an AI agent, or blaming hallucinations when the real issue is a reasoning error.\n\nQuick cheat sheet from Slide 8:\n1. RAG vs Fine-Tuning: open-book lookup vs habit training.\n2. Automation vs Agent: fixed track vs autonomous goal.\n3. Model vs Wrapper: engine vs car and experience.\n4. Tokens vs Words: sub-word billing (Hindi and regional scripts often cost 2x to 3x more tokens).\n5. Hallucination vs Reasoning Error: made-up fact vs broken logic.\n\nSave Slide 8 before your next tech meeting. Which AI term gets misused most in your feed? Drop it below.\n\nFollow @chalshubham for practical breakdowns on how AI and tech actually work.",
+      "hashtags": [
+        "#AIBasics",
+        "#ArtificialIntelligence",
+        "#TechExplained",
+        "#AIWorkflow",
+        "#chalshubham"
+      ],
+      "style_pack": "user_editorial_grid",
+      "target_slide_count": 8,
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-07-5-ai-terms-decoded/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-07-5-ai-terms-decoded/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 278520,
+          "alt_text": "Graph-paper cover titled 'AI Basics, Decoded: Most people use these 5 AI terms wrong. And AI startups love it when you don't know the difference.' written by @chalshubham."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-07-5-ai-terms-decoded/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-07-5-ai-terms-decoded/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 288933,
+          "alt_text": "Editorial divider slide reading 'The real problem: Sloppy vocabulary costs you' with a fountain pen, magnifying glass, tangled arrow, and 3 costs: overpaying for tools, falling for pitch-deck hype, and fixing the wrong AI failure."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-07-5-ai-terms-decoded/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-07-5-ai-terms-decoded/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 275787,
+          "alt_text": "Mix-up 01 comparing RAG (open book lookup pulling live facts from docs) versus Fine-Tuning (whistle representing style and behavior training), noting most custom-trained AI startups just run RAG."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-07-5-ai-terms-decoded/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-07-5-ai-terms-decoded/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 282749,
+          "alt_text": "Mix-up 02 comparing Automation (railroad tracks, fixed if-X-do-Y rules) versus AI Agent (compass, goal-driven tool use that adapts when steps fail)."
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-07-5-ai-terms-decoded/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-07-5-ai-terms-decoded/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 247878,
+          "alt_text": "Mix-up 03 comparing AI Model (engine piston, core neural network like Gemini, Claude, GPT) versus AI Wrapper (steering wheel, product calling a model via API with focused UI and workflow)."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-07-5-ai-terms-decoded/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-07-5-ai-terms-decoded/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 229241,
+          "alt_text": "Mix-up 04 comparing Tokens (hole punch sub-word billing chunks, 1 English word approx 1.3 tokens) versus Words (receipt roll), highlighting that Hindi Devanagari and regional Indian scripts often use 2x to 3x more tokens."
+        },
+        {
+          "index": 7,
+          "local_path": "assets/2026-w53-07-5-ai-terms-decoded/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-07-5-ai-terms-decoded/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 293232,
+          "alt_text": "Mix-up 05 comparing Hallucination (rubber stamp inventing fake facts, fixed with RAG) versus Reasoning Error (calculator with right facts but broken logic, fixed with step-by-step verification)."
+        },
+        {
+          "index": 8,
+          "local_path": "assets/2026-w53-07-5-ai-terms-decoded/slide_08.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-07-5-ai-terms-decoded/slide_08.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 307821,
+          "alt_text": "Quick cheat sheet titled 'Save this before your next tech meeting.' summarizing all 5 AI term pairs on the left versus their real mechanisms on the right, asking which AI term gets misused most."
+        }
+      ],
+      "linkedin_pdf": "assets/2026-w53-07-5-ai-terms-decoded/linkedin_carousel.pdf",
+      "status": "approved",
+      "created_at": "2026-12-28T19:42:39.708828+00:00",
+      "approved_at": "2026-12-28T19:42:39.708828+00:00",
+      "container_id": null,
+      "published_media_id": null,
+      "published_at": null,
+      "permalink": null,
+      "last_error": null,
+      "hook_hash": "d8326a137d91cc0d394619220942066a2fb354375ebb5534d80ea44e3070f48e",
+      "caption_hash": "b2f856d9aa53567c6577824880163384e0f946a2dca3356a72e21e8eca87ea08"
+    },
+    {
       "id": "2026-w53-06-razor-blade-lockin",
       "batch_id": "2026-w53",
       "status": "draft",
