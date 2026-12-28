@@ -11,13 +11,17 @@
   },
   "publishing": {
     "max_carousels_per_run": 1,
-    "min_hours_between_posts": 5,
+    "min_hours_between_posts": 18,
     "min_hashtags": 3,
     "max_hashtags": 5,
     "max_caption_length": 2200,
     "check_media_url_before_publish": true,
     "container_retry_attempts": 3,
-    "container_retry_backoff_seconds": [5, 15, 30],
+    "container_retry_backoff_seconds": [
+      5,
+      15,
+      30
+    ],
     "poll_interval_seconds": 10,
     "poll_timeout_seconds": 300
   },

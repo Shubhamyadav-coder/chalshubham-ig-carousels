@@ -1705,6 +1705,84 @@
       "style_pack": "pine_fable_zine_v2"
     },
     {
+      "id": "2026-w53-06-prompt-vs-context",
+      "batch_id": "2026-w53",
+      "scheduled_date": "2026-12-29",
+      "scheduled_time_ist": "18:00",
+      "pillar": "Tech & AI Mechanics",
+      "topic": "Why most people have a context engineering problem rather than a viral prompt problem",
+      "topic_slug": "why-most-people-have-a-context-engineering-problem-rather-than-a",
+      "hook": "Stop copying viral prompts. Most people have a context problem.",
+      "caption": "Most people do not have a prompt problem. They have a context problem.\n\nGive AI a viral role prompt with zero real facts and it fills the blanks with filler. Give it your actual goal, clear limits, and one working sample, and you get a draft you can actually send.\n\nThe quick rule from Slide 4:\nBad format or tone? Fix the prompt.\nGeneric or wrong facts? Fix the context.\n\nSave this before your next prompt, and share it with a friend still saving viral prompt lists.\n\nFollow @chalshubham for practical breakdowns on how to think and build with AI.",
+      "hashtags": [
+        "#PromptEngineering",
+        "#ContextEngineering",
+        "#AIProductivity",
+        "#AIWorkflow",
+        "#ChatGPT"
+      ],
+      "style_pack": "user_editorial_grid",
+      "target_slide_count": 5,
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-06-prompt-vs-context/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-06-prompt-vs-context/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 259392,
+          "alt_text": "Graph-paper cover reading 'Stop copying viral prompts.' with red and green brush highlights, written by @chalshubham."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-06-prompt-vs-context/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-06-prompt-vs-context/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 339705,
+          "alt_text": "Side-by-side comparison titled 'Same AI. Different Output.' contrasting Monkey A getting generic AI slop email draft versus Monkey B getting an exact ready-to-send email."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-06-prompt-vs-context/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-06-prompt-vs-context/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 287927,
+          "alt_text": "Graph-paper divider slide with a magnifying glass, red pencil, and tangled-to-straight arrow reading 'Before your next prompt: MISTAKES YOU MUST BE MAKING.'"
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-06-prompt-vs-context/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-06-prompt-vs-context/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 291471,
+          "alt_text": "Save this checklist comparing DON'T (viral guru role prompts, guessing missing facts) versus DO (goal, limits, real example, raw notes), with bottom rule: Bad format or tone? Fix the prompt. Generic or wrong facts? Fix the context."
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-06-prompt-vs-context/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-06-prompt-vs-context/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 303787,
+          "alt_text": "Closing CTA card reading 'Follow this account to boost your productivity. No recycled prompt lists. Just how to actually think and build with AI.' with Follow, Save, Like, and Share icons."
+        }
+      ],
+      "linkedin_pdf": "assets/2026-w53-06-prompt-vs-context/linkedin_carousel.pdf",
+      "status": "approved",
+      "created_at": "2026-12-28T12:57:19.019821+00:00",
+      "approved_at": "2026-12-28T12:57:19.019821+00:00",
+      "container_id": null,
+      "published_media_id": null,
+      "published_at": null,
+      "permalink": null,
+      "last_error": null,
+      "hook_hash": "64ea88101035798f608ef6bfce89622da6a3e983b18be74223e3249df261f768",
+      "caption_hash": "f06db4f0531498e345ee4cee659d1292be92d4cae05b548443efa7e10ef01752"
+    },
+    {
       "id": "2026-w53-06-razor-blade-lockin",
       "batch_id": "2026-w53",
       "status": "draft",
