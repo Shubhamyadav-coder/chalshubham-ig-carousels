@@ -2532,6 +2532,98 @@
       "last_error": null
     },
     {
+      "id": "2026-w53-12-how-ai-draws-pictures",
+      "batch_id": "2026-w53",
+      "status": "draft",
+      "scheduled_date": "2027-01-06",
+      "scheduled_time_ist": "18:00",
+      "pillar": "Tech & AI Mechanics",
+      "topic": "How AI image generators actually draw pictures using diffusion models: forward noising during training and guided reverse denoising from pure static.",
+      "topic_slug": "how-ai-draws-pictures",
+      "hook": "How AI actually \"draws\" a picture? AI does not collage photos. It sculpts static.",
+      "hook_hash": "d623544bca8a13e4e5e051f9bcad5a28ba98eea4bbf527aff9fd4a20dd331243",
+      "mechanism": "Diffusion models learn the statistical structure of noise by progressively corrupting training images to pure static, then reverse that process guided by a text prompt to sculpt brand-new pixels.",
+      "style_pack": "user_editorial_grid",
+      "target_slide_count": 6,
+      "caption": "AI image generators do not cut and paste photos from Google.\n\nThere is no hidden folder of images sitting inside the model. Instead, diffusion models learn how to sculpt a brand new image out of pure TV static.\n\nHere is how it works in two phases:\n\nTraining (Forward Process): The model watches millions of clean photos slowly dissolve into random static until nothing is left, learning the exact math of noise.\n\nGeneration (Denoising): When you type a prompt, the model starts with 100% static and plays the movie backward, chipping away noise step by step until your prompt appears.\n\nThink of it less like a scrapbook and more like a sculptor carving a figure out of a raw block of marble. It never copies pixels. It learned patterns of light, shape, and texture.\n\nSave this for the next AI art debate, and share it with a designer or tech friend.\n\nBe honest: did you think AI was collaging existing photos before reading this? 👇\n\nFollow @chalshubham for plain English AI breakdowns.",
+      "hashtags": [
+        "#AIExplained",
+        "#DiffusionModels",
+        "#AIArt",
+        "#GenerativeAI",
+        "#ArtificialIntelligence",
+        "#MachineLearning",
+        "#TechExplained",
+        "#HowAIWorks",
+        "#DesignAndTech",
+        "#AIEducation"
+      ],
+      "caption_hash": "90417adca5d25bcc5a7a01c6d85f53b090a47da3a947fb79274f2e7c3da710c2",
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-12-how-ai-draws-pictures/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-12-how-ai-draws-pictures/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 223098,
+          "alt_text": "Graph-paper cover slide titled 'AI Explained: How AI actually draws a picture?' with green highlighter behind draws, red behind the question mark, a wooden paintbrush, and credit Written by @chalshubham."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-12-how-ai-draws-pictures/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-12-how-ai-draws-pictures/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 280237,
+          "alt_text": "Graph-paper myth-buster titled 'AI does not collage photos. It sculpts static.' comparing What People Think (Collage Machine) against What Actually Happens (Diffusion Model starting from pure TV static)."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-12-how-ai-draws-pictures/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-12-how-ai-draws-pictures/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 288350,
+          "alt_text": "Graph-paper training diagram titled 'First, AI learns by destroying millions of photos.' showing Forward Process Adding Noise across 4 steps from a clean orange cat photo to pure static noise."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-12-how-ai-draws-pictures/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-12-how-ai-draws-pictures/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 271397,
+          "alt_text": "Graph-paper generation diagram titled 'When you prompt it, AI plays the movie backward.' stamped Guided by Prompt, showing denoising from pure static to rough shape, forming details, and final seated orange cat image."
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-12-how-ai-draws-pictures/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-12-how-ai-draws-pictures/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 237111,
+          "alt_text": "Graph-paper mental model titled 'It is not a scrapbook. It is a sculptor.' with a white marble block and two cards explaining The Marble Block (pure static) and The Chisel (predicting and removing noise)."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-12-how-ai-draws-pictures/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-12-how-ai-draws-pictures/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 269673,
+          "alt_text": "Graph-paper closing CTA slide titled 'Save this for the next AI art debate.' with silver scissors, a scribbled arrow, and checklist inviting readers to comment, share, and follow @chalshubham."
+        }
+      ],
+      "created_at": "2026-12-29T22:45:38.293956+00:00",
+      "approved_at": null,
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
+    },
+    {
       "id": "2027-w01-01-airline-loyalty-banks",
       "batch_id": "2027-w01",
       "status": "draft",
@@ -3057,5 +3149,5 @@
       "last_error": null
     }
   ],
-  "updated_at": "2026-12-29T22:27:32.621051+00:00"
+  "updated_at": "2026-12-29T22:45:38.297868+00:00"
 }
