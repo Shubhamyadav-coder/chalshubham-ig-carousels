@@ -2440,6 +2440,98 @@
       "last_error": null
     },
     {
+      "id": "2026-w53-11-open-source-vs-open-weights",
+      "batch_id": "2026-w53",
+      "status": "draft",
+      "scheduled_date": "2027-01-05",
+      "scheduled_time_ist": "18:00",
+      "pillar": "Tech & AI Mechanics",
+      "topic": "Open Source vs Open Weights AI: why most open-source AI launches only release trained weights without training code or training data.",
+      "topic_slug": "open-source-vs-open-weights",
+      "hook": "Open Source vs Open Weights. They are not the same.",
+      "hook_hash": "386314184bad146b22446dcb0c8f3bd7964afbd8aa438b65d737eb904b593ed8",
+      "mechanism": "An AI model has three layers (training code, trained weights, and training data); open-weights releases share only the compiled weights while keeping recipes, datasets, and licensing moats closed.",
+      "style_pack": "user_editorial_grid",
+      "target_slide_count": 6,
+      "caption": "Most \"open source\" AI models aren't actually open source.\n\nWhen a tech company drops a new model and calls it open source, what they usually hand you are the open weights.\n\nThink of it like getting a finished cake. You can slice it, frost it, and serve it however you want. What you don't get are the ingredients, the recipe, or the oven settings used to bake it.\n\nEvery AI model has three layers:\n\nCode (the recipe & training scripts)\n\nWeights (the final trained numbers)\n\nTraining Data (the ingredients)\n\nTrue open source gives you all three. Open weights gives you one, while keeping the moat and any copyright questions locked behind closed doors.\n\nSave this for the next big AI launch, and share it with a developer friend who still mixes these two up.\n\nWhat do you think: is open weights \"good enough\" for builders, or is calling it open source misleading? Drop your take below 👇\n\nFollow @chalshubham for plain English AI breakdowns.",
+      "hashtags": [
+        "#AIExplained",
+        "#OpenSourceAI",
+        "#OpenWeights",
+        "#ArtificialIntelligence",
+        "#MachineLearning",
+        "#LLM",
+        "#TechExplained",
+        "#Developers",
+        "#AIEngineering",
+        "#TechSimplified"
+      ],
+      "caption_hash": "75bd9a8fb46ccdc8815413f577226b3e977cb6709d96e7194ded2526b0996539",
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-11-open-source-vs-open-weights/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-11-open-source-vs-open-weights/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 250269,
+          "alt_text": "Graph-paper cover slide titled 'AI Explained: Open Source vs Open Weights' with green and red highlighter strokes and 'They are the same' with the word same crossed out in red ink, by @chalshubham."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-11-open-source-vs-open-weights/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-11-open-source-vs-open-weights/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 242059,
+          "alt_text": "Graph-paper explainer titled 'Open-weights is a finished cake without the recipe' comparing What You Get (run locally, slice, frost and fine-tune) against What Stays Hidden (training data, training code, compute)."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-11-open-source-vs-open-weights/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-11-open-source-vs-open-weights/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 253182,
+          "alt_text": "Graph-paper diagram titled 'Every AI model has three parts. Companies usually share one.' showing 1. Code (often hidden), 2. Weights (shared), and 3. Training Data (locked)."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-11-open-source-vs-open-weights/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-11-open-source-vs-open-weights/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 241431,
+          "alt_text": "Graph-paper cheat sheet titled 'Same buzzword. Completely different access.' comparing Open-Weights against True Open-Source across running locally, fine-tuning, inspecting training data, rebuilding from scratch, and commercial limits."
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-11-open-source-vs-open-weights/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-11-open-source-vs-open-weights/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 231350,
+          "alt_text": "Graph-paper breakdown titled 'Why Big Tech loves the open-source label' contrasting developer goodwill and ecosystem lock-in against closed competitive moats and copyright protection, stamped PR Win Closed Moat."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-11-open-source-vs-open-weights/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-11-open-source-vs-open-weights/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 277731,
+          "alt_text": "Graph-paper closing CTA slide titled 'Save this before the next open-source AI launch' with a brass padlock and checklist inviting readers to comment, share with a developer friend, and follow @chalshubham."
+        }
+      ],
+      "created_at": "2026-12-29T22:27:32.618161+00:00",
+      "approved_at": null,
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
+    },
+    {
       "id": "2027-w01-01-airline-loyalty-banks",
       "batch_id": "2027-w01",
       "status": "draft",
@@ -2964,5 +3056,6 @@
       "permalink": null,
       "last_error": null
     }
-  ]
+  ],
+  "updated_at": "2026-12-29T22:27:32.621051+00:00"
 }
