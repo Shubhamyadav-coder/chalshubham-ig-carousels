@@ -2029,6 +2029,93 @@
       "caption_hash": "54707b7d145ad0200de0f7f649a595c1ab165bb98daab4da7d095d033327f60a"
     },
     {
+      "id": "2026-w53-09-why-ai-cant-count-r",
+      "batch_id": "2026-w53",
+      "status": "draft",
+      "scheduled_date": "2027-01-01",
+      "scheduled_time_ist": "18:00",
+      "pillar": "Tech & AI Mechanics",
+      "topic": "Why billion-dollar AI models struggle to count the R's in strawberry: tokenization, embeddings, and next-token probability.",
+      "topic_slug": "why-ai-cant-count-r",
+      "hook": "The weirdest flaw in AI nobody explains properly. Why a billion-dollar model still can't count the R's in strawberry.",
+      "hook_hash": "871f56e026eb480f0fc9689daf40a2bcc3690de45708083596093a0286010159",
+      "mechanism": "LLMs process text as subword token IDs mapped into semantic embeddings and output next-token probabilities rather than counting individual characters.",
+      "style_pack": "user_editorial_grid",
+      "target_slide_count": 6,
+      "caption": "Billion-dollar AI can write working code, pass law exams, and summarize 100-page reports.\n\nYet ask it how many R's are in \"strawberry\" and it still trips up.\n\nNot because AI is dumb. Because it never reads letters the way you do.\n\nHere is the 3-step pipeline happening under the hood:\n1. Text to Tokens: AI chops \"strawberry\" into 3 chunk IDs (str, aw, berry -> 496, 675, 15717), not 10 individual letters.\n2. Embeddings: Those numbers map to meaning (berry, sweet, fruit), sitting far away from spelling or letter counts.\n3. Next-Token Probability: It does not count silently in its head. It predicts the most likely next number based on pattern odds.\n\nOnce you stop treating AI like a human brain and see the token pipeline, its weirdest blind spots make complete sense.\n\nSave this for the next time AI fails something embarrassingly simple, and drop the funniest mistake you have caught AI making in the comments.\n\nFollow @chalshubham for plain-English AI breakdowns.",
+      "hashtags": [
+        "#AIBasics",
+        "#HowAIWorks",
+        "#LLMs",
+        "#TechExplained",
+        "#chalshubham"
+      ],
+      "caption_hash": "0f38ce5b3931495d1ca39b00e6fbba8180f5eb86da93a9e2abc4167d8aabe255",
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-09-why-ai-cant-count-r/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-09-why-ai-cant-count-r/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 263033,
+          "alt_text": "Graph-paper cover titled 'How AI Actually Reads: The weirdest flaw in AI nobody explains properly' with a fresh strawberry and a card asking why a billion-dollar model still cannot count the R's in strawberry."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-09-why-ai-cant-count-r/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-09-why-ai-cant-count-r/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 232912,
+          "alt_text": "Graph-paper comparison slide titled 'AI doesn't read letters. It reads chunks' contrasting letter-by-letter human reading (10 letters, 3 R's) against AI token chunks (str, aw, berry mapped to 496, 675, 15717)."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-09-why-ai-cant-count-r/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-09-why-ai-cant-count-r/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 262589,
+          "alt_text": "Graph-paper diagram titled 'Numbers become meaning, not spelling' plotting strawberry, berry, sweet, and fruit clustered far apart from spelling and letter R on a Map of Meaning."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-09-why-ai-cant-count-r/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-09-why-ai-cant-count-r/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 235038,
+          "alt_text": "Graph-paper probability chart titled 'AI doesn't count. It guesses the next chunk' showing next-token odds for How many R's in strawberry with 2 at 68 percent, 3 at 29 percent, and 4 at 3 percent, stamped Predicted Not Counted."
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-09-why-ai-cant-count-r/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-09-why-ai-cant-count-r/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 279817,
+          "alt_text": "Graph-paper comparison slide titled 'Stop treating AI like a human brain' contrasting The Myth (reads letter by letter, counts silently, thinks like a human) against The Real Pipeline (Text to Tokens, Embeddings, Next-Token Probability)."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-09-why-ai-cant-count-r/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-09-why-ai-cant-count-r/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 286129,
+          "alt_text": "Graph-paper closing CTA slide titled 'Save this for the next time AI fails something easy' with a vintage magnifying glass and checklist inviting readers to comment, share, and follow @chalshubham."
+        }
+      ],
+      "created_at": "2026-12-29T21:43:57.082303+00:00",
+      "approved_at": null,
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
+    },
+    {
       "id": "2026-w53-06-razor-blade-lockin",
       "batch_id": "2026-w53",
       "status": "draft",
