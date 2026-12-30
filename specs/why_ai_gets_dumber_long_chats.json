@@ -1,0 +1,203 @@
+{
+  "id": "why-ai-gets-dumber-long-chats",
+  "handle": "@chalshubham",
+  "slides": [
+    {
+      "type": "cover_typo",
+      "eyebrow": "AI MECHANICS, DECODED",
+      "headline": "WHY\nYour AI gets\n[[rb:dumber]] in\n[[ug:long chats.]]",
+      "headline_size": 124,
+      "subhead": "It's not getting lazy. You're hitting the \"Lost in the Middle\" effect.",
+      "byline": "Written by @chalshubham"
+    },
+    {
+      "type": "trap_progression",
+      "eyebrow": "THE 30-MESSAGE TRAP",
+      "headline": "[[g:Great]] start.\n[[r:Terrible]] finish.",
+      "headline_size": 90,
+      "card_header": "HOW A LONG THREAD UNRAVELS",
+      "top_right_prop": {
+        "path": "assets/story_art/why-ai-gets-dumber-long-chats/prop_pencil.jpg",
+        "width": 270,
+        "blend": "multiply"
+      },
+      "bottom_left_prop": {
+        "path": "assets/story_art/why-ai-gets-dumber-long-chats/prop_crumpled_paper.jpg",
+        "width": 168,
+        "blend": "multiply"
+      },
+      "rows": [
+        {
+          "tag": "Message 01",
+          "tone": "green",
+          "text": "Sharp, follows every instruction."
+        },
+        {
+          "tag": "Message 15",
+          "tone": "amber",
+          "text": "Starts skipping your tone rules."
+        },
+        {
+          "tag": "Message 30",
+          "tone": "red",
+          "text": "Repeats mistakes you just corrected."
+        }
+      ],
+      "takeaway": "So you type \"No, I already told you...\" and somehow it gets worse."
+    },
+    {
+      "type": "u_curve_diagram",
+      "eyebrow": "MECHANISM 01",
+      "headline": "AI doesn't read\nyour chat [[r:evenly.]]",
+      "headline_size": 88,
+      "y_label": "AI Recall",
+      "x_left": "Start of Chat",
+      "x_mid": "Middle",
+      "x_right": "Latest Message",
+      "peak_left": "Sharp recall",
+      "peak_right": "Sharp recall",
+      "dip_title": "The Blind Spot",
+      "dip_sub": "Buried rules fade here",
+      "takeaway": "Instructions buried in the middle of a thread get ignored first."
+    },
+    {
+      "type": "prop_split_cards",
+      "eyebrow": "MECHANISM 02",
+      "headline": "[[ur1:Bigger memory]] ≠\n[[g:sharper]] thinking.",
+      "headline_size": 84,
+      "subhead": "The myth: \"My AI has a 1M-token window, so I can keep one chat forever.\"",
+      "left": {
+        "title": "SHORT CONTEXT",
+        "dot": "green",
+        "prop_height": 300,
+        "prop": {
+          "path": "assets/story_art/why-ai-gets-dumber-long-chats/prop_index_card.jpg",
+          "blend": "multiply"
+        },
+        "body": "High signal-to-noise ratio. Every rule is easy for the model to attend to."
+      },
+      "right": {
+        "title": "CONTEXT ROT",
+        "dot": "red",
+        "prop_height": 300,
+        "prop": {
+          "path": "assets/story_art/why-ai-gets-dumber-long-chats/prop_binder_stack.jpg",
+          "blend": "multiply"
+        },
+        "body": "Old drafts, tangents, and pasted text dilute attention long before the limit fills."
+      },
+      "takeaway": "Just because AI can hold 500 pages doesn't mean it reasons cleanly across all 500."
+    },
+    {
+      "type": "pollution_flow",
+      "eyebrow": "MECHANISM 03",
+      "headline": "Arguing with AI\nmakes it [[r:worse.]]",
+      "headline_size": 86,
+      "prop": {
+        "path": "assets/story_art/why-ai-gets-dumber-long-chats/prop_ink_blot.jpg",
+        "blend": "multiply"
+      },
+      "paragraphs": [
+        "AI doesn't \"learn its lesson\" mid-chat. Before every reply, it re-reads the entire thread, including every bad draft it just wrote.",
+        "When you say \"Stop doing X\", those wrong patterns stay inside the window and act like a statistical magnet pulling future answers back off track."
+      ],
+      "thread_header": "WHAT THE MODEL RE-READS",
+      "messages": [
+        {
+          "role": "Bad Draft #1",
+          "state": "bad",
+          "text": "Wrong tone + ignored format rule"
+        },
+        {
+          "role": "You",
+          "state": "user",
+          "text": "\"Stop doing X! I told you earlier.\""
+        },
+        {
+          "role": "Bad Draft #2",
+          "state": "bad",
+          "text": "Repeats X again anyway"
+        },
+        {
+          "role": "Next Reply",
+          "state": "next",
+          "text": "Still anchored to the polluted pattern"
+        }
+      ],
+      "takeaway": "Bad drafts don't disappear. They pollute every answer that follows."
+    },
+    {
+      "type": "prop_split_cards",
+      "eyebrow": "THE HABIT UPGRADE",
+      "headline": "Stop fixing\n[[r:broken]] threads.",
+      "headline_size": 88,
+      "left": {
+        "title": "FIGHTING THE THREAD",
+        "dot": "red",
+        "prop_height": 340,
+        "prop": {
+          "path": "assets/story_art/why-ai-gets-dumber-long-chats/prop_tangled_twine.jpg",
+          "blend": "multiply"
+        },
+        "body": "Keep replying \"No, try again\" and pasting corrections into a polluted 40-message chat."
+      },
+      "right": {
+        "title": "REWIND OR RESET",
+        "dot": "green",
+        "prop_height": 340,
+        "prop": {
+          "path": "assets/story_art/why-ai-gets-dumber-long-chats/prop_brass_scissors.jpg",
+          "blend": "multiply"
+        },
+        "body": "Edit your earlier prompt before it went wrong, or summarize the wins and open a fresh chat."
+      },
+      "stamp": {
+        "text": "RESET >\nARGUE",
+        "color": "green",
+        "angle": 6.5
+      },
+      "takeaway": "A clean new chat beats 10 corrective follow-ups every single time."
+    },
+    {
+      "type": "prompt_card_workflow",
+      "eyebrow": "STEAL THIS WORKFLOW",
+      "headline": "The [[g:Clean Handoff]]\nPrompt.",
+      "headline_size": 88,
+      "card_header": "COPY-PASTE BEFORE STARTING A NEW CHAT",
+      "prompt_text": "\"Summarize our confirmed decisions, active constraints, and current progress into a tight bulleted brief. Omit all rejected drafts, tangents, and earlier mistakes.\"",
+      "steps": [
+        "1. Run this in your messy thread.",
+        "2. Copy the clean brief.",
+        "3. Paste it as Message 1 in a fresh chat for an instant IQ reset."
+      ],
+      "takeaway": "Carry forward the signal. Leave the rot behind."
+    },
+    {
+      "type": "survival_checklist_cta",
+      "eyebrow": "LONG-CHAT SURVIVAL GUIDE",
+      "headline": "[[gb:Save this]] before\nyour next deep session.",
+      "headline_size": 82,
+      "left_title": "DON'T",
+      "right_title": "DO",
+      "pairs": [
+        {
+          "dont": "Bury rules in the middle",
+          "do": "Put key rules at the very start or end"
+        },
+        {
+          "dont": "Argue with wrong drafts",
+          "do": "Edit the earlier prompt or branch"
+        },
+        {
+          "dont": "Mix 5 topics in one chat",
+          "do": "Keep one clear goal per thread"
+        },
+        {
+          "dont": "Assume huge windows stay sharp",
+          "do": "Reset with a clean summary brief"
+        }
+      ],
+      "takeaway": "How long do your AI chats get before you start a fresh one?\nComment below."
+    }
+  ]
+}

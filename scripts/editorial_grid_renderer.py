@@ -61,6 +61,13 @@ VALID_ARCHETYPES = {
     "cover_vs",
     "cover_card",
     "cover_marker",
+    "cover_typo",
+    "trap_progression",
+    "u_curve_diagram",
+    "prop_split_cards",
+    "pollution_flow",
+    "prompt_card_workflow",
+    "survival_checklist_cta",
     "two_col_cards",
     "anatomy_list",
     "checklist_vs",
@@ -141,7 +148,7 @@ GRAIN_URI = svg_data_uri(
     "</svg>"
 )
 
-TOKEN_RE = re.compile(r"\[\[(gb|rb|g|r|x|ug|ur):([^\]]+)\]\]")
+TOKEN_RE = re.compile(r"\[\[(gb|rb|ur1|g|r|x|ug|ur):([^\]]+)\]\]")
 
 
 def format_rich_text(text: str) -> str:
@@ -161,6 +168,7 @@ def format_rich_text(text: str) -> str:
             "rb": "hl hl-red-vivid",
             "x": "crossout-red",
             "ug": "u-green",
+            "ur1": "u-red",
             "ur": "u-red-double",
         }
         out.append(f'<span class="{cls_map[kind]}">{inner}</span>')
@@ -1041,10 +1049,489 @@ def build_cta_scroll(slide: dict[str, Any], index: int, total: int, handle: str,
     return body
 
 
+def build_cover_typo(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Pure typography-only cover on warm graph paper with editorial hierarchy."""
+    eyebrow = slide.get("eyebrow") or "AI MECHANICS, DECODED"
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 128))
+    subhead = str(slide.get("subhead") or "")
+    byline = html_lib.escape(str(slide.get("byline") or f"Written by {handle}"))
+
+    subhead_html = ""
+    if subhead:
+        subhead_html = (
+            f'<div style="margin-top:44px; padding-top:28px; border-top:1.5px solid #D5D6CE; '
+            f'font-size:32px; font-weight:500; line-height:1.38; color:#2F312B; max-width:830px;">'
+            f"{format_rich_text(subhead)}</div>"
+        )
+
+    body = f"""
+    <div class="slide" style="justify-content:center; padding-top:116px; padding-bottom:130px;">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; line-height:1.04; margin-top:10px;">
+        {format_rich_text(headline)}
+      </div>
+      {subhead_html}
+      <div class="byline" style="margin-top:34px;">{byline}</div>
+      {render_footer(index, total, handle, is_cover=True)}
+    </div>"""
+    return body
+
+
+def build_trap_progression(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """3-step progression with studio corner props and straight-green-to-tangled-black ink line."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 86))
+    rows = slide.get("rows") or []
+
+    rows_html = []
+    for r in rows:
+        tag = html_lib.escape(str(r.get("tag") or ""))
+        text = format_rich_text(str(r.get("text") or ""))
+        tone = str(r.get("tone") or "green").lower()
+        if tone == "green":
+            dot_col, badge_bg, badge_fg, badge_bd = "#28AD4D", "#E8F8EC", "#1D7F38", "#79CA8C"
+        elif tone == "amber":
+            dot_col, badge_bg, badge_fg, badge_bd = "#D68A1C", "#FDF4E3", "#9C610C", "#E2B66A"
+        else:
+            dot_col, badge_bg, badge_fg, badge_bd = "#D93636", "#FCEBEB", "#B52E2E", "#DF8A8A"
+        rows_html.append(
+            f"""<div class="win-row" style="padding:21px 0; gap:18px; align-items:center;">
+              <span style="width:14px; height:14px; border-radius:50%; background:{dot_col}; flex-shrink:0;"></span>
+              <span style="font-size:19px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+                           padding:6px 14px; border-radius:8px; background:{badge_bg}; color:{badge_fg};
+                           border:1.5px solid {badge_bd}; min-width:154px; text-align:center; flex-shrink:0;">{tag}</span>
+              <span style="font-size:26px; font-weight:500; color:#181916; line-height:1.28;">{text}</span>
+            </div>"""
+        )
+
+    degrade_svg = """
+    <div style="margin:26px 0 18px 0; position:relative; z-index:4;">
+      <svg width="908" height="196" viewBox="0 0 908 196" fill="none" style="display:block; width:100%; height:auto;">
+        <path d="M18 96 L280 96" stroke="#2EAE4F" stroke-width="5.2" stroke-linecap="round"/>
+        <circle cx="18" cy="96" r="7.5" fill="#2EAE4F"/>
+        <path d="M280 96 C322 96, 344 82, 378 96 C412 110, 434 74, 468 98 C500 120, 520 68, 554 96"
+              stroke="#5A6656" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+        <path d="M554 96 C590 126, 610 42, 652 78 C692 114, 612 152, 608 102 C604 52, 704 28, 728 84
+                 C754 142, 652 172, 646 112 C640 54, 756 26, 782 88 C808 148, 704 178, 700 116
+                 C696 58, 804 34, 836 86 C868 136, 766 172, 762 112 C758 60, 846 42, 874 92
+                 C894 128, 832 162, 816 122 C800 84, 862 66, 892 98"
+              stroke="#191A17" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div style="display:flex; justify-content:space-between; margin-top:-6px; padding:0 8px;">
+        <span style="font-family:'Patrick Hand','Caveat',cursive; font-size:27px; color:#23873E;">crystal clear rules</span>
+        <span style="font-family:'Patrick Hand','Caveat',cursive; font-size:27px; color:#B83131;">tangled context drift</span>
+      </div>
+    </div>"""
+
+    body = f"""
+    <div class="slide">
+      <div style="max-width:670px;">
+        {render_eyebrow(eyebrow, align='left')}
+        <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:34px;">
+          {format_rich_text(headline)}
+        </div>
+      </div>
+      {render_prop_img(slide.get("top_right_prop"), base_dir, "position:absolute; right:64px; top:56px; width:268px;")}
+      <div class="win-card" style="margin-bottom:6px;">
+        <div class="win-header">{html_lib.escape(str(slide.get("card_header") or "THE DRIFT TIMELINE"))}</div>
+        <div class="win-body" style="padding:8px 28px;">{"".join(rows_html)}</div>
+      </div>
+      {degrade_svg}
+      {render_prop_img(slide.get("bottom_left_prop"), base_dir, "position:absolute; left:74px; bottom:186px; width:162px;")}
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_u_curve_diagram(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Hand-drawn U-shaped attention curve directly on the warm graph paper canvas."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 84))
+    y_label = html_lib.escape(str(slide.get("y_label") or "AI Recall"))
+    x_left = html_lib.escape(str(slide.get("x_left") or "Start of Chat"))
+    x_mid = html_lib.escape(str(slide.get("x_mid") or "Middle"))
+    x_right = html_lib.escape(str(slide.get("x_right") or "Latest Message"))
+    peak_left = html_lib.escape(str(slide.get("peak_left") or "Sharp recall"))
+    peak_right = html_lib.escape(str(slide.get("peak_right") or "Sharp recall"))
+    dip_title = html_lib.escape(str(slide.get("dip_title") or "The Blind Spot"))
+    dip_sub = html_lib.escape(str(slide.get("dip_sub") or "buried rules fade here"))
+
+    diagram_html = f"""
+    <div style="position:relative; width:908px; height:630px; margin:24px auto 24px auto;">
+      <svg width="908" height="630" viewBox="0 0 908 630" fill="none" style="display:block; width:908px; height:630px;">
+        <defs>
+          <linearGradient id="blindZone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E54848" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#E54848" stop-opacity="0.22"/>
+          </linearGradient>
+          <pattern id="redHatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+            <line x1="0" y1="0" x2="0" y2="14" stroke="#DC3C3C" stroke-width="1.6" stroke-opacity="0.16"/>
+          </pattern>
+        </defs>
+
+        <!-- Red shaded Blind Spot zone in middle (centered at x=480) -->
+        <rect x="306" y="130" width="348" height="398" rx="14" fill="url(#blindZone)"/>
+        <rect x="306" y="130" width="348" height="398" rx="14" fill="url(#redHatch)"/>
+        <line x1="306" y1="130" x2="306" y2="528" stroke="#D94545" stroke-width="2" stroke-dasharray="7 7" stroke-opacity="0.55"/>
+        <line x1="654" y1="130" x2="654" y2="528" stroke="#D94545" stroke-width="2" stroke-dasharray="7 7" stroke-opacity="0.55"/>
+
+        <!-- Hand-drawn Y & X axes -->
+        <path d="M98 532 C97 380, 99 225, 98 76" stroke="#222420" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M87 94 L98 73 L109 94" stroke="#222420" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M94 528 C330 530, 620 527, 878 529" stroke="#222420" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M860 518 L881 529 L860 540" stroke="#222420" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Subtle horizontal recall guide lines -->
+        <line x1="102" y1="150" x2="862" y2="150" stroke="#9B9E94" stroke-width="1.4" stroke-dasharray="5 8" stroke-opacity="0.55"/>
+        <line x1="102" y1="446" x2="862" y2="446" stroke="#9B9E94" stroke-width="1.4" stroke-dasharray="5 8" stroke-opacity="0.55"/>
+
+        <!-- Hand-drawn U-shaped recall curve -->
+        <path d="M138 148 C210 156, 258 292, 316 382 C370 462, 588 464, 644 382 C702 292, 750 156, 822 148"
+              stroke="#191B17" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <path d="M140 151 C212 160, 260 296, 318 385 C372 465, 586 467, 642 385 C700 296, 748 160, 820 151"
+              stroke="#191B17" stroke-width="2.2" stroke-opacity="0.45" stroke-linecap="round" fill="none"/>
+
+        <!-- Green peak highlight arcs -->
+        <path d="M138 148 C180 152, 214 188, 240 242" stroke="#2EAD4E" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+        <path d="M720 242 C746 188, 780 152, 822 148" stroke="#2EAD4E" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+
+        <!-- Red blind-spot bottom arc -->
+        <path d="M316 382 C370 462, 588 464, 644 382" stroke="#DC3A3A" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+
+        <!-- Peak & trough anchor dots -->
+        <circle cx="146" cy="149" r="10.5" fill="#27AE4D" stroke="#F6F7F1" stroke-width="3.5"/>
+        <circle cx="814" cy="149" r="10.5" fill="#27AE4D" stroke="#F6F7F1" stroke-width="3.5"/>
+        <circle cx="480" cy="442" r="11" fill="#D93636" stroke="#F6F7F1" stroke-width="3.5"/>
+
+        <!-- Arrow directly from centered Blind Spot box down to red dot -->
+        <path d="M480 300 C480 344, 480 388, 480 420" stroke="#C53030" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M469 406 L480 423 L491 406" stroke="#C53030" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Y-Axis Label -->
+        <text x="40" y="308" transform="rotate(-90 40 308)" text-anchor="middle"
+              font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="25" font-weight="700" fill="#2D302A" letter-spacing="0.04em">
+          {y_label}
+        </text>
+        <text x="80" y="156" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="600" fill="#5E6159">HIGH</text>
+        <text x="80" y="452" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="600" fill="#5E6159">LOW</text>
+
+        <!-- X-Axis Labels -->
+        <text x="165" y="576" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="700" fill="#1D1F1B">{x_left}</text>
+        <text x="330" y="576" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="600" fill="#7C7F76">→</text>
+        <text x="480" y="576" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="700" fill="#B83131">{x_mid}</text>
+        <text x="630" y="576" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="600" fill="#7C7F76">→</text>
+        <text x="790" y="576" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="700" fill="#1D1F1B">{x_right}</text>
+      </svg>
+
+      <!-- Left green peak tag (aligned above left dot x=146) -->
+      <div style="position:absolute; left:108px; top:26px; background:#E7F8EC; border:2px solid #59BF71; color:#1B7A35;
+                  padding:9px 20px; border-radius:999px; font-size:22px; font-weight:700; box-shadow:0 4px 12px rgba(20,21,18,0.06);">
+        ✓ {peak_left}
+      </div>
+
+      <!-- Right green peak tag (aligned above right dot x=814) -->
+      <div style="position:absolute; right:16px; top:26px; background:#E7F8EC; border:2px solid #59BF71; color:#1B7A35;
+                  padding:9px 20px; border-radius:999px; font-size:22px; font-weight:700; box-shadow:0 4px 12px rgba(20,21,18,0.06);">
+        ✓ {peak_right}
+      </div>
+
+      <!-- Red Blind Spot center callout (dead-centered at x=480 inside the red zone!) -->
+      <div style="position:absolute; left:480px; top:166px; transform:translateX(-50%); background:#FFFFFF;
+                  border:2px solid #DF6B6B; border-radius:14px; padding:18px 26px; text-align:center;
+                  box-shadow:0 10px 24px rgba(185, 48, 48, 0.12); width:308px;">
+        <div style="font-size:25px; font-weight:800; color:#B92E2E; letter-spacing:0.01em;">{dip_title}</div>
+        <div style="font-size:21px; font-weight:500; color:#4A4C46; margin-top:4px;">{dip_sub}</div>
+      </div>
+    </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:14px;">
+        {format_rich_text(headline)}
+      </div>
+      {diagram_html}
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_prop_split_cards(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Two rich split comparison cards with colored dot headers, large isolated studio props, and concise copy."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    subhead = str(slide.get("subhead") or "")
+    align = str(slide.get("header_align") or "left")
+    hl_size = int(slide.get("headline_size", 82))
+    left_card = slide.get("left") or {}
+    right_card = slide.get("right") or {}
+
+    def render_split_card(card: dict[str, Any]) -> str:
+        tone = str(card.get("dot") or "green").lower()
+        dot_hex = "#27AE4D" if tone == "green" else "#D93636"
+        border_tint = "#B8DFC2" if tone == "green" else "#E9BCBC"
+        hdr_bg = "#F1F8F3" if tone == "green" else "#FBF2F2"
+        title = html_lib.escape(str(card.get("title") or ""))
+        body_text = format_rich_text(str(card.get("body") or ""))
+        prop_h = int(card.get("prop_height", 315))
+        prop_html = ""
+        if card.get("prop"):
+            prop_html = (
+                f'<div style="flex:1; min-height:{prop_h}px; display:flex; align-items:center; justify-content:center; '
+                f'padding:14px 4px 18px 4px;">'
+                + render_prop_img(card.get("prop"), base_dir, f"max-height:{prop_h}px; max-width:94%;")
+                + "</div>"
+            )
+        return f"""
+        <div class="win-card" style="flex:1; display:flex; flex-direction:column; border-color:{border_tint};">
+          <div class="win-header" style="background:{hdr_bg}; display:flex; align-items:center; gap:12px; padding:18px 24px;">
+            <span style="width:14px; height:14px; border-radius:50%; background:{dot_hex}; flex-shrink:0;"></span>
+            <span style="font-size:20px; font-weight:700; color:#232521; letter-spacing:0.05em;">{title}</span>
+          </div>
+          <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:18px 26px 28px 26px; background:#FFFFFF;">
+            {prop_html}
+            <div style="font-size:25px; font-weight:500; line-height:1.42; color:#1D1F1B; border-top:1.5px solid #ECECE7; padding-top:22px;">
+              {body_text}
+            </div>
+          </div>
+        </div>"""
+
+    subhead_html = ""
+    if subhead:
+        subhead_html = (
+            f'<div style="font-size:25px; font-weight:500; color:#4C4F47; line-height:1.36; '
+            f'margin-top:18px; margin-bottom:32px; max-width:860px;">{format_rich_text(subhead)}</div>'
+        )
+    else:
+        subhead_html = '<div style="height:40px;"></div>'
+
+    body = f"""
+    <div class="slide">
+      <div style="position:relative;">
+        {render_eyebrow(eyebrow, align=align)}
+        <div class="headline" style="font-size:{hl_size}px; text-align:{align}; max-width:720px;">
+          {format_rich_text(headline)}
+        </div>
+        {render_rubber_stamp(slide.get("stamp"), "right:0px; top:76px;")}
+      </div>
+      {subhead_html}
+      <div style="display:flex; gap:30px; flex:1; position:relative; margin-bottom:34px;">
+        {render_split_card(left_card)}
+        {render_split_card(right_card)}
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_pollution_flow(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Left editorial mechanism copy + ink-blot cutout paired with right chat-thread pollution window card."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 82))
+    paragraphs = slide.get("paragraphs") or []
+    thread_header = html_lib.escape(str(slide.get("thread_header") or "ACTIVE CONTEXT WINDOW"))
+    messages = slide.get("messages") or []
+
+    paras_html = "".join(
+        f'<p style="font-size:25px; font-weight:500; line-height:1.42; color:#232520; margin-bottom:18px;">{format_rich_text(str(p))}</p>'
+        for p in paragraphs
+    )
+
+    msgs_html = []
+    for m in messages:
+        role = html_lib.escape(str(m.get("role") or ""))
+        text = format_rich_text(str(m.get("text") or ""))
+        state = str(m.get("state") or "bad").lower()
+        if state == "bad":
+            msgs_html.append(
+                f"""<div style="background:#FDF2F2; border:1.5px solid #E7A8A8; border-radius:12px; padding:14px 18px; margin-bottom:14px;">
+                  <div style="font-size:15px; font-weight:700; color:#B93232; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:4px;">✕ {role}</div>
+                  <div style="font-size:21px; font-weight:500; color:#8A2D2D; text-decoration:line-through; text-decoration-color:#D93636; text-decoration-thickness:2px;">{text}</div>
+                </div>"""
+            )
+        elif state == "user":
+            msgs_html.append(
+                f"""<div style="background:#F3F4EF; border:1.5px solid #D5D6CF; border-radius:12px; padding:14px 18px; margin-bottom:14px;">
+                  <div style="font-size:15px; font-weight:700; color:#52554D; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:4px;">{role}</div>
+                  <div style="font-size:21px; font-weight:600; color:#1B1D19;">{text}</div>
+                </div>"""
+            )
+        else:
+            msgs_html.append(
+                f"""<div style="background:#FFF6F6; border:2px dashed #D93636; border-radius:12px; padding:15px 18px; margin-top:24px; position:relative;">
+                  <div style="font-size:15px; font-weight:800; color:#B93232; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:4px;">{role}</div>
+                  <div style="font-size:22px; font-weight:600; color:#1B1D19;">{text}</div>
+                </div>"""
+            )
+
+    # Sweeps directly from Bad Draft #1 & Bad Draft #2 into Next Reply!
+    magnet_arrow = """
+    <svg width="82" height="310" viewBox="0 0 82 310" fill="none" style="position:absolute; right:-24px; top:56px; z-index:10;">
+      <path d="M16 14 C74 56, 74 218, 22 288" stroke="#D13232" stroke-width="4.4" stroke-linecap="round" fill="none"/>
+      <path d="M16 196 C46 206, 56 244, 26 284" stroke="#D13232" stroke-width="3.2" stroke-opacity="0.78" stroke-linecap="round" fill="none"/>
+      <path d="M32 262 L18 292 L49 286" stroke="#D13232" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:30px;">
+        {format_rich_text(headline)}
+      </div>
+      <div style="display:flex; gap:34px; flex:1; align-items:center; margin-bottom:32px;">
+        <!-- Left column: ink blot cutout + tight prose -->
+        <div style="flex:1.02; display:flex; flex-direction:column; justify-content:center; gap:26px;">
+          <div style="display:flex; justify-content:center; align-items:center;">
+            {render_prop_img(slide.get("prop"), base_dir, "width:365px; max-height:330px;")}
+          </div>
+          <div>{paras_html}</div>
+        </div>
+        <!-- Right column: chat thread card with red magnet feedback loop -->
+        <div style="flex:1.06; position:relative; display:flex; flex-direction:column; justify-content:center;">
+          <div class="win-card" style="overflow:visible;">
+            <div class="win-header" style="border-radius:14px 14px 0 0;">{thread_header}</div>
+            <div class="win-body" style="padding:22px 24px 26px 24px; position:relative;">
+              {"".join(msgs_html)}
+              {magnet_arrow}
+              <div style="font-family:'Patrick Hand','Caveat',cursive; font-size:25px; color:#B93232; text-align:center; margin-top:12px;">
+                ↑ crossed-out drafts pull the next reply off track
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_prompt_card_workflow(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Save-worthy copy-paste prompt UI card + 3 clean green-check execution steps."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 86))
+    card_header = html_lib.escape(str(slide.get("card_header") or "COPY-PASTE BEFORE STARTING A NEW CHAT"))
+    prompt_text = format_rich_text(str(slide.get("prompt_text") or ""))
+    steps = slide.get("steps") or []
+
+    steps_html = "".join(
+        f"""<div style="display:flex; align-items:center; gap:18px; padding:18px 24px; background:#FFFFFF;
+                        border:1.5px solid #D9DAD3; border-radius:14px; box-shadow:0 4px 12px rgba(20,21,18,0.045);">
+          {icon_svg("check", filled=True, size=34)}
+          <span style="font-size:26px; font-weight:600; color:#181916; line-height:1.3;">{format_rich_text(str(st))}</span>
+        </div>"""
+        for st in steps
+    )
+
+    copy_badge = """
+    <span style="margin-left:auto; display:inline-flex; align-items:center; gap:7px; font-size:16px; font-weight:700;
+                 color:#23823B; background:#E7F8EC; border:1.5px solid #7DCA8F; padding:5px 12px; border-radius:8px; letter-spacing:0.04em;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="11" height="11" rx="2" stroke="#23823B" stroke-width="2.2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="#23823B" stroke-width="2.2"/></svg>
+      PROMPT
+    </span>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:40px;">
+        {format_rich_text(headline)}
+      </div>
+      <div class="win-card" style="border:1.5px solid #C8CAC2; margin-bottom:32px;">
+        <div class="win-header" style="display:flex; align-items:center; gap:12px;">
+          <span>{card_header}</span>
+          {copy_badge}
+        </div>
+        <div class="win-body" style="padding:34px 34px; background:#FFFFFF;">
+          <div style="font-family:'DM Mono','IBM Plex Mono',monospace; font-size:25px; line-height:1.56; color:#161714;
+                      background:#F7F8F3; border-left:5px solid #35B848; padding:26px 28px; border-radius:0 12px 12px 0;">
+            {prompt_text}
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:32px;">
+        {steps_html}
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_survival_checklist_cta(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Two-column DON'T (crimson) vs DO (green) paired survival checklist + bottom charcoal CTA pill."""
+    eyebrow = slide.get("eyebrow") or "SURVIVAL GUIDE"
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 82))
+    left_title = html_lib.escape(str(slide.get("left_title") or "DON'T"))
+    right_title = html_lib.escape(str(slide.get("right_title") or "DO"))
+    pairs = slide.get("pairs") or []
+
+    rows_html = []
+    for idx_p, p in enumerate(pairs):
+        dont_txt = format_rich_text(str(p.get("dont") or ""))
+        do_txt = format_rich_text(str(p.get("do") or ""))
+        border_b = "none" if idx_p == len(pairs) - 1 else "1.5px solid #E2E3DC"
+        rows_html.append(
+            f"""<div style="display:flex; align-items:center; gap:18px; padding:26px 0; border-bottom:{border_b};">
+              <div style="flex:1; display:flex; align-items:flex-start; gap:14px; font-size:25px; font-weight:500; color:#332828; line-height:1.32;">
+                <span style="margin-top:2px;">{icon_svg("cross", filled=False, size=30)}</span>
+                <span>{dont_txt}</span>
+              </div>
+              <div style="color:#8C9086; font-size:24px; font-weight:700; flex-shrink:0;">→</div>
+              <div style="flex:1.12; display:flex; align-items:flex-start; gap:14px; font-size:25px; font-weight:600; color:#151814; line-height:1.32;">
+                <span style="margin-top:2px;">{icon_svg("check", filled=True, size=30)}</span>
+                <span>{do_txt}</span>
+              </div>
+            </div>"""
+        )
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:46px;">
+        {format_rich_text(headline)}
+      </div>
+      <div class="win-card" style="padding:28px 34px 12px 34px; margin-bottom:32px;">
+        <div style="display:flex; align-items:center; gap:18px; padding-bottom:20px; border-bottom:2px solid #E3E4DD;">
+          <div style="flex:1;">
+            <span class="hl hl-red" style="font-family:'Playfair','Playfair Display',Georgia,serif; font-variation-settings:'wght' 760,'wdth' 87.5,'opsz' 72; font-weight:760; font-size:35px; text-transform:uppercase; padding:4px 20px 8px 20px;">
+              {left_title}
+            </span>
+          </div>
+          <div style="width:24px; flex-shrink:0;"></div>
+          <div style="flex:1.12;">
+            <span class="hl hl-green" style="font-family:'Playfair','Playfair Display',Georgia,serif; font-variation-settings:'wght' 760,'wdth' 87.5,'opsz' 72; font-weight:760; font-size:35px; text-transform:uppercase; padding:4px 20px 8px 20px;">
+              {right_title}
+            </span>
+          </div>
+        </div>
+        <div>{"".join(rows_html)}</div>
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
 BUILDERS = {
     "cover_vs": build_cover_vs,
     "cover_card": build_cover_card,
     "cover_marker": build_cover_marker,
+    "cover_typo": build_cover_typo,
+    "trap_progression": build_trap_progression,
+    "u_curve_diagram": build_u_curve_diagram,
+    "prop_split_cards": build_prop_split_cards,
+    "pollution_flow": build_pollution_flow,
+    "prompt_card_workflow": build_prompt_card_workflow,
+    "survival_checklist_cta": build_survival_checklist_cta,
     "two_col_cards": build_two_col_cards,
     "anatomy_list": build_anatomy_list,
     "checklist_vs": build_checklist_vs,
