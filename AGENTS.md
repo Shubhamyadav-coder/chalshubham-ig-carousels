@@ -8,6 +8,7 @@ Keep context light: follow the short laws below on every turn, and load the dedi
 
 ## Skill Router (Load On Demand)
 - **Crafting V2 story fables, generating monkey illustrations, or rendering slides:** Use skill **`chalshubham-fable-studio`** (`.agents/skills/chalshubham-fable-studio/`).
+- **Crafting graph-paper marker-highlight editorial explainers (`editorial_grid_v1`):** Use skill **`chalshubham-editorial-grid`** (`.agents/skills/chalshubham-editorial-grid/`) + `scripts/editorial_grid_renderer.py`.
 - **Publishing, approving drafts, checking Meta quota, or managing `queue.json`:** Use skill **`chalshubham-ig-ops`** (`.agents/skills/chalshubham-ig-ops/`).
 - **Cloning this architecture for another brand or client:** Use skill **`instagram-carousel-automation`**.
 

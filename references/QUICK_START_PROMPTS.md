@@ -14,6 +14,12 @@ Just open a new conversation and type one line:
 - **Tweak a specific slide of an already crafted day:**
   > `Use chalshubham-fable-studio to update Slide 4 of Day 5 and re-render`
 
+## Graph-Paper Editorial Explainers (`chalshubham-editorial-grid`)
+- **Craft a brand-new 6-slide explainer in the graph-paper marker-highlight style:**
+  > `Use chalshubham-editorial-grid to create a 6-slide carousel explaining [your topic] and export LinkedIn PDF`
+- **Build a comparison carousel (`X vs Y`) with rubber stamps & checklists:**
+  > `Use chalshubham-editorial-grid to build a 6-slide comparison carousel for [X vs Y]`
+
 ## Queue, Publishing & Ops (`chalshubham-ig-ops`)
 - **Check what is approved, drafted, and published:**
   > `Use chalshubham-ig-ops to check queue status and Meta quota`
