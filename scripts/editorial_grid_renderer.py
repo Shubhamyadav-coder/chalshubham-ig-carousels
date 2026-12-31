@@ -69,6 +69,13 @@ VALID_ARCHETYPES = {
     "pollution_flow",
     "prompt_card_workflow",
     "survival_checklist_cta",
+    "cover_shrink_hook",
+    "size_problem_visual",
+    "number_round_compare",
+    "size_bars_analogy",
+    "teacher_student_flow",
+    "two_tricks_combo",
+    "big_wins_list",
     "two_col_cards",
     "anatomy_list",
     "checklist_vs",
@@ -1634,6 +1641,560 @@ def build_survival_checklist_cta(slide: dict[str, Any], index: int, total: int, 
     return body
 
 
+def build_cover_shrink_hook(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Visual hook cover: Giant AI server room shrinking through 2 tricks into a pocket phone."""
+    eyebrow = slide.get("eyebrow") or "AI EXPLAINED SIMPLY"
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 86))
+    left_label = html_lib.escape(str(slide.get("left_label") or "GIANT AI"))
+    left_size = html_lib.escape(str(slide.get("left_size") or "500 GB"))
+    left_sub = html_lib.escape(str(slide.get("left_sub") or "Whole room of computers"))
+    mid_pill = html_lib.escape(str(slide.get("mid_pill") or "2 TRICKS"))
+    mid_sub = html_lib.escape(str(slide.get("mid_sub") or "100x SMALLER"))
+    right_label = html_lib.escape(str(slide.get("right_label") or "YOUR PHONE"))
+    right_size = html_lib.escape(str(slide.get("right_size") or "4 GB"))
+    right_sub = html_lib.escape(str(slide.get("right_sub") or "Fits in your pocket"))
+    byline = html_lib.escape(str(slide.get("byline") or f"Written by {handle}"))
+
+    server_svg = """
+    <svg width="260" height="226" viewBox="0 0 248 214" fill="none">
+      <rect x="14" y="10" width="220" height="56" rx="10" fill="#1E201D" stroke="#141512" stroke-width="3"/>
+      <circle cx="44" cy="38" r="7" fill="#F04848"/>
+      <circle cx="68" cy="38" r="7" fill="#F2B84B"/>
+      <rect x="96" y="30" width="114" height="16" rx="5" fill="#3B3E38"/>
+
+      <rect x="14" y="79" width="220" height="56" rx="10" fill="#1E201D" stroke="#141512" stroke-width="3"/>
+      <circle cx="44" cy="107" r="7" fill="#F04848"/>
+      <circle cx="68" cy="107" r="7" fill="#F2B84B"/>
+      <rect x="96" y="99" width="114" height="16" rx="5" fill="#3B3E38"/>
+
+      <rect x="14" y="148" width="220" height="56" rx="10" fill="#1E201D" stroke="#141512" stroke-width="3"/>
+      <circle cx="44" cy="176" r="7" fill="#F04848"/>
+      <circle cx="68" cy="176" r="7" fill="#F2B84B"/>
+      <rect x="96" y="168" width="114" height="16" rx="5" fill="#3B3E38"/>
+    </svg>"""
+
+    funnel_svg = """
+    <svg width="160" height="196" viewBox="0 0 160 196" fill="none">
+      <!-- Clean unified shrinking funnel + bold right chevron (zero overlapping strokes) -->
+      <path d="M6 16 L102 64 L102 44 L152 98 L102 152 L102 132 L6 180 Z"
+            fill="#E3F7E8" stroke="#26A246" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M32 98 L120 98" stroke="#1F8D3C" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M104 82 L123 98 L104 114" stroke="#1F8D3C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>"""
+
+    visual_html = f"""
+    <div style="flex:1; display:flex; align-items:center; justify-content:space-between; gap:14px; margin:16px 0 8px 0; position:relative; z-index:4;">
+      <!-- LEFT: Giant AI Room Card -->
+      <div class="win-card" style="width:394px; height:580px; border:2.5px solid #E3A8A8; display:flex; flex-direction:column;">
+        <div class="win-header" style="background:#FBF0F0; display:flex; align-items:center; gap:12px; padding:18px 24px;">
+          <span style="width:16px; height:16px; border-radius:50%; background:#D93636; flex-shrink:0;"></span>
+          <span style="font-size:24px; font-weight:800; color:#9C2424; letter-spacing:0.05em;">{left_label}</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:30px 24px 32px 24px; text-align:center; background:#FFFFFF;">
+          {server_svg}
+          <div style="font-family:'DM Mono','IBM Plex Mono',monospace; font-size:62px; font-weight:700; color:#C52B2B; line-height:1; letter-spacing:-0.03em;">
+            {left_size}
+          </div>
+          <div style="font-size:32px; font-weight:700; color:#181A16; line-height:1.2;">
+            {left_sub}
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER: Tapered Shrink Funnel -->
+      <div style="width:168px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; flex-shrink:0;">
+        <div style="background:#E7F8EC; border:2.5px solid #4FB968; color:#187330; font-size:23px; font-weight:900;
+                    letter-spacing:0.05em; padding:10px 20px; border-radius:999px; white-space:nowrap; box-shadow:0 6px 14px rgba(34,153,66,0.12);">
+          {mid_pill}
+        </div>
+        {funnel_svg}
+        <div style="font-size:25px; font-weight:900; color:#1B7B34; letter-spacing:0.03em; text-align:center; line-height:1.15;">
+          {mid_sub}
+        </div>
+      </div>
+
+      <!-- RIGHT: Sleek Pocket Phone Frame -->
+      <div style="width:318px; height:474px; background:#FFFFFF; border:8px solid #181A17; border-radius:42px;
+                  box-shadow:0 20px 40px rgba(20,21,18,0.16); display:flex; flex-direction:column; align-items:center;
+                  justify-content:space-between; padding:20px 24px 32px 24px; text-align:center; position:relative;">
+        <div style="width:94px; height:14px; border-radius:999px; background:#181A17;"></div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:16px; margin-top:4px;">
+          {icon_svg("check", filled=True, size=70)}
+          <div style="font-size:25px; font-weight:900; color:#1B7B34; letter-spacing:0.05em; text-transform:uppercase;">
+            {right_label}
+          </div>
+          <div style="font-family:'DM Mono','IBM Plex Mono',monospace; font-size:66px; font-weight:700; color:#141512; line-height:1; letter-spacing:-0.03em;">
+            {right_size}
+          </div>
+        </div>
+        <div style="font-size:31px; font-weight:700; color:#181A16; line-height:1.2; padding-top:16px; border-top:2px solid #E5E7E0; width:100%;">
+          {right_sub}
+        </div>
+      </div>
+    </div>"""
+
+    body = f"""
+    <div class="slide" style="padding-top:78px; padding-bottom:96px;">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; line-height:1.05; margin-top:6px;">
+        {format_rich_text(headline)}
+      </div>
+      {visual_html}
+      <div class="byline" style="margin-top:8px; font-size:29px;">{byline}</div>
+      {render_footer(index, total, handle, is_cover=True)}
+    </div>"""
+    return body
+
+
+def build_size_problem_visual(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Zero-cutout size scale comparison bar + 3 giant toddler-clear numbered rules."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 76))
+    big_label = html_lib.escape(str(slide.get("big_label") or "GIANT AI"))
+    big_bar_text = html_lib.escape(str(slide.get("big_bar_text") or "WHOLE ROOM OF COMPUTERS"))
+    small_label = html_lib.escape(str(slide.get("small_label") or "YOUR PHONE"))
+    small_callout = html_lib.escape(str(slide.get("small_callout") or "100x smaller space!"))
+    card_header = html_lib.escape(str(slide.get("card_header") or "WHY IT DOESN'T FIT"))
+    points = slide.get("points") or []
+
+    scale_html = f"""
+    <div class="win-card" style="padding:30px 34px; margin-bottom:32px;">
+      <div style="margin-bottom:26px;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
+          <span style="font-size:27px; font-weight:800; color:#B52C2C; letter-spacing:0.04em; text-transform:uppercase;">{big_label}</span>
+          <span style="font-family:'DM Mono',monospace; font-size:27px; font-weight:700; color:#B52C2C;">500+ GB</span>
+        </div>
+        <div style="width:100%; height:62px; border-radius:10px; background-image:url('{BRUSH_RED_VIVID}'); background-size:100% 100%;
+                    display:flex; align-items:center; padding:0 36px;">
+          <span style="font-size:28px; font-weight:800; color:#FFFFFF; letter-spacing:0.02em; text-shadow:0 1px 4px rgba(0,0,0,0.22);">{big_bar_text}</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
+          <span style="font-size:27px; font-weight:800; color:#1D7F38; letter-spacing:0.04em; text-transform:uppercase;">{small_label}</span>
+          <span style="font-family:'DM Mono',monospace; font-size:27px; font-weight:700; color:#1D7F38;">4 GB</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:18px;">
+          <div style="width:56px; height:56px; border-radius:10px; background-image:url('{BRUSH_GREEN_VIVID}'); background-size:100% 100%; flex-shrink:0;"></div>
+          <svg width="46" height="22" viewBox="0 0 46 22" fill="none" style="flex-shrink:0;">
+            <path d="M44 11 L6 11" stroke="#1D7F38" stroke-width="4" stroke-linecap="round"/>
+            <path d="M16 3 L5 11 L16 19" stroke="#1D7F38" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span style="font-size:32px; font-weight:800; color:#1D7F38;">{small_callout}</span>
+        </div>
+      </div>
+    </div>"""
+
+    rows_html = []
+    for idx_p, pt in enumerate(points, start=1):
+        border_b = "none" if idx_p == len(points) else "1.5px solid #E8E9E2"
+        rows_html.append(
+            f"""<div style="display:flex; align-items:center; gap:22px; padding:28px 0; border-bottom:{border_b};">
+              <span style="width:50px; height:50px; border-radius:50%; background:#161614; color:#F6F7F1;
+                           display:inline-flex; align-items:center; justify-content:center; font-size:27px; font-weight:800; flex-shrink:0;">{idx_p}</span>
+              <span style="font-size:35px; font-weight:700; color:#151714; line-height:1.22;">{format_rich_text(str(pt))}</span>
+            </div>"""
+        )
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:36px;">
+        {format_rich_text(headline)}
+      </div>
+      {scale_html}
+      <div class="win-card" style="margin-bottom:28px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="padding:10px 32px;">{"".join(rows_html)}</div>
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_number_round_compare(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Zero-cutout giant number rounding visual (e.g., 0.38492014 -> 0.38) for Quantization."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 82))
+    top_title = html_lib.escape(str(slide.get("top_title") or "LONG NUMBER · TOO BIG"))
+    keep_digits = html_lib.escape(str(slide.get("keep_digits") or "0.38"))
+    drop_digits = html_lib.escape(str(slide.get("drop_digits") or "492014"))
+    top_desc = format_rich_text(str(slide.get("top_desc") or ""))
+    arrow_label = html_lib.escape(str(slide.get("arrow_label") or "ROUND IT DOWN · 4x SMALLER"))
+    bot_title = html_lib.escape(str(slide.get("bot_title") or "SHORT NUMBER · JUST RIGHT"))
+    bot_badge = html_lib.escape(str(slide.get("bot_badge") or "4x SMALLER"))
+    bot_desc = format_rich_text(str(slide.get("bot_desc") or ""))
+
+    arrow_html = f"""
+    <div style="display:flex; align-items:center; justify-content:center; gap:20px; margin:24px 0;">
+      <svg width="46" height="60" viewBox="0 0 46 60" fill="none">
+        <path d="M23 4 L23 48" stroke="#229942" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M8 34 L23 51 L38 34" stroke="#229942" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div style="background:#E7F8EC; border:2.5px solid #4FB968; color:#187330; font-size:26px; font-weight:900;
+                  letter-spacing:0.045em; padding:13px 28px; border-radius:999px; text-transform:uppercase;">
+        {arrow_label}
+      </div>
+      <svg width="46" height="60" viewBox="0 0 46 60" fill="none">
+        <path d="M23 4 L23 48" stroke="#229942" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M8 34 L23 51 L38 34" stroke="#229942" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:36px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <!-- TOP CARD: Long Heavy Number -->
+      <div class="win-card" style="border:2px solid #E4B2B2;">
+        <div class="win-header" style="background:#FBF0F0; display:flex; align-items:center; gap:14px;">
+          <span style="width:16px; height:16px; border-radius:50%; background:#D93636;"></span>
+          <span style="color:#9E2424;">{top_title}</span>
+        </div>
+        <div class="win-body" style="padding:32px 34px 36px 34px; text-align:center;">
+          <div style="font-family:'DM Mono','IBM Plex Mono',monospace; font-size:76px; font-weight:700; letter-spacing:-0.02em; line-height:1.05; margin-bottom:18px;">
+            <span style="color:#141512;">{keep_digits}</span><span style="color:#D63636; opacity:0.58; text-decoration:line-through; text-decoration-thickness:6px; text-decoration-color:#D92626;">{drop_digits}</span>
+          </div>
+          <div style="font-size:34px; font-weight:700; color:#232521; line-height:1.25;">{top_desc}</div>
+        </div>
+      </div>
+
+      {arrow_html}
+
+      <!-- BOTTOM CARD: Short Rounded Number -->
+      <div class="win-card" style="border:2.5px solid #8CD19B; margin-bottom:30px;">
+        <div class="win-header" style="background:#EAF8EE; display:flex; align-items:center; gap:14px;">
+          <span style="width:16px; height:16px; border-radius:50%; background:#27AE4D;"></span>
+          <span style="color:#187330;">{bot_title}</span>
+          <span class="status-pill pill-green" style="font-size:21px; padding:6px 16px;">{bot_badge}</span>
+        </div>
+        <div class="win-body" style="padding:32px 34px 36px 34px; text-align:center;">
+          <div style="font-family:'DM Mono','IBM Plex Mono',monospace; font-size:86px; font-weight:700; color:#1B7E35; letter-spacing:-0.02em; line-height:1.02; margin-bottom:16px;">
+            {keep_digits}
+          </div>
+          <div style="font-size:34px; font-weight:700; color:#151714; line-height:1.25;">{bot_desc}</div>
+        </div>
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_size_bars_analogy(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Enlarged 4-row horizontal memory-vs-smartness bar chart + giant everyday analogy callout."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 82))
+    card_header = html_lib.escape(str(slide.get("card_header") or "SIZE VS. SMARTNESS"))
+    bars = slide.get("bars") or []
+    analogy_tag = html_lib.escape(str(slide.get("analogy_tag") or "REAL-LIFE TEST"))
+    analogy_text = format_rich_text(str(slide.get("analogy_text") or ""))
+
+    rows_html = []
+    for idx_b, b in enumerate(bars):
+        label = html_lib.escape(str(b.get("label") or ""))
+        pct = max(6, min(100, int(b.get("percent", 50))))
+        verdict = html_lib.escape(str(b.get("verdict") or ""))
+        tone = str(b.get("tone") or "gray").lower()
+        highlight_row = tone == "green"
+        if tone == "green":
+            bar_bg = f"url('{BRUSH_GREEN_VIVID}')"
+            verdict_col = "#17722F"
+            row_bg = "#F1FBF4"
+            ico = icon_svg("check", filled=True, size=36)
+        elif tone == "red":
+            bar_bg = f"url('{BRUSH_RED_VIVID}')"
+            verdict_col = "#B92B2B"
+            row_bg = "#FFF6F6"
+            ico = icon_svg("cross", filled=True, size=36)
+        else:
+            bar_bg = "linear-gradient(90deg, #989B92, #83867E)"
+            verdict_col = "#3C3E38"
+            row_bg = "transparent"
+            ico = ""
+
+        bar_w = max(28, int(round(270 * pct / 100.0)))
+        border_b = "none" if idx_b == len(bars) - 1 else "1.5px solid #EAEBE4"
+        rows_html.append(
+            f"""<div style="display:flex; align-items:center; gap:18px; padding:26px 20px; border-bottom:{border_b};
+                            background:{row_bg}; border-radius:{'12px' if highlight_row else '0'};">
+              <span style="min-width:118px; font-family:'DM Mono',monospace; font-size:30px; font-weight:700; color:#141512; flex-shrink:0;">{label}</span>
+              <div style="width:274px; flex-shrink:0; display:flex; align-items:center;">
+                <div style="width:{bar_w}px; height:40px; border-radius:8px; background-image:{bar_bg}; background-size:100% 100%;"></div>
+              </div>
+              <div style="flex:1; display:flex; align-items:center; gap:10px; font-size:30px; font-weight:800; color:{verdict_col}; line-height:1.18;">
+                {ico}
+                <span>{verdict}</span>
+              </div>
+            </div>"""
+        )
+
+    analogy_html = f"""
+    <div style="background:#FFFFFF; border:2px solid #C8CCC0; border-left:8px solid #2EAD4E; border-radius:16px;
+                padding:28px 32px; box-shadow:0 8px 20px rgba(20,21,18,0.06); margin-bottom:28px;">
+      <div style="display:inline-block; font-size:21px; font-weight:900; letter-spacing:0.06em; text-transform:uppercase;
+                  color:#187330; background:#E7F8EC; border:1.5px solid #75CA8A; padding:6px 15px; border-radius:8px; margin-bottom:14px;">
+        {analogy_tag}
+      </div>
+      <div style="font-size:34px; font-weight:700; color:#141512; line-height:1.28;">
+        {analogy_text}
+      </div>
+    </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:34px;">
+        {format_rich_text(headline)}
+      </div>
+      <div class="win-card" style="margin-bottom:28px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="padding:12px 18px;">{"".join(rows_html)}</div>
+      </div>
+      {analogy_html}
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_teacher_student_flow(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Zero-cutout Teacher -> Student vertical flow with bold geometric icons and giant copy."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 80))
+    top_title = html_lib.escape(str(slide.get("top_title") or "GIANT TEACHER AI"))
+    top_badge = html_lib.escape(str(slide.get("top_badge") or "HUGE & SLOW"))
+    top_main = format_rich_text(str(slide.get("top_main") or ""))
+    top_sub = format_rich_text(str(slide.get("top_sub") or ""))
+    arrow_label = html_lib.escape(str(slide.get("arrow_label") or "SHARES ONLY THE BEST LESSONS"))
+    bot_title = html_lib.escape(str(slide.get("bot_title") or "TINY STUDENT AI"))
+    bot_badge = html_lib.escape(str(slide.get("bot_badge") or "SMALL & FAST"))
+    bot_main = format_rich_text(str(slide.get("bot_main") or ""))
+    bot_sub = format_rich_text(str(slide.get("bot_sub") or ""))
+
+    teacher_icon = """
+    <div style="width:124px; height:124px; border-radius:24px; background:#FBF0F0; border:2.5px solid #E3A0A0;
+                display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+      <svg width="72" height="72" viewBox="0 0 64 64" fill="none">
+        <path d="M32 10 L58 23 L32 36 L6 23 Z" fill="#D93636" fill-opacity="0.18" stroke="#B82929" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M16 29 V44 C16 49 23 53 32 53 C41 53 48 49 48 44 V29" stroke="#B82929" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M56 24 V42" stroke="#B82929" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>"""
+
+    student_icon = """
+    <div style="width:124px; height:124px; border-radius:24px; background:#E9F8ED; border:2.5px solid #75CA8A;
+                display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+      <svg width="72" height="72" viewBox="0 0 64 64" fill="none">
+        <rect x="14" y="10" width="36" height="44" rx="8" fill="#27AE4D" fill-opacity="0.16" stroke="#1C7F37" stroke-width="3.5"/>
+        <path d="M23 23 H41 M23 33 H41 M23 43 H34" stroke="#1C7F37" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="46" cy="46" r="11" fill="#27AE4D"/>
+        <path d="M41.5 46.2 L44.7 49.4 L51 43" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>"""
+
+    arrow_html = f"""
+    <div style="display:flex; align-items:center; justify-content:center; gap:18px; margin:28px 0;">
+      <svg width="46" height="64" viewBox="0 0 46 64" fill="none">
+        <path d="M23 4 L23 52" stroke="#229942" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M8 38 L23 56 L38 38" stroke="#229942" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div style="background:#E7F8EC; border:2.5px solid #4FB968; color:#187330; font-size:26px; font-weight:900;
+                  letter-spacing:0.04em; padding:14px 28px; border-radius:999px; text-transform:uppercase;">
+        {arrow_label}
+      </div>
+      <svg width="46" height="64" viewBox="0 0 46 64" fill="none">
+        <path d="M23 4 L23 52" stroke="#229942" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M8 38 L23 56 L38 38" stroke="#229942" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:38px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <!-- TOP CARD: Giant Teacher AI -->
+      <div class="win-card" style="border:2px solid #E4B2B2;">
+        <div class="win-header" style="background:#FBF0F0; display:flex; align-items:center; gap:14px;">
+          <span style="width:16px; height:16px; border-radius:50%; background:#D93636;"></span>
+          <span style="color:#9E2424;">{top_title}</span>
+          <span class="status-pill pill-red" style="font-size:20px;">{top_badge}</span>
+        </div>
+        <div class="win-body" style="padding:36px 34px; display:flex; align-items:center; gap:28px;">
+          {teacher_icon}
+          <div>
+            <div style="font-size:36px; font-weight:800; color:#141512; line-height:1.2;">{top_main}</div>
+            <div style="font-size:31px; font-weight:600; color:#474A43; margin-top:12px; line-height:1.25;">{top_sub}</div>
+          </div>
+        </div>
+      </div>
+
+      {arrow_html}
+
+      <!-- BOTTOM CARD: Tiny Student AI -->
+      <div class="win-card" style="border:2.5px solid #8CD19B; margin-bottom:32px;">
+        <div class="win-header" style="background:#EAF8EE; display:flex; align-items:center; gap:14px;">
+          <span style="width:16px; height:16px; border-radius:50%; background:#27AE4D;"></span>
+          <span style="color:#187330;">{bot_title}</span>
+          <span class="status-pill pill-green" style="font-size:20px;">{bot_badge}</span>
+        </div>
+        <div class="win-body" style="padding:36px 34px; display:flex; align-items:center; gap:28px;">
+          {student_icon}
+          <div>
+            <div style="font-size:36px; font-weight:800; color:#141512; line-height:1.2;">{bot_main}</div>
+            <div style="font-size:31px; font-weight:600; color:#1D7233; margin-top:12px; line-height:1.25;">{bot_sub}</div>
+          </div>
+        </div>
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_two_tricks_combo(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Zero-cutout clean 2-card side-by-side comparison with crisp vector concept graphics and giant text."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 80))
+    left_card = slide.get("left") or {}
+    right_card = slide.get("right") or {}
+
+    squeeze_svg = """
+    <svg width="286" height="214" viewBox="0 0 240 180" fill="none">
+      <rect x="26" y="16" width="188" height="148" rx="18" stroke="#9EA297" stroke-width="3" stroke-dasharray="8 7" fill="#FFFFFF"/>
+      <rect x="76" y="48" width="88" height="84" rx="14" fill="#27AE4D" fill-opacity="0.18" stroke="#1E8B3D" stroke-width="4.2"/>
+      <text x="120" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="27" font-weight="800" fill="#17722F">4x</text>
+      <path d="M8 90 H62 M48 77 L64 90 L48 103" stroke="#1E8B3D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M232 90 H178 M192 77 L176 90 L192 103" stroke="#1E8B3D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M120 4 V38 M108 26 L120 40 L132 26" stroke="#1E8B3D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M120 176 V142 M108 154 L120 140 L132 154" stroke="#1E8B3D" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>"""
+
+    teach_svg = """
+    <svg width="296" height="214" viewBox="0 0 256 180" fill="none">
+      <circle cx="72" cy="90" r="60" fill="#FCEBEB" stroke="#D13636" stroke-width="4.2"/>
+      <text x="72" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="25" font-weight="800" fill="#B52B2B">GIANT</text>
+      <path d="M136 90 H172" stroke="#229942" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M158 76 L175 90 L158 104" stroke="#229942" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="212" cy="90" r="36" fill="#E7F8EC" stroke="#229942" stroke-width="4.5"/>
+      <text x="212" y="98" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="900" fill="#17722F">MINI</text>
+    </svg>"""
+
+    def render_card(card: dict[str, Any], icon_svg_str: str) -> str:
+        tone = str(card.get("dot") or "green").lower()
+        dot_hex = "#27AE4D" if tone == "green" else "#D93636"
+        border_tint = "#9DD4A8" if tone == "green" else "#E5AEAE"
+        hdr_bg = "#EAF8EE" if tone == "green" else "#FBF0F0"
+        hdr_fg = "#187330" if tone == "green" else "#9E2424"
+        stage_bg = "#F5FAF6" if tone == "green" else "#FDF7F7"
+        badge_bg = "#E7F8EC" if tone == "green" else "#FCEBEB"
+        badge_fg = "#187330" if tone == "green" else "#B52B2B"
+        title = html_lib.escape(str(card.get("title") or ""))
+        badge = html_lib.escape(str(card.get("badge") or ""))
+        main_txt = format_rich_text(str(card.get("main") or ""))
+        sub_txt = format_rich_text(str(card.get("sub") or ""))
+        return f"""
+        <div class="win-card" style="flex:1; display:flex; flex-direction:column; border:2px solid {border_tint};">
+          <div class="win-header" style="background:{hdr_bg}; display:flex; align-items:center; gap:12px; padding:20px 24px;">
+            <span style="width:16px; height:16px; border-radius:50%; background:{dot_hex}; flex-shrink:0;"></span>
+            <span style="font-size:24px; font-weight:800; color:{hdr_fg}; letter-spacing:0.04em;">{title}</span>
+          </div>
+          <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:26px 26px 30px 26px; background:#FFFFFF;">
+            <div style="display:flex; justify-content:center; align-items:center; flex:1; background:{stage_bg};
+                        border-radius:16px; border:1.5px solid #EAECE6; margin-bottom:24px; padding:18px;">
+              {icon_svg_str}
+            </div>
+            <div>
+              <div style="display:inline-block; background:{badge_bg}; color:{badge_fg}; font-size:23px; font-weight:900;
+                          letter-spacing:0.04em; padding:7px 18px; border-radius:10px; text-transform:uppercase; margin-bottom:16px;">
+                {badge}
+              </div>
+              <div style="font-size:33px; font-weight:800; color:#141512; line-height:1.24; margin-bottom:14px;">
+                {main_txt}
+              </div>
+              <div style="font-size:29px; font-weight:600; color:#484B43; line-height:1.28; padding-top:14px; border-top:1.5px solid #E6E7E0;">
+                {sub_txt}
+              </div>
+            </div>
+          </div>
+        </div>"""
+
+    body = f"""
+    <div class="slide">
+      <div style="position:relative;">
+        {render_eyebrow(eyebrow, align='left')}
+        <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:36px;">
+          {format_rich_text(headline)}
+        </div>
+        {render_rubber_stamp(slide.get("stamp"), "right:-6px; top:6px;")}
+      </div>
+      <div style="display:flex; gap:28px; flex:1; margin-bottom:32px;">
+        {render_card(left_card, squeeze_svg)}
+        {render_card(right_card, teach_svg)}
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_big_wins_list(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """High-readability 3-row real-world wins card with giant titles & 1-glance plain explanations."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 82))
+    card_header = html_lib.escape(str(slide.get("card_header") or "3 HUGE WINS FOR YOU"))
+    items = slide.get("items") or []
+
+    rows_html = []
+    for idx_i, it in enumerate(items):
+        title = format_rich_text(str(it.get("title") or ""))
+        sub = format_rich_text(str(it.get("subtitle") or ""))
+        border_b = "none" if idx_i == len(items) - 1 else "1.5px solid #E5E6DF"
+        rows_html.append(
+            f"""<div style="display:flex; align-items:flex-start; gap:24px; padding:42px 0; border-bottom:{border_b};">
+              <div style="margin-top:4px;">{icon_svg("check", filled=True, size=52)}</div>
+              <div style="flex:1;">
+                <div style="font-size:39px; font-weight:800; color:#141512; line-height:1.18;">{title}</div>
+                <div style="font-size:32px; font-weight:600; color:#454840; margin-top:12px; line-height:1.28;">{sub}</div>
+              </div>
+            </div>"""
+        )
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:36px;">
+        {format_rich_text(headline)}
+      </div>
+      <div class="win-card" style="flex:1; display:flex; flex-direction:column; margin-bottom:32px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:8px 36px;">
+          {"".join(rows_html)}
+        </div>
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
 BUILDERS = {
     "cover_vs": build_cover_vs,
     "cover_card": build_cover_card,
@@ -1646,6 +2207,13 @@ BUILDERS = {
     "pollution_flow": build_pollution_flow,
     "prompt_card_workflow": build_prompt_card_workflow,
     "survival_checklist_cta": build_survival_checklist_cta,
+    "cover_shrink_hook": build_cover_shrink_hook,
+    "size_problem_visual": build_size_problem_visual,
+    "number_round_compare": build_number_round_compare,
+    "size_bars_analogy": build_size_bars_analogy,
+    "teacher_student_flow": build_teacher_student_flow,
+    "two_tricks_combo": build_two_tricks_combo,
+    "big_wins_list": build_big_wins_list,
     "two_col_cards": build_two_col_cards,
     "anatomy_list": build_anatomy_list,
     "checklist_vs": build_checklist_vs,

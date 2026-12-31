@@ -1,0 +1,175 @@
+{
+  "id": "how-giant-ai-shrinks-phone",
+  "handle": "@chalshubham",
+  "slides": [
+    {
+      "type": "cover_shrink_hook",
+      "eyebrow": "AI EXPLAINED SIMPLY",
+      "headline": "How a [[rb:giant AI]] shrinks\nto fit on [[gb:your phone.]]",
+      "headline_size": 86,
+      "left_label": "GIANT AI",
+      "left_size": "500 GB",
+      "left_sub": "Whole room of computers",
+      "mid_pill": "2 TRICKS",
+      "mid_sub": "100x SMALLER",
+      "right_label": "YOUR PHONE",
+      "right_size": "4 GB",
+      "right_sub": "Fits in your pocket",
+      "byline": "Written by @chalshubham"
+    },
+    {
+      "type": "size_problem_visual",
+      "eyebrow": "THE SIZE PROBLEM",
+      "headline": "Big AI fills a [[rb:whole room.]]\nYour phone is [[ug:tiny.]]",
+      "headline_size": 76,
+      "big_label": "GIANT AI",
+      "big_bar_text": "WHOLE ROOM OF COMPUTERS",
+      "small_label": "YOUR PHONE",
+      "small_callout": "100x smaller space!",
+      "card_header": "HOW AN AI BRAIN WORKS",
+      "points": [
+        "An AI brain is billions of numbers.",
+        "Long numbers need giant computer rooms.",
+        "2 simple tricks shrink it to pocket size."
+      ],
+      "takeaway": "You don't need a giant room to run smart AI."
+    },
+    {
+      "type": "number_round_compare",
+      "eyebrow": "TRICK 01 · QUANTIZATION",
+      "headline": "Keep [[g:2 digits]] instead\nof [[r:8 digits.]]",
+      "headline_size": 82,
+      "top_title": "LONG NUMBER · TOO BIG",
+      "keep_digits": "0.38",
+      "drop_digits": "492014",
+      "top_desc": "Too long. Eats giant memory.",
+      "arrow_label": "ROUND IT DOWN (QUANTIZATION)",
+      "bot_title": "SHORT NUMBER · JUST RIGHT",
+      "bot_badge": "4x SMALLER",
+      "bot_desc": "Short and light. Almost just as smart.",
+      "takeaway": "Like shrinking a 50MB photo to 3MB.\nSame picture, tiny file."
+    },
+    {
+      "type": "size_bars_analogy",
+      "eyebrow": "WHY IT STILL WORKS",
+      "headline": "AI brains don't need\n[[g:tiny decimals.]]",
+      "headline_size": 82,
+      "card_header": "SIZE VS. SMARTNESS",
+      "bars": [
+        {
+          "label": "16-bit",
+          "percent": 100,
+          "tone": "gray",
+          "verdict": "Full size (Original)"
+        },
+        {
+          "label": "8-bit",
+          "percent": 50,
+          "tone": "gray",
+          "verdict": "Half size · Same IQ"
+        },
+        {
+          "label": "4-bit",
+          "percent": 25,
+          "tone": "green",
+          "verdict": "Best spot · 4x smaller"
+        },
+        {
+          "label": "1-bit",
+          "percent": 8,
+          "tone": "red",
+          "verdict": "Too tiny · Gets confused"
+        }
+      ],
+      "analogy_tag": "THE COFFEE TEST",
+      "analogy_text": "Coffee costs ₹249.8473 vs ₹250. You still make the exact same choice!",
+      "takeaway": "4-bit cuts size by 75%, with nearly the same answers."
+    },
+    {
+      "type": "teacher_student_flow",
+      "eyebrow": "TRICK 02 · DISTILLATION",
+      "headline": "Don't read [[r:10,000 books.]]\nUse the [[g:topper's notes.]]",
+      "headline_size": 80,
+      "top_title": "GIANT TEACHER AI",
+      "top_badge": "HUGE & SLOW",
+      "top_main": "Reads the whole internet.",
+      "top_sub": "Super smart, but way too big for a phone.",
+      "arrow_label": "TEACHES ONLY THE BEST ANSWERS",
+      "bot_title": "TINY STUDENT AI",
+      "bot_badge": "SMALL & FAST",
+      "bot_main": "Learns straight from the teacher.",
+      "bot_sub": "Skips the junk. Stays tiny and fast!",
+      "takeaway": "From scratch = 10,000 books.\nDistillation = topper's notes."
+    },
+    {
+      "type": "two_tricks_combo",
+      "eyebrow": "HOW BOTH TRICKS WORK",
+      "headline": "[[ug:Squeeze the box]] vs.\nbuild a [[ur1:smaller brain.]]",
+      "headline_size": 80,
+      "left": {
+        "title": "1. QUANTIZATION",
+        "dot": "green",
+        "badge": "SQUEEZE IT",
+        "main": "Takes the same AI and rounds its numbers.",
+        "sub": "Fast, cheap, 4x less memory."
+      },
+      "right": {
+        "title": "2. DISTILLATION",
+        "dot": "red",
+        "badge": "TEACH A MINI",
+        "main": "Trains a brand new tiny AI from a giant.",
+        "sub": "Packs more brains in less space."
+      },
+      "takeaway": "Best combo: Teach a tiny AI first,\nthen squeeze it for your phone."
+    },
+    {
+      "type": "big_wins_list",
+      "eyebrow": "WHY THIS MATTERS TO YOU",
+      "headline": "[[g:Small AI]] is leaving\nthe cloud.",
+      "headline_size": 82,
+      "card_header": "3 HUGE WINS FOR YOU",
+      "items": [
+        {
+          "title": "Works Offline & Private",
+          "subtitle": "Runs on your phone. Your files stay private."
+        },
+        {
+          "title": "10x to 50x Cheaper",
+          "subtitle": "Mini AI handles 80% of daily tasks for pennies."
+        },
+        {
+          "title": "Instant Speed",
+          "subtitle": "Less math means almost zero waiting."
+        }
+      ],
+      "takeaway": "You don't need a race car just to buy milk."
+    },
+    {
+      "type": "survival_checklist_cta",
+      "eyebrow": "QUICK CHEAT SHEET",
+      "headline": "[[gb:Save this]] before picking\nyour next AI.",
+      "headline_size": 80,
+      "left_title": "MYTH",
+      "right_title": "REALITY",
+      "pairs": [
+        {
+          "dont": "Small AI is always dumb",
+          "do": "Tiny AI learns from giants"
+        },
+        {
+          "dont": "Rounding breaks answers",
+          "do": "4-bit is 4x smaller & sharp"
+        },
+        {
+          "dont": "AI needs the cloud",
+          "do": "Runs offline on laptops"
+        },
+        {
+          "dont": "Always pick the biggest",
+          "do": "Use tiny AI for 80% of tasks"
+        }
+      ],
+      "takeaway": "Have you tried running AI offline on your laptop?\nComment below."
+    }
+  ]
+}
