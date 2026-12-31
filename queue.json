@@ -2624,6 +2624,111 @@
       "last_error": null
     },
     {
+      "id": "2026-w53-13-why-ai-gets-dumber-long-chats",
+      "batch_id": "2026-w53",
+      "status": "approved",
+      "scheduled_date": "2027-01-07",
+      "scheduled_time_ist": "18:00",
+      "pillar": "Tech & AI Mechanics",
+      "topic": "Why AI models get dumber in long chats: Lost in the Middle attention drop, Context Rot, Context Pollution, and the Clean Handoff reset workflow.",
+      "topic_slug": "why-ai-gets-dumber-long-chats",
+      "hook": "Why your AI gets dumber in long chats.",
+      "hook_hash": "0206ecc7cf84fef440705ab1e65a323c3b86cde534a060713b4ef0ed75a0facc",
+      "mechanism": "LLMs exhibit U-shaped attention recall (Lost in the Middle), suffer signal dilution from long threads (Context Rot), and attend to prior bad drafts in the window (Context Pollution); resetting with a clean handoff summary restores sharpness.",
+      "style_pack": "editorial_grid_v1",
+      "target_slide_count": 8,
+      "caption": "Ever notice how an AI nails your instructions in message 1, and completely forgets them by message 25?\n\nIt's not getting lazy. You're running into three mechanics built into how LLMs process conversations:\n\n1. Lost in the Middle: Models recall the very start and very end of a chat sharply, while rules buried in the middle blur out.\n\n2. Context Rot: Even with massive context windows, piling up tangents and old drafts dilutes attention long before the limit fills.\n\n3. Context Pollution: Every bad draft stays inside the thread, and arguing with it keeps pulling future outputs toward the same mistake.\n\nNext time a thread goes off the rails, stop fighting it. Grab the Clean Handoff Prompt on Slide 7 and open a fresh chat.\n\nHow many messages deep do you go before hitting \"New Chat\"? Drop it below 👇\n\nFollow @chalshubham for plain English AI breakdowns.",
+      "hashtags": [
+        "#AIExplained",
+        "#ContextEngineering",
+        "#PromptEngineering",
+        "#LLM",
+        "#HowAIWorks"
+      ],
+      "caption_hash": "bd4364ee602af3707947c4d4a1be39a33a002314e378704fb4b95f84bcb9029a",
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 257589,
+          "alt_text": "Warm graph-paper editorial cover titled 'AI Mechanics, Decoded: Why your AI gets dumber in long chats.' with a crimson highlight behind dumber, a green underline under long chats, and a large lined prompt-list notepad where items 01-02 (Start: Clear) and 29-30 (End: Clear) are crisp while middle items are heavily blurred under a crimson stamp reading 'Blurred · Can't Recall'."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 207493,
+          "alt_text": "Graph-paper explainer titled 'Great start. Terrible finish.' with a sharpened pencil top-right, a 3-row timeline (MSG 01 Nails every rule, MSG 15 Skips your tone, MSG 30 Repeats old mistakes), a straight green line unraveling into a tangled black scribble, and a crumpled paper ball bottom-left."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 247527,
+          "alt_text": "Graph-paper U-shaped recall diagram titled 'AI doesn't read your chat evenly.' plotting High recall at Start and Latest against a red shaded Blind Spot trough in the Middle where buried rules fade first."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 221196,
+          "alt_text": "Graph-paper split comparison titled 'Bigger memory != sharper thinking.' contrasting Short Context (clean ruled index card, High signal. Every rule stays sharp.) against Context Rot (black binder clip clamping overflowing sticky notes, Old drafts & tangents drown your rules.)."
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 226082,
+          "alt_text": "Graph-paper diagram titled 'Arguing with AI makes it worse.' pairing a blue-black fountain pen ink blot spreading across cotton paper with a chat-thread card showing crossed-out Bad Draft 1 and Bad Draft 2 pulling the Next Reply off track."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 239847,
+          "alt_text": "Graph-paper split comparison titled 'Stop fixing broken threads.' stamped 'RESET > ARGUE' in green ink, contrasting Fighting It (tangled brown twine) against Resetting It (vintage brass scissors)."
+        },
+        {
+          "index": 7,
+          "local_path": "assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 250697,
+          "alt_text": "Graph-paper workflow slide titled 'The Clean Handoff Prompt.' displaying a large copy-paste prompt box and 3 green-check steps: Run in your messy chat, Copy the clean brief, Paste into a fresh chat."
+        },
+        {
+          "index": 8,
+          "local_path": "assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_08.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-13-why-ai-gets-dumber-long-chats/slide_08.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 255353,
+          "alt_text": "Graph-paper closing survival guide titled 'Save this before your next deep chat.' with a large two-column DON'T (crimson) vs DO (green) checklist of 4 concise habits and a bottom charcoal CTA asking how long readers' chats get before starting fresh."
+        }
+      ],
+      "created_at": "2026-12-31T06:48:34.560577+00:00",
+      "approved_at": "2026-12-31T06:48:34.914766+00:00",
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
+    },
+    {
       "id": "2027-w01-01-airline-loyalty-banks",
       "batch_id": "2027-w01",
       "status": "draft",
@@ -3149,5 +3254,5 @@
       "last_error": null
     }
   ],
-  "updated_at": "2026-12-29T22:45:38.297868+00:00"
+  "updated_at": "2026-12-31T06:48:34.564946+00:00"
 }
