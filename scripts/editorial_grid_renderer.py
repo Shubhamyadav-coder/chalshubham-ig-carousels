@@ -82,6 +82,12 @@ VALID_ARCHETYPES = {
     "word_math_map",
     "search_compare_cards",
     "everything_one_map",
+    "cover_hook_cutout",
+    "moe_all_awake",
+    "moe_hospital_split",
+    "moe_router_diagram",
+    "moe_brain_meter",
+    "moe_grid_compare",
     "two_col_cards",
     "anatomy_list",
     "checklist_vs",
@@ -2704,6 +2710,437 @@ def build_everything_one_map(slide: dict[str, Any], index: int, total: int, hand
     return body
 
 
+def build_cover_hook_cutout(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Pure hook-only cover: compact eyebrow + bold headline + ONE large isolated studio cutout on graph paper."""
+    eyebrow = slide.get("eyebrow") or "AI EXPLAINED SIMPLY"
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 82))
+    prop = slide.get("prop")
+    prop_max_h = int(slide.get("prop_max_height", 680))
+    prop_w = int(slide.get("prop_width", 900))
+    byline = html_lib.escape(str(slide.get("byline") or f"Written by {handle}"))
+
+    cutout_html = ""
+    if prop:
+        cutout_html = (
+            f'<div style="flex:1; display:flex; align-items:center; justify-content:center; margin:18px 0 12px 0;">'
+            + render_prop_img(prop, base_dir, f"width:{prop_w}px; max-width:100%; max-height:{prop_max_h}px; z-index:auto;")
+            + "</div>"
+        )
+
+    body = f"""
+    <div class="slide" style="padding-top:78px; padding-bottom:96px;">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; line-height:1.05; margin-top:6px;">
+        {format_rich_text(headline)}
+      </div>
+      {cutout_html}
+      <div class="byline" style="margin-top:6px; font-size:29px;">{byline}</div>
+      {render_footer(index, total, handle, is_cover=True)}
+    </div>"""
+    return body
+
+
+def build_moe_all_awake(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Slide 2 for MoE: Prompt bar + 2x4 grid of ALL 8 specialists forced awake in red."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    query = html_lib.escape(str(slide.get("query") or "What is 2 + 2?"))
+    card_header = html_lib.escape(str(slide.get("card_header") or "ALL 8 EXPERTS FORCED AWAKE"))
+    card_badge = html_lib.escape(str(slide.get("card_badge") or "100% BRAIN ON"))
+    experts = slide.get("experts") or ["Coding", "Poetry", "Math", "History", "Law", "Cooking", "Music", "Science"]
+    callout_text = format_rich_text(str(slide.get("callout_text") or ""))
+
+    query_bar = f"""
+    <div style="background:#FFFFFF; border:2.5px solid #161614; border-radius:16px; padding:18px 28px;
+                display:flex; align-items:center; gap:18px; margin-bottom:24px; box-shadow:0 8px 18px rgba(20,21,18,0.06);">
+      <span style="font-size:21px; font-weight:900; color:#5A5C55; letter-spacing:0.06em; text-transform:uppercase; flex-shrink:0;">YOU ASK:</span>
+      <span style="font-size:33px; font-weight:800; color:#141512;">"{query}"</span>
+    </div>"""
+
+    chips_html = "".join(
+        f"""<div style="background:#FFF3F3; border:2.2px solid #E58C8C; border-radius:14px; padding:18px 14px;
+                        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <span style="width:13px; height:13px; border-radius:50%; background:#E03535; box-shadow:0 0 0 4px rgba(224,53,53,0.18);"></span>
+                <span style="font-size:27px; font-weight:800; color:#141512;">{html_lib.escape(str(exp))}</span>
+              </div>
+              <span style="font-size:17px; font-weight:900; color:#B52B2B; letter-spacing:0.06em; text-transform:uppercase;">AWAKE!</span>
+            </div>"""
+        for exp in experts[:8]
+    )
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:26px;">
+        {format_rich_text(headline)}
+      </div>
+      {query_bar}
+      <div class="win-card" style="border:2px solid #E4B2B2; margin-bottom:24px;">
+        <div class="win-header" style="background:#FBF0F0; display:flex; align-items:center; gap:12px;">
+          <span style="width:15px; height:15px; border-radius:50%; background:#D93636;"></span>
+          <span style="color:#9E2424;">{card_header}</span>
+          <span class="status-pill pill-red" style="font-size:19px;">{card_badge}</span>
+        </div>
+        <div class="win-body" style="padding:24px 26px;">
+          <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:16px;">
+            {chips_html}
+          </div>
+        </div>
+      </div>
+      <div style="background:#FFFFFF; border:2px solid #C8CCC0; border-left:8px solid #D93636; border-radius:16px;
+                  padding:24px 30px; font-size:32px; font-weight:700; color:#141512; line-height:1.28; margin-bottom:26px;">
+        {callout_text}
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_moe_hospital_split(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Hospital triage analogy split: 100 crowded doctors vs 1 front desk routing straight to the dentist."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    left_card = slide.get("left") or {}
+    right_card = slide.get("right") or {}
+
+    crowded_svg = """
+    <svg width="310" height="224" viewBox="0 0 310 224" fill="none">
+      <!-- Center patient circle -->
+      <circle cx="155" cy="112" r="34" fill="#181A17"/>
+      <text x="155" y="120" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">YOU</text>
+      <!-- 8 crowded red doctor circles surrounding patient -->
+      <circle cx="155" cy="28" r="18" fill="#FCEBEB" stroke="#D93636" stroke-width="3.5"/>
+      <circle cx="232" cy="48" r="18" fill="#FCEBEB" stroke="#D93636" stroke-width="3.5"/>
+      <circle cx="268" cy="112" r="18" fill="#FCEBEB" stroke="#D93636" stroke-width="3.5"/>
+      <circle cx="232" cy="176" r="18" fill="#FCEBEB" stroke="#D93636" stroke-width="3.5"/>
+      <circle cx="155" cy="196" r="18" fill="#FCEBEB" stroke="#D93636" stroke-width="3.5"/>
+      <circle cx="78" cy="176" r="18" fill="#FCEBEB" stroke="#D93636" stroke-width="3.5"/>
+      <circle cx="42" cy="112" r="18" fill="#FCEBEB" stroke="#D93636" stroke-width="3.5"/>
+      <circle cx="78" cy="48" r="18" fill="#FCEBEB" stroke="#D93636" stroke-width="3.5"/>
+      <!-- Red crowding arrows -->
+      <line x1="155" y1="48" x2="155" y2="74" stroke="#D93636" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="216" y1="60" x2="184" y2="86" stroke="#D93636" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="248" y1="112" x2="194" y2="112" stroke="#D93636" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="216" y1="164" x2="184" y2="138" stroke="#D93636" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="155" y1="176" x2="155" y2="150" stroke="#D93636" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="94" y1="164" x2="126" y2="138" stroke="#D93636" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="62" y1="112" x2="116" y2="112" stroke="#D93636" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="94" y1="60" x2="126" y2="86" stroke="#D93636" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Red medical crosses inside all 8 doctor circles -->
+      <path d="M155 21 V35 M148 28 H162" stroke="#D93636" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M232 41 V55 M225 48 H239" stroke="#D93636" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M268 105 V119 M261 112 H275" stroke="#D93636" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M232 169 V183 M225 176 H239" stroke="#D93636" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M155 189 V203 M148 196 H162" stroke="#D93636" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M78 169 V183 M71 176 H85" stroke="#D93636" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M42 105 V119 M35 112 H49" stroke="#D93636" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M78 41 V55 M71 48 H85" stroke="#D93636" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>"""
+
+    routed_svg = """
+    <svg width="310" height="224" viewBox="0 0 310 224" fill="none">
+      <!-- Left: YOU -> DESK -->
+      <rect x="12" y="84" width="114" height="56" rx="14" fill="#181A17"/>
+      <text x="69" y="120" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="800" fill="#FFFFFF">DESK</text>
+      <!-- Bold green arrow straight to DENTIST -->
+      <path d="M128 112 H182" stroke="#229942" stroke-width="6" stroke-linecap="round"/>
+      <path d="M168 99 L185 112 L168 125" stroke="#229942" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Top muted sleeping specialist -->
+      <rect x="192" y="16" width="108" height="46" rx="12" fill="#F1F2ED" stroke="#CED0C8" stroke-width="2.2"/>
+      <text x="246" y="46" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#8C9086">EYE (OFF)</text>
+      <!-- Middle bright green active DENTIST -->
+      <rect x="192" y="84" width="108" height="56" rx="14" fill="#E7F8EC" stroke="#27AE4D" stroke-width="3.8"/>
+      <text x="246" y="120" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="900" fill="#15702D">DENTIST</text>
+      <!-- Bottom muted sleeping specialist -->
+      <rect x="192" y="162" width="108" height="46" rx="12" fill="#F1F2ED" stroke="#CED0C8" stroke-width="2.2"/>
+      <text x="246" y="192" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="700" fill="#8C9086">SKIN (OFF)</text>
+    </svg>"""
+
+    def render_side(card: dict[str, Any], svg_str: str) -> str:
+        is_green = str(card.get("dot") or "red").lower() == "green"
+        dot_hex = "#27AE4D" if is_green else "#D93636"
+        border_col = "#9DD4A8" if is_green else "#E5AEAE"
+        hdr_bg = "#EAF8EE" if is_green else "#FBF0F0"
+        hdr_fg = "#187330" if is_green else "#9E2424"
+        stage_bg = "#F5FAF6" if is_green else "#FDF7F7"
+        pill_cls = "pill-green" if is_green else "pill-red"
+        title = html_lib.escape(str(card.get("title") or ""))
+        main = format_rich_text(str(card.get("main") or ""))
+        verdict = html_lib.escape(str(card.get("verdict") or ""))
+        return f"""
+        <div class="win-card" style="flex:1; display:flex; flex-direction:column; border:2px solid {border_col};">
+          <div class="win-header" style="background:{hdr_bg}; display:flex; align-items:center; gap:12px; padding:20px 24px;">
+            <span style="width:16px; height:16px; border-radius:50%; background:{dot_hex}; flex-shrink:0;"></span>
+            <span style="font-size:24px; font-weight:800; color:{hdr_fg}; letter-spacing:0.04em;">{title}</span>
+          </div>
+          <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:26px 26px 30px 26px;">
+            <div style="flex:1; display:flex; align-items:center; justify-content:center; background:{stage_bg};
+                        border:1.5px solid #EAECE6; border-radius:16px; padding:18px; margin-bottom:24px;">
+              {svg_str}
+            </div>
+            <div>
+              <div style="font-size:33px; font-weight:800; color:#141512; line-height:1.25; margin-bottom:20px;">
+                {main}
+              </div>
+              <div class="status-pill {pill_cls}" style="display:block; margin-left:0; text-align:center; font-size:22px; padding:11px 16px;">
+                {verdict}
+              </div>
+            </div>
+          </div>
+        </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:34px;">
+        {format_rich_text(headline)}
+      </div>
+      <div style="display:flex; gap:26px; flex:1; margin-bottom:30px;">
+        {render_side(left_card, crowded_svg)}
+        {render_side(right_card, routed_svg)}
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_moe_router_diagram(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Clean vertical MoE router flow: Prompt -> Tiny Router -> 2 Awake Green Experts + 4 Sleeping Gray Experts."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    card_header = html_lib.escape(str(slide.get("card_header") or "HOW MIXTURE OF EXPERTS ROUTES YOUR MESSAGE"))
+    query = html_lib.escape(str(slide.get("query") or "Fix my Python bug"))
+    router_note = html_lib.escape(str(slide.get("router_note") or "Needs Coding + Logic!"))
+    experts = slide.get("experts") or []
+
+    tiles = []
+    for exp in experts[:6]:
+        name = html_lib.escape(str(exp.get("name") or ""))
+        awake = bool(exp.get("awake", False))
+        if awake:
+            tiles.append(
+                f"""<div style="background:#EAF8EE; border:3px solid #27AE4D; border-radius:16px; padding:20px 16px;
+                                text-align:center; box-shadow:0 8px 18px rgba(39,174,77,0.14);">
+                      <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:8px;">
+                        {icon_svg("check", filled=True, size=30)}
+                        <span style="font-size:30px; font-weight:800; color:#141512;">{name}</span>
+                      </div>
+                      <span style="font-size:19px; font-weight:900; color:#15702D; letter-spacing:0.06em;">AWAKE</span>
+                    </div>"""
+            )
+        else:
+            tiles.append(
+                f"""<div style="background:#F4F5F0; border:2px solid #D8DAD2; border-radius:16px; padding:20px 16px;
+                                text-align:center; opacity:0.78;">
+                      <div style="font-size:29px; font-weight:700; color:#777A72; margin-bottom:8px;">{name}</div>
+                      <span style="font-size:18px; font-weight:800; color:#8B8F86; letter-spacing:0.05em;">ZZZ ASLEEP</span>
+                    </div>"""
+            )
+
+    down_arrow = """
+    <svg width="42" height="44" viewBox="0 0 42 44" fill="none" style="display:block; margin:10px auto;">
+      <path d="M21 4 V35" stroke="#229942" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M10 24 L21 37 L32 24" stroke="#229942" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:28px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="flex:1; display:flex; flex-direction:column; margin-bottom:28px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:24px 30px;">
+          <!-- Step 1: Prompt -->
+          <div style="background:#FAFBF6; border:2.5px solid #181A17; border-radius:14px; padding:16px 26px; text-align:center;">
+            <span style="font-size:21px; font-weight:800; color:#5A5C55; letter-spacing:0.05em; margin-right:12px;">PROMPT:</span>
+            <span style="font-size:32px; font-weight:800; color:#141512;">"{query}"</span>
+          </div>
+
+          {down_arrow}
+
+          <!-- Step 2: Tiny Router -->
+          <div style="background:#161614; border-radius:16px; padding:18px 28px; display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:25px; font-weight:900; color:#65D882; letter-spacing:0.05em; text-transform:uppercase;">ROUTER (FRONT DESK)</span>
+            <span style="font-size:27px; font-weight:700; color:#F6F7F1;">"{router_note}"</span>
+          </div>
+
+          {down_arrow}
+
+          <!-- Step 3: 6 Specialist Boxes (2 Green Awake, 4 Gray Asleep) -->
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;">
+            {"".join(tiles)}
+          </div>
+        </div>
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_moe_brain_meter(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Proportional 100% Stored Brain vs ~10% Active Per Word bar visual + superpower callout."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    card_header = html_lib.escape(str(slide.get("card_header") or "BRAIN STORED VS. BRAIN USED"))
+    total_label = html_lib.escape(str(slide.get("total_label") or "TOTAL KNOWLEDGE STORED"))
+    total_bar_text = html_lib.escape(str(slide.get("total_bar_text") or "GIANT LIBRARY OF EXPERTS"))
+    active_label = html_lib.escape(str(slide.get("active_label") or "AWAKE FOR YOUR MESSAGE"))
+    active_callout = html_lib.escape(str(slide.get("active_callout") or "Only ~10% awake per word!"))
+    callout_tag = html_lib.escape(str(slide.get("callout_tag") or "THE SUPERPOWER"))
+    callout_text = format_rich_text(str(slide.get("callout_text") or ""))
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:34px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="margin-bottom:30px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="padding:32px 34px 36px 34px;">
+          <div style="margin-bottom:34px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
+              <span style="font-size:26px; font-weight:800; color:#3D4039; letter-spacing:0.04em; text-transform:uppercase;">{total_label}</span>
+              <span style="font-family:'DM Mono',monospace; font-size:34px; font-weight:700; color:#141512;">100%</span>
+            </div>
+            <div style="width:100%; height:68px; border-radius:12px; background:linear-gradient(90deg, #4B4E47, #686B63);
+                        display:flex; align-items:center; padding:0 28px;">
+              <span style="font-size:28px; font-weight:800; color:#FFFFFF; letter-spacing:0.02em;">{total_bar_text}</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
+              <span style="font-size:26px; font-weight:800; color:#17722F; letter-spacing:0.04em; text-transform:uppercase;">{active_label}</span>
+              <span style="font-family:'DM Mono',monospace; font-size:34px; font-weight:700; color:#17722F;">~10%</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:20px;">
+              <div style="width:94px; height:68px; border-radius:12px; background-image:url('{BRUSH_GREEN_VIVID}'); background-size:100% 100%; flex-shrink:0;"></div>
+              <svg width="48" height="24" viewBox="0 0 48 24" fill="none" style="flex-shrink:0;">
+                <path d="M44 12 H6" stroke="#1D7F38" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M17 4 L6 12 L17 20" stroke="#1D7F38" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span style="font-size:33px; font-weight:800; color:#17722F;">{active_callout}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF; border:2px solid #C8CCC0; border-left:8px solid #2EAD4E; border-radius:16px;
+                  padding:30px 32px; box-shadow:0 8px 20px rgba(20,21,18,0.06); margin-bottom:30px;">
+        <div style="display:inline-block; font-size:21px; font-weight:900; letter-spacing:0.06em; text-transform:uppercase;
+                    color:#187330; background:#E7F8EC; border:1.5px solid #75CA8A; padding:6px 15px; border-radius:8px; margin-bottom:14px;">
+          {callout_tag}
+        </div>
+        <div style="font-size:35px; font-weight:700; color:#141512; line-height:1.28;">
+          {callout_text}
+        </div>
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_moe_grid_compare(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Side-by-side Dense (all 12 dots red) vs MoE (only 2 of 12 dots green) comparison."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    left_card = slide.get("left") or {}
+    right_card = slide.get("right") or {}
+
+    def dot_grid_svg(active_indices: set[int], active_color: str) -> str:
+        dots = []
+        idx_d = 0
+        for r in range(3):
+            for c in range(4):
+                cx = 46 + c * 62
+                cy = 44 + r * 58
+                if idx_d in active_indices:
+                    dots.append(
+                        f'<circle cx="{cx}" cy="{cy}" r="18" fill="{active_color}" stroke="#FFFFFF" stroke-width="3"/>'
+                    )
+                else:
+                    dots.append(
+                        f'<circle cx="{cx}" cy="{cy}" r="16" fill="#E3E5DD" stroke="#C7CAC0" stroke-width="2.5"/>'
+                    )
+                idx_d += 1
+        return f'<svg width="280" height="204" viewBox="0 0 280 204" fill="none">{"".join(dots)}</svg>'
+
+    dense_svg = dot_grid_svg(set(range(12)), "#DC3838")
+    moe_svg = dot_grid_svg({1, 6}, "#27AE4D")
+
+    def render_card(card: dict[str, Any], svg_str: str) -> str:
+        is_green = str(card.get("dot") or "red").lower() == "green"
+        dot_hex = "#27AE4D" if is_green else "#D93636"
+        border_col = "#9DD4A8" if is_green else "#E5AEAE"
+        hdr_bg = "#EAF8EE" if is_green else "#FBF0F0"
+        hdr_fg = "#187330" if is_green else "#9E2424"
+        stage_bg = "#F5FAF6" if is_green else "#FDF7F7"
+        badge_bg = "#E7F8EC" if is_green else "#FCEBEB"
+        badge_fg = "#187330" if is_green else "#B52B2B"
+        title = html_lib.escape(str(card.get("title") or ""))
+        badge = html_lib.escape(str(card.get("badge") or ""))
+        main = format_rich_text(str(card.get("main") or ""))
+        sub = format_rich_text(str(card.get("sub") or ""))
+        return f"""
+        <div class="win-card" style="flex:1; display:flex; flex-direction:column; border:2px solid {border_col};">
+          <div class="win-header" style="background:{hdr_bg}; display:flex; align-items:center; gap:12px; padding:20px 24px;">
+            <span style="width:16px; height:16px; border-radius:50%; background:{dot_hex}; flex-shrink:0;"></span>
+            <span style="font-size:23px; font-weight:800; color:{hdr_fg}; letter-spacing:0.04em;">{title}</span>
+          </div>
+          <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:26px 26px 30px 26px;">
+            <div style="flex:1; display:flex; align-items:center; justify-content:center; background:{stage_bg};
+                        border:1.5px solid #EAECE6; border-radius:16px; padding:14px; margin-bottom:22px;">
+              {svg_str}
+            </div>
+            <div>
+              <div style="display:inline-block; background:{badge_bg}; color:{badge_fg}; font-size:22px; font-weight:900;
+                          letter-spacing:0.04em; padding:7px 18px; border-radius:10px; text-transform:uppercase; margin-bottom:16px;">
+                {badge}
+              </div>
+              <div style="font-size:32px; font-weight:800; color:#141512; line-height:1.24; margin-bottom:14px;">
+                {main}
+              </div>
+              <div style="font-size:29px; font-weight:600; color:#484B43; line-height:1.28; padding-top:14px; border-top:1.5px solid #E6E7E0;">
+                {sub}
+              </div>
+            </div>
+          </div>
+        </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:34px;">
+        {format_rich_text(headline)}
+      </div>
+      <div style="display:flex; gap:26px; flex:1; margin-bottom:30px;">
+        {render_card(left_card, dense_svg)}
+        {render_card(right_card, moe_svg)}
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
 BUILDERS = {
     "cover_vs": build_cover_vs,
     "cover_card": build_cover_card,
@@ -2729,6 +3166,12 @@ BUILDERS = {
     "word_math_map": build_word_math_map,
     "search_compare_cards": build_search_compare_cards,
     "everything_one_map": build_everything_one_map,
+    "cover_hook_cutout": build_cover_hook_cutout,
+    "moe_all_awake": build_moe_all_awake,
+    "moe_hospital_split": build_moe_hospital_split,
+    "moe_router_diagram": build_moe_router_diagram,
+    "moe_brain_meter": build_moe_brain_meter,
+    "moe_grid_compare": build_moe_grid_compare,
     "two_col_cards": build_two_col_cards,
     "anatomy_list": build_anatomy_list,
     "checklist_vs": build_checklist_vs,

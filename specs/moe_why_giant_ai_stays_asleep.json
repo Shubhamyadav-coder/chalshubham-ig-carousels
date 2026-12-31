@@ -1,0 +1,161 @@
+{
+  "id": "moe-why-giant-ai-stays-asleep",
+  "handle": "@chalshubham",
+  "slides": [
+    {
+      "type": "cover_hook_cutout",
+      "eyebrow": "AI EXPLAINED SIMPLY",
+      "headline": "Giant AI models stay\n[[rb:90% asleep]] when you ask.",
+      "headline_size": 80,
+      "prop": {
+        "path": "assets/story_art/moe-why-giant-ai-stays-asleep/prop_lightbulbs.jpg",
+        "blend": "multiply"
+      },
+      "prop_width": 908,
+      "prop_max_height": 700,
+      "byline": "Written by @chalshubham"
+    },
+    {
+      "type": "moe_all_awake",
+      "eyebrow": "THE OLD WAY · DENSE AI",
+      "headline": "Old AI woke up [[rb:everyone]]\nfor a [[ug:tiny question.]]",
+      "headline_size": 78,
+      "query": "What is 2 + 2?",
+      "card_header": "ALL 8 EXPERTS FORCED AWAKE",
+      "card_badge": "100% BRAIN ON",
+      "experts": [
+        "Coding",
+        "Poetry",
+        "Math",
+        "History",
+        "Law",
+        "Cooking",
+        "Music",
+        "Science"
+      ],
+      "callout_text": "Every single word used 100% of the brain. Slow and super expensive!",
+      "takeaway": "Waking up the whole brain for \"2 + 2\"\nwastes massive power."
+    },
+    {
+      "type": "moe_hospital_split",
+      "eyebrow": "THINK OF A HOSPITAL",
+      "headline": "You don't visit [[r:every doctor]]\nfor a [[g:toothache.]]",
+      "headline_size": 76,
+      "left": {
+        "title": "OLD AI · DENSE",
+        "dot": "red",
+        "main": "100 doctors crowd into your room at once.",
+        "verdict": "SLOW · CHAOTIC · COSTLY"
+      },
+      "right": {
+        "title": "NEW AI · MoE",
+        "dot": "green",
+        "main": "1 front desk sends you straight to the dentist.",
+        "verdict": "FAST · SMART · CHEAP"
+      },
+      "takeaway": "Modern giant AI works just like a smart hospital."
+    },
+    {
+      "type": "moe_router_diagram",
+      "eyebrow": "MIXTURE OF EXPERTS",
+      "headline": "One tiny [[g:router]] wakes up\nonly [[ug:2 experts.]]",
+      "headline_size": 78,
+      "card_header": "HOW YOUR MESSAGE GETS ROUTED",
+      "query": "Fix my Python bug",
+      "router_note": "Needs Coding + Logic!",
+      "experts": [
+        { "name": "Coding", "awake": true },
+        { "name": "Logic", "awake": true },
+        { "name": "Poetry", "awake": false },
+        { "name": "History", "awake": false },
+        { "name": "Music", "awake": false },
+        { "name": "Cooking", "awake": false }
+      ],
+      "takeaway": "Only 2 experts wake up.\nThe other 90% keep sleeping."
+    },
+    {
+      "type": "moe_brain_meter",
+      "eyebrow": "THE MAGIC NUMBERS",
+      "headline": "A [[g:giant brain]] running\nat [[ug:mini-AI cost.]]",
+      "headline_size": 78,
+      "card_header": "BRAIN STORED VS. BRAIN USED",
+      "total_label": "TOTAL KNOWLEDGE STORED",
+      "total_bar_text": "GIANT LIBRARY OF EXPERTS",
+      "active_label": "AWAKE FOR YOUR MESSAGE",
+      "active_callout": "Only ~10% awake per word!",
+      "callout_tag": "THE SUPERPOWER",
+      "callout_text": "Smartness of a giant AI. Speed and electricity bill of a tiny AI!",
+      "takeaway": "Big brain stored. Small brain billed."
+    },
+    {
+      "type": "moe_grid_compare",
+      "eyebrow": "OLD VS. NEW ARCHITECTURE",
+      "headline": "[[ur1:All-hands-on-deck]] vs.\n[[ug:smart specialists.]]",
+      "headline_size": 76,
+      "left": {
+        "title": "1. DENSE AI",
+        "dot": "red",
+        "badge": "100% AWAKE",
+        "main": "Uses every part of the brain on every word.",
+        "sub": "Slower and burns huge power."
+      },
+      "right": {
+        "title": "2. MIXTURE OF EXPERTS",
+        "dot": "green",
+        "badge": "~10% AWAKE",
+        "main": "Wakes up only the right experts each time.",
+        "sub": "Much faster and way cheaper."
+      },
+      "takeaway": "That is how giant frontier models\nreply in milliseconds."
+    },
+    {
+      "type": "big_wins_list",
+      "eyebrow": "WHY THIS MATTERS TO YOU",
+      "headline": "[[g:3 huge wins]] from\nkeeping AI asleep.",
+      "headline_size": 80,
+      "card_header": "WHAT CHANGES FOR YOU",
+      "items": [
+        {
+          "title": "Blazing Fast Replies",
+          "subtitle": "Less brain awake means words appear instantly."
+        },
+        {
+          "title": "Way Cheaper AI",
+          "subtitle": "Using 10% of the brain slashes energy bills."
+        },
+        {
+          "title": "Sharper Specialists",
+          "subtitle": "Coding and math teams stay laser-focused."
+        }
+      ],
+      "takeaway": "Smart routing beats brute force every single time."
+    },
+    {
+      "type": "survival_checklist_cta",
+      "eyebrow": "QUICK CHEAT SHEET",
+      "headline": "[[gb:Save this]] to understand\nmodern giant AI.",
+      "headline_size": 78,
+      "left_title": "MYTH",
+      "right_title": "REALITY",
+      "pairs": [
+        {
+          "dont": "Giant AI uses 100% always",
+          "do": "~90% stays asleep per word"
+        },
+        {
+          "dont": "One brain does everything",
+          "do": "Split into specialist teams"
+        },
+        {
+          "dont": "Bigger always means slower",
+          "do": "MoE stays fast & affordable"
+        },
+        {
+          "dont": "All experts answer together",
+          "do": "A router wakes only 2 to 3"
+        }
+      ],
+      "takeaway": "Did you know 90% of giant AI sleeps while replying?\nComment below."
+    }
+  ]
+}
