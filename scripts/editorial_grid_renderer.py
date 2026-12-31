@@ -76,6 +76,12 @@ VALID_ARCHETYPES = {
     "teacher_student_flow",
     "two_tricks_combo",
     "big_wins_list",
+    "cover_gps_map",
+    "word_to_gps_flow",
+    "meaning_map_2d",
+    "word_math_map",
+    "search_compare_cards",
+    "everything_one_map",
     "two_col_cards",
     "anatomy_list",
     "checklist_vs",
@@ -2195,6 +2201,509 @@ def build_big_wins_list(slide: dict[str, Any], index: int, total: int, handle: s
     return body
 
 
+def build_cover_gps_map(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Visual hook cover: 2D GPS-pin neighborhood map showing Coffee/Chai and King/Queen."""
+    eyebrow = slide.get("eyebrow") or "AI EXPLAINED SIMPLY"
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 82))
+    map_header = html_lib.escape(str(slide.get("map_header") or "THE AI MEANING MAP · GPS FOR WORDS"))
+    map_footer = html_lib.escape(str(slide.get("map_footer") or "Similar meaning = same neighborhood on the map"))
+    byline = html_lib.escape(str(slide.get("byline") or f"Written by {handle}"))
+
+    def pin_svg(x: int, y: int, label: str, coords: str, color: str = "#1F9640") -> str:
+        return f"""
+        <g transform="translate({x}, {y})">
+          <!-- Crisp GPS Map Pin -->
+          <path d="M0 -34 C-11 -34 -19 -26 -19 -15 C-19 -2 0 12 0 12 C0 12 19 -2 19 -15 C19 -26 11 -34 0 -34 Z"
+                fill="{color}" stroke="#FFFFFF" stroke-width="3"/>
+          <circle cx="0" cy="-16" r="6.5" fill="#FFFFFF"/>
+          <!-- Crisp pill label below pin -->
+          <rect x="-66" y="18" width="132" height="54" rx="12" fill="#FFFFFF" stroke="#D1D5CA" stroke-width="2"/>
+          <text x="0" y="43" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="25" font-weight="800" fill="#141512">{html_lib.escape(label)}</text>
+          <text x="0" y="64" text-anchor="middle" font-family="DM Mono, monospace" font-size="18" font-weight="700" fill="#5A5F56">{html_lib.escape(coords)}</text>
+        </g>"""
+
+    map_svg = f"""
+    <svg width="904" height="534" viewBox="0 0 904 534" fill="none" style="display:block; width:100%; height:534px; background:#FAFBF6;">
+      <defs>
+        <pattern id="coverGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(22,24,20,0.065)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="904" height="534" fill="url(#coverGrid)"/>
+
+      <!-- Soft neighborhood ellipses with crisp diagonal separation -->
+      <ellipse cx="228" cy="356" rx="198" ry="136" fill="#E8F8EC" fill-opacity="0.72" stroke="#5BC075" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <ellipse cx="676" cy="180" rx="198" ry="136" fill="#E8F8EC" fill-opacity="0.72" stroke="#5BC075" stroke-width="2.5" stroke-dasharray="8 6"/>
+
+      <!-- Crisp generously padded neighborhood capsules -->
+      <rect x="118" y="200" width="220" height="40" rx="20" fill="#17722F"/>
+      <text x="228" y="227" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" letter-spacing="0.06em">ROYAL ZONE</text>
+
+      <rect x="560" y="24" width="232" height="40" rx="20" fill="#17722F"/>
+      <text x="676" y="51" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF" letter-spacing="0.06em">DRINKS ZONE</text>
+
+      <!-- Clean dashed line showing distance between unrelated clusters -->
+      <line x1="382" y1="290" x2="522" y2="234" stroke="#D13636" stroke-width="3.5" stroke-dasharray="8 7"/>
+      <rect x="380" y="244" width="144" height="38" rx="12" fill="#FCEBEB" stroke="#DF8C8C" stroke-width="2.2"/>
+      <text x="452" y="270" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="800" fill="#B52B2B">FAR APART</text>
+
+      <!-- Royal pins -->
+      {pin_svg(142, 336, "King", "(2, 3)", "#1F9640")}
+      {pin_svg(312, 366, "Queen", "(3, 4)", "#1F9640")}
+
+      <!-- Drinks pins -->
+      {pin_svg(592, 156, "Coffee", "(8, 9)", "#1F9640")}
+      {pin_svg(762, 186, "Chai", "(9, 8)", "#1F9640")}
+    </svg>"""
+
+    body = f"""
+    <div class="slide" style="padding-top:72px; padding-bottom:94px;">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; line-height:1.05; margin-top:4px; margin-bottom:28px;">
+        {format_rich_text(headline)}
+      </div>
+      <div class="win-card" style="border:2px solid #C8CCC1; margin-bottom:16px;">
+        <div class="win-header" style="display:flex; align-items:center; justify-content:space-between;">
+          <span>{map_header}</span>
+          <span style="font-size:19px; font-weight:800; color:#187330; background:#E7F8EC; border:1.5px solid #6ECA84; padding:4px 14px; border-radius:999px;">2D MAP</span>
+        </div>
+        {map_svg}
+        <div style="background:#EAF8EE; border-top:1.5px solid #B5DFBF; padding:20px 28px; display:flex; align-items:center; justify-content:center; gap:14px;">
+          {icon_svg("check", filled=True, size=34)}
+          <span style="font-size:29px; font-weight:800; color:#166B2C;">{map_footer}</span>
+        </div>
+      </div>
+      <div class="byline" style="margin-top:8px; font-size:29px;">{byline}</div>
+      {render_footer(index, total, handle, is_cover=True)}
+    </div>"""
+    return body
+
+
+def build_word_to_gps_flow(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Zero-cutout Word -> Coordinate Numbers (Embedding) visual card + toddler-clear callout."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 80))
+    card_header = html_lib.escape(str(slide.get("card_header") or "WORDS TURN INTO MAP ADDRESSES"))
+    rows = slide.get("rows") or []
+    callout_tag = html_lib.escape(str(slide.get("callout_tag") or "WHAT THIS IS CALLED"))
+    callout_text = format_rich_text(str(slide.get("callout_text") or ""))
+
+    rows_html = []
+    for idx_r, r in enumerate(rows):
+        word = html_lib.escape(str(r.get("word") or ""))
+        coords = html_lib.escape(str(r.get("coords") or ""))
+        badge = html_lib.escape(str(r.get("badge") or ""))
+        tone = str(r.get("tone") or "green").lower()
+        if tone == "green":
+            row_bg, arr_col, pill_cls, word_bg, word_bd = "#F3FBF5", "#229942", "pill-green", "#FFFFFF", "#79CA8C"
+        else:
+            row_bg, arr_col, pill_cls, word_bg, word_bd = "#FFF6F6", "#D13636", "pill-red", "#FFFFFF", "#E49C9C"
+        border_b = "none" if idx_r == len(rows) - 1 else "1.5px solid #E6E7E0"
+        rows_html.append(
+            f"""<div style="display:flex; align-items:center; gap:18px; padding:26px 20px; background:{row_bg};
+                            border-bottom:{border_b};">
+              <div style="min-width:176px; background:{word_bg}; border:2.5px solid {word_bd}; border-radius:14px;
+                          padding:12px 18px; text-align:center; font-size:33px; font-weight:800; color:#141512; flex-shrink:0;">
+                "{word}"
+              </div>
+              <svg width="54" height="24" viewBox="0 0 54 24" fill="none" style="flex-shrink:0;">
+                <path d="M4 12 H46" stroke="{arr_col}" stroke-width="5" stroke-linecap="round"/>
+                <path d="M35 3 L48 12 L35 21" stroke="{arr_col}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div style="font-family:'DM Mono','IBM Plex Mono',monospace; font-size:32px; font-weight:700; color:#141512; letter-spacing:-0.02em; white-space:nowrap;">
+                {coords}
+              </div>
+              <span class="status-pill {pill_cls}" style="font-size:21px; padding:7px 16px;">{badge}</span>
+            </div>"""
+        )
+
+    callout_html = f"""
+    <div style="background:#FFFFFF; border:2px solid #C8CCC0; border-left:8px solid #2EAD4E; border-radius:16px;
+                padding:28px 32px; box-shadow:0 8px 20px rgba(20,21,18,0.06); margin-bottom:28px;">
+      <div style="display:inline-block; font-size:21px; font-weight:900; letter-spacing:0.06em; text-transform:uppercase;
+                  color:#187330; background:#E7F8EC; border:1.5px solid #75CA8A; padding:6px 15px; border-radius:8px; margin-bottom:14px;">
+        {callout_tag}
+      </div>
+      <div style="font-size:34px; font-weight:700; color:#141512; line-height:1.28;">
+        {callout_text}
+      </div>
+    </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:34px;">
+        {format_rich_text(headline)}
+      </div>
+      <div class="win-card" style="margin-bottom:28px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="padding:0;">{"".join(rows_html)}</div>
+      </div>
+      {callout_html}
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_meaning_map_2d(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Hero 2D graph-paper scatter plot of word neighborhoods (Doctor/Hospital vs Coffee/Chai vs Scooter/Car)."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 80))
+    card_header = html_lib.escape(str(slide.get("card_header") or "2D MEANING MAP · DISTANCE = MEANING"))
+
+    def dot_node(x: int, y: int, label: str, dx: int = 0, dy: int = 38, color: str = "#1F9640") -> str:
+        return f"""
+        <circle cx="{x}" cy="{y}" r="11" fill="{color}" stroke="#FFFFFF" stroke-width="3.5"/>
+        <text x="{x + dx}" y="{y + dy}" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="27" font-weight="800" fill="#141512">{html_lib.escape(label)}</text>"""
+
+    map_svg = f"""
+    <svg width="904" height="584" viewBox="0 0 904 584" fill="none" style="display:block; width:100%; height:584px; background:#FAFBF6;">
+      <defs>
+        <pattern id="mapGrid2d" width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(22,24,20,0.065)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="904" height="584" fill="url(#mapGrid2d)"/>
+
+      <!-- Subtle X / Y axes -->
+      <path d="M46 544 V34" stroke="#9EA297" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M37 48 L46 31 L55 48" stroke="#9EA297" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M46 544 H868" stroke="#9EA297" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M854 535 L871 544 L854 553" stroke="#9EA297" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Cluster 1: HEALTH (Top-Left) -->
+      <ellipse cx="256" cy="202" rx="194" ry="144" fill="#E8F8EC" fill-opacity="0.72" stroke="#4FB968" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <rect x="180" y="68" width="152" height="38" rx="19" fill="#17722F"/>
+      <text x="256" y="94" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="800" fill="#FFFFFF" letter-spacing="0.06em">HEALTH</text>
+
+      <!-- Cluster 2: FOOD & DRINK (Top-Right) -->
+      <ellipse cx="704" cy="176" rx="164" ry="128" fill="#E8F8EC" fill-opacity="0.72" stroke="#4FB968" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <rect x="606" y="58" width="196" height="38" rx="19" fill="#17722F"/>
+      <text x="704" y="84" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="800" fill="#FFFFFF" letter-spacing="0.06em">FOOD &amp; DRINK</text>
+
+      <!-- Cluster 3: VEHICLES (Bottom-Right, generous separation from badge) -->
+      <ellipse cx="688" cy="448" rx="172" ry="86" fill="#FCEBEB" fill-opacity="0.75" stroke="#DF8A8A" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <rect x="612" y="370" width="152" height="38" rx="19" fill="#B52B2B"/>
+      <text x="688" y="396" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="800" fill="#FFFFFF" letter-spacing="0.06em">VEHICLES</text>
+
+      <!-- Short green link: Doctor <-> Hospital -->
+      <line x1="176" y1="168" x2="334" y2="206" stroke="#1E963F" stroke-width="5" stroke-linecap="round"/>
+
+      <!-- Long red dashed distance line: Hospital <-> Car -->
+      <line x1="334" y1="206" x2="612" y2="452" stroke="#D13636" stroke-width="4" stroke-dasharray="10 8"/>
+
+      <!-- Dots & labels (Nurse cleanly left so green pointer never crosses text!) -->
+      {dot_node(176, 168, "Doctor", 0, -22, "#1E963F")}
+      {dot_node(334, 206, "Hospital", 0, -22, "#1E963F")}
+      {dot_node(148, 258, "Nurse", 0, 36, "#1E963F")}
+
+      {dot_node(632, 164, "Coffee", 0, -22, "#1E963F")}
+      {dot_node(774, 174, "Chai", 0, -22, "#1E963F")}
+      {dot_node(704, 236, "Cafe", 0, 36, "#1E963F")}
+
+      {dot_node(612, 452, "Car", 0, 38, "#D13636")}
+      {dot_node(754, 456, "Scooter", 0, 38, "#D13636")}
+
+      <!-- Crisp green badge: CLOSE = RELATED with clean uncrossed pointer arrow -->
+      <path d="M256 414 C258 342, 258 264, 256 204" stroke="#1E963F" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+      <path d="M245 220 L256 200 L267 220" stroke="#1E963F" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="82" y="414" width="310" height="56" rx="14" fill="#FFFFFF" stroke="#4FB968" stroke-width="3"/>
+      <text x="237" y="450" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="900" fill="#17722F">✓ CLOSE = RELATED</text>
+
+      <!-- Crisp red badge centered on long dashed line with zero overlap -->
+      <rect x="306" y="294" width="286" height="56" rx="14" fill="#FFFFFF" stroke="#D94545" stroke-width="3"/>
+      <text x="449" y="330" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="900" fill="#B52B2B">✕ FAR = UNRELATED</text>
+    </svg>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:28px;">
+        {format_rich_text(headline)}
+      </div>
+      <div class="win-card" style="margin-bottom:28px;">
+        <div class="win-header">{card_header}</div>
+        {map_svg}
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_word_math_map(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Visual King - Man + Woman = Queen equation paired with parallel 2D vector jump diagram."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 80))
+    eq_header = html_lib.escape(str(slide.get("eq_header") or "FAMOUS MEANING EQUATION"))
+    map_header = html_lib.escape(str(slide.get("map_header") or "HOW IT LOOKS ON THE MAP"))
+    map_note = format_rich_text(str(slide.get("map_note") or "Same arrow. Same step. AI lands straight on Queen!"))
+
+    eq_html = f"""
+    <div class="win-card" style="margin-bottom:28px;">
+      <div class="win-header">{eq_header}</div>
+      <div class="win-body" style="padding:30px 24px; display:flex; align-items:center; justify-content:center; gap:14px;">
+        <span style="background:#F4F5F0; border:2.5px solid #C8CAC1; border-radius:14px; padding:12px 22px; font-size:35px; font-weight:800; color:#141512;">King</span>
+        <span style="font-size:40px; font-weight:900; color:#C52B2B;">−</span>
+        <span style="background:#FBF0F0; border:2.5px solid #E3A0A0; border-radius:14px; padding:12px 22px; font-size:35px; font-weight:800; color:#9E2424;">Man</span>
+        <span style="font-size:40px; font-weight:900; color:#1E963F;">+</span>
+        <span style="background:#F4F5F0; border:2.5px solid #C8CAC1; border-radius:14px; padding:12px 22px; font-size:35px; font-weight:800; color:#141512;">Woman</span>
+        <span style="font-size:40px; font-weight:900; color:#141512;">=</span>
+        <span style="background:#E7F8EC; border:3px solid #27AE4D; border-radius:14px; padding:12px 24px; font-size:37px; font-weight:900; color:#15702D; box-shadow:0 6px 16px rgba(39,174,77,0.18);">Queen</span>
+      </div>
+    </div>"""
+
+    jump_svg = """
+    <svg width="840" height="292" viewBox="0 0 840 292" fill="none" style="display:block; margin:0 auto;">
+      <!-- Subtle coordinate grid -->
+      <defs>
+        <pattern id="jumpGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(22,24,20,0.055)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="840" height="292" rx="14" fill="#FAFBF6"/>
+      <rect width="840" height="292" rx="14" fill="url(#jumpGrid)"/>
+
+      <!-- Left vertical arrow: Man -> King -->
+      <line x1="210" y1="224" x2="210" y2="86" stroke="#229942" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M194 104 L210 80 L226 104" stroke="#229942" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="34" y="132" width="154" height="40" rx="10" fill="#E7F8EC" stroke="#6ECA84" stroke-width="2"/>
+      <text x="111" y="159" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="800" fill="#17722F">+ ROYALTY</text>
+
+      <!-- Right parallel vertical arrow: Woman -> Queen -->
+      <line x1="608" y1="224" x2="608" y2="86" stroke="#229942" stroke-width="6.5" stroke-linecap="round"/>
+      <path d="M592 104 L608 80 L624 104" stroke="#229942" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="632" y="132" width="174" height="40" rx="10" fill="#E7F8EC" stroke="#6ECA84" stroke-width="2"/>
+      <text x="719" y="159" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="800" fill="#17722F">SAME STEP!</text>
+
+      <!-- Bottom dashed horizontal shift: Man -> Woman -->
+      <line x1="234" y1="234" x2="584" y2="234" stroke="#6E7268" stroke-width="3.5" stroke-dasharray="9 8"/>
+      <path d="M570 223 L588 234 L570 245" stroke="#6E7268" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="314" y="214" width="190" height="38" rx="10" fill="#FFFFFF" stroke="#C9CCC2" stroke-width="2"/>
+      <text x="409" y="240" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#464942">GENDER SHIFT →</text>
+
+      <!-- Points & Giant Labels -->
+      <circle cx="210" cy="234" r="12" fill="#1E201C" stroke="#FFFFFF" stroke-width="3.5"/>
+      <text x="210" y="278" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="800" fill="#141512">Man</text>
+
+      <circle cx="210" cy="64" r="12" fill="#1E201C" stroke="#FFFFFF" stroke-width="3.5"/>
+      <text x="210" y="40" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="31" font-weight="800" fill="#141512">King</text>
+
+      <circle cx="608" cy="234" r="12" fill="#1E201C" stroke="#FFFFFF" stroke-width="3.5"/>
+      <text x="608" y="278" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="800" fill="#141512">Woman</text>
+
+      <circle cx="608" cy="64" r="15" fill="#27AE4D" stroke="#FFFFFF" stroke-width="4"/>
+      <text x="608" y="38" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="33" font-weight="900" fill="#15702D">Queen ✓</text>
+    </svg>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:30px;">
+        {format_rich_text(headline)}
+      </div>
+      {eq_html}
+      <div class="win-card" style="margin-bottom:28px;">
+        <div class="win-header">{map_header}</div>
+        <div class="win-body" style="padding:22px 28px 26px 28px;">
+          {jump_svg}
+          <div style="text-align:center; font-size:31px; font-weight:700; color:#181A16; margin-top:20px; line-height:1.25;">
+            {map_note}
+          </div>
+        </div>
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_search_compare_cards(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Zero-cutout query bar + side-by-side Keyword Search (fail) vs AI Map Search (match)."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    query_text = html_lib.escape(str(slide.get("query") or "How to fix a slow phone"))
+    left_card = slide.get("left") or {}
+    right_card = slide.get("right") or {}
+
+    query_bar = f"""
+    <div style="background:#FFFFFF; border:2.5px solid #161614; border-radius:16px; padding:20px 28px;
+                display:flex; align-items:center; gap:18px; margin-bottom:28px; box-shadow:0 8px 20px rgba(20,21,18,0.07);">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+        <circle cx="11" cy="11" r="7.5" stroke="#161614" stroke-width="2.6"/>
+        <path d="M16.8 16.8 L21.5 21.5" stroke="#161614" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <span style="font-size:22px; font-weight:800; color:#5A5C55; letter-spacing:0.05em; text-transform:uppercase; flex-shrink:0;">YOU SEARCH:</span>
+      <span style="font-size:32px; font-weight:800; color:#141512;">"{query_text}"</span>
+    </div>"""
+
+    def render_side(card: dict[str, Any]) -> str:
+        tone = str(card.get("dot") or "red").lower()
+        is_green = tone == "green"
+        dot_hex = "#27AE4D" if is_green else "#D93636"
+        border_col = "#9DD4A8" if is_green else "#E5AEAE"
+        hdr_bg = "#EAF8EE" if is_green else "#FBF0F0"
+        hdr_fg = "#187330" if is_green else "#9E2424"
+        box_bg = "#F2FBF4" if is_green else "#FDF3F3"
+        box_bd = "#79CA8C" if is_green else "#E5A0A0"
+        pill_cls = "pill-green" if is_green else "pill-red"
+        ico = icon_svg("check" if is_green else "cross", filled=True, size=40)
+        title = html_lib.escape(str(card.get("title") or ""))
+        step = format_rich_text(str(card.get("step") or ""))
+        doc_title = html_lib.escape(str(card.get("doc_title") or ""))
+        badge = html_lib.escape(str(card.get("badge") or ""))
+        verdict = format_rich_text(str(card.get("verdict") or ""))
+        return f"""
+        <div class="win-card" style="flex:1; display:flex; flex-direction:column; border:2px solid {border_col};">
+          <div class="win-header" style="background:{hdr_bg}; display:flex; align-items:center; gap:12px; padding:20px 24px;">
+            <span style="width:16px; height:16px; border-radius:50%; background:{dot_hex}; flex-shrink:0;"></span>
+            <span style="font-size:23px; font-weight:800; color:{hdr_fg}; letter-spacing:0.04em;">{title}</span>
+          </div>
+          <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:26px 26px 30px 26px;">
+            <div style="font-size:30px; font-weight:600; color:#3C3E38; line-height:1.28;">
+              {step}
+            </div>
+            <div style="background:{box_bg}; border:2px solid {box_bd}; border-radius:16px; padding:24px 22px; margin:20px 0;">
+              <div style="font-size:19px; font-weight:800; color:#5A5D55; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:10px;">
+                PAGE TITLE:
+              </div>
+              <div style="font-size:30px; font-weight:800; color:#141512; line-height:1.22; margin-bottom:18px;">
+                "{doc_title}"
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                {ico}
+                <span class="status-pill {pill_cls}" style="margin-left:0; font-size:21px; padding:7px 16px;">{badge}</span>
+              </div>
+            </div>
+            <div style="font-size:32px; font-weight:800; color:#141512; line-height:1.24; padding-top:16px; border-top:1.5px solid #E6E7E0;">
+              {verdict}
+            </div>
+          </div>
+        </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:28px;">
+        {format_rich_text(headline)}
+      </div>
+      {query_bar}
+      <div style="display:flex; gap:26px; flex:1; margin-bottom:28px;">
+        {render_side(left_card)}
+        {render_side(right_card)}
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_everything_one_map(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Zero-cutout multimodal convergence graphic: Text + Photo + Audio landing on ONE GPS spot."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    card_header = html_lib.escape(str(slide.get("card_header") or "ONE SHARED NEIGHBORHOOD"))
+    text_sample = html_lib.escape(str(slide.get("text_sample") or "\"beach sunset\""))
+    photo_sample = html_lib.escape(str(slide.get("photo_sample") or "Your sunset pic"))
+    audio_sample = html_lib.escape(str(slide.get("audio_sample") or "Chill ocean song"))
+    target_coords = html_lib.escape(str(slide.get("target_coords") or "( 0.8 , 0.9 )"))
+    target_caption = html_lib.escape(str(slide.get("target_caption") or "All 3 land on the exact same spot!"))
+    callout_text = format_rich_text(str(slide.get("callout_text") or ""))
+
+    text_ico = """
+    <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+      <rect x="6" y="6" width="36" height="36" rx="9" fill="#E8F8EC" stroke="#1E8B3D" stroke-width="3"/>
+      <path d="M14 18 H34 M14 25 H34 M14 32 H26" stroke="#1E8B3D" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>"""
+
+    photo_ico = """
+    <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+      <rect x="6" y="8" width="36" height="32" rx="9" fill="#E8F8EC" stroke="#1E8B3D" stroke-width="3"/>
+      <circle cx="17" cy="18" r="4" fill="#27AE4D"/>
+      <path d="M10 34 L21 23 L29 31 L34 26 L40 34" stroke="#1E8B3D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>"""
+
+    audio_ico = """
+    <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+      <rect x="6" y="6" width="36" height="36" rx="9" fill="#E8F8EC" stroke="#1E8B3D" stroke-width="3"/>
+      <path d="M15 28 V20 M21 33 V15 M27 30 V18 M33 26 V22" stroke="#1E8B3D" stroke-width="3.6" stroke-linecap="round"/>
+    </svg>"""
+
+    converge_svg = """
+    <svg width="96" height="340" viewBox="0 0 96 340" fill="none" style="flex-shrink:0;">
+      <path d="M4 54 C44 54, 48 164, 84 170" stroke="#229942" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M4 170 H84" stroke="#229942" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M4 286 C44 286, 48 176, 84 170" stroke="#229942" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M68 156 L87 170 L68 184" stroke="#229942" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>"""
+
+    pin_big = """
+    <svg width="72" height="72" viewBox="0 0 64 64" fill="none">
+      <path d="M32 6 C20 6 11 15 11 27 C11 41 32 58 32 58 C32 58 53 41 53 27 C53 15 44 6 32 6 Z"
+            fill="#27AE4D" stroke="#FFFFFF" stroke-width="3"/>
+      <circle cx="32" cy="26" r="8" fill="#FFFFFF"/>
+    </svg>"""
+
+    def input_tile(ico: str, tag: str, sample: str) -> str:
+        return f"""
+        <div style="background:#FAFBF6; border:2px solid #D4D7CD; border-radius:16px; padding:18px 22px;
+                    display:flex; align-items:center; gap:18px;">
+          {ico}
+          <div>
+            <div style="font-size:19px; font-weight:900; color:#187330; letter-spacing:0.06em;">{tag}</div>
+            <div style="font-size:30px; font-weight:800; color:#141512; line-height:1.18;">{sample}</div>
+          </div>
+        </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:30px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="margin-bottom:26px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="padding:28px 30px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="width:414px; display:flex; flex-direction:column; gap:18px;">
+            {input_tile(text_ico, "TEXT", text_sample)}
+            {input_tile(photo_ico, "PHOTO", photo_sample)}
+            {input_tile(audio_ico, "SONG", audio_sample)}
+          </div>
+          {converge_svg}
+          <div style="width:316px; background:#EAF8EE; border:3px solid #4FB968; border-radius:22px; padding:28px 22px;
+                      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:14px;">
+            {pin_big}
+            <div style="font-size:21px; font-weight:900; color:#17722F; letter-spacing:0.05em;">SAME GPS SPOT</div>
+            <div style="font-family:'DM Mono','IBM Plex Mono',monospace; font-size:34px; font-weight:700; color:#141512;">
+              {target_coords}
+            </div>
+            <div style="font-size:27px; font-weight:700; color:#1A201B; line-height:1.22;">
+              {target_caption}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF; border:2px solid #C8CCC0; border-left:8px solid #2EAD4E; border-radius:16px;
+                  padding:24px 30px; font-size:32px; font-weight:700; color:#141512; line-height:1.28; margin-bottom:26px;
+                  box-shadow:0 8px 20px rgba(20,21,18,0.05);">
+        {callout_text}
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
 BUILDERS = {
     "cover_vs": build_cover_vs,
     "cover_card": build_cover_card,
@@ -2214,6 +2723,12 @@ BUILDERS = {
     "teacher_student_flow": build_teacher_student_flow,
     "two_tricks_combo": build_two_tricks_combo,
     "big_wins_list": build_big_wins_list,
+    "cover_gps_map": build_cover_gps_map,
+    "word_to_gps_flow": build_word_to_gps_flow,
+    "meaning_map_2d": build_meaning_map_2d,
+    "word_math_map": build_word_math_map,
+    "search_compare_cards": build_search_compare_cards,
+    "everything_one_map": build_everything_one_map,
     "two_col_cards": build_two_col_cards,
     "anatomy_list": build_anatomy_list,
     "checklist_vs": build_checklist_vs,

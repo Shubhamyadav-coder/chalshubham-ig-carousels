@@ -1,0 +1,150 @@
+{
+  "id": "how-ai-understands-meaning-embeddings",
+  "handle": "@chalshubham",
+  "slides": [
+    {
+      "type": "cover_gps_map",
+      "eyebrow": "AI EXPLAINED SIMPLY",
+      "headline": "AI doesn't know [[rb:meaning.]]\nIt only knows [[gb:GPS pins.]]",
+      "headline_size": 82,
+      "map_header": "THE AI MEANING MAP · GPS FOR WORDS",
+      "map_footer": "Similar meaning = same neighborhood on the map",
+      "byline": "Written by @chalshubham"
+    },
+    {
+      "type": "word_to_gps_flow",
+      "eyebrow": "THE SECRET TRICK",
+      "headline": "AI turns every word\ninto a [[g:map address.]]",
+      "headline_size": 80,
+      "card_header": "WORD → COORDINATES (EMBEDDING)",
+      "rows": [
+        {
+          "word": "Dog",
+          "coords": "[ 0.9 , 0.8 , 0.2 ]",
+          "badge": "PET",
+          "tone": "green"
+        },
+        {
+          "word": "Puppy",
+          "coords": "[ 0.9 , 0.7 , 0.2 ]",
+          "badge": "NEARBY!",
+          "tone": "green"
+        },
+        {
+          "word": "Car",
+          "coords": "[ 0.1 , 0.2 , 0.9 ]",
+          "badge": "FAR AWAY",
+          "tone": "red"
+        }
+      ],
+      "callout_tag": "PLAIN ENGLISH",
+      "callout_text": "These number addresses are called Embeddings. Similar words get almost the same numbers!",
+      "takeaway": "To AI, knowing a word just means\nknowing its address on the map."
+    },
+    {
+      "type": "meaning_map_2d",
+      "eyebrow": "HOW THE MAP WORKS",
+      "headline": "Similar words live in\nthe [[g:same neighborhood.]]",
+      "headline_size": 78,
+      "card_header": "2D MEANING MAP · DISTANCE = MEANING",
+      "takeaway": "AI measures meaning by measuring\ndistance on this map."
+    },
+    {
+      "type": "word_math_map",
+      "eyebrow": "THE MIND-BLOWING PART",
+      "headline": "AI can do [[g:math]] with\npure [[ug:meaning.]]",
+      "headline_size": 80,
+      "eq_header": "FAMOUS MEANING EQUATION",
+      "map_header": "HOW IT LOOKS ON THE MAP",
+      "map_note": "Same direction. Same step. AI walks straight to Queen!",
+      "takeaway": "Directions on the map capture\nreal-world relationships."
+    },
+    {
+      "type": "search_compare_cards",
+      "eyebrow": "WHY THIS BEATS OLD SEARCH",
+      "headline": "Find answers with\n[[g:zero matching words.]]",
+      "headline_size": 78,
+      "query": "How to fix a slow phone",
+      "left": {
+        "title": "OLD KEYWORD SEARCH",
+        "dot": "red",
+        "step": "Hunts for the exact letters \"slow phone\".",
+        "doc_title": "Clear your RAM cache",
+        "badge": "NO MATCH",
+        "verdict": "Fails if you use different words."
+      },
+      "right": {
+        "title": "AI MAP SEARCH",
+        "dot": "green",
+        "step": "Looks for nearby pins on the map.",
+        "doc_title": "Clear your RAM cache",
+        "badge": "NEIGHBOR!",
+        "verdict": "Matches the meaning, not spelling."
+      },
+      "takeaway": "Zero shared words. Still an instant match."
+    },
+    {
+      "type": "everything_one_map",
+      "eyebrow": "BEYOND TEXT",
+      "headline": "Photos, songs, and text\nshare the [[g:same map.]]",
+      "headline_size": 78,
+      "card_header": "ONE SHARED NEIGHBORHOOD",
+      "text_sample": "\"beach sunset\"",
+      "photo_sample": "Your sunset pic",
+      "audio_sample": "Chill ocean song",
+      "target_coords": "( 0.8 , 0.9 )",
+      "target_caption": "All 3 land on the exact same spot!",
+      "callout_text": "That's how Google Photos finds \"dog in rain\" even when you never named the photo!",
+      "takeaway": "Anything turned into numbers\ngets a pin on the map."
+    },
+    {
+      "type": "big_wins_list",
+      "eyebrow": "WHERE YOU USE THIS DAILY",
+      "headline": "[[g:3 apps]] powered by\nthis map right now.",
+      "headline_size": 80,
+      "card_header": "HIDDEN IN PLAIN SIGHT",
+      "items": [
+        {
+          "title": "Spotify & YouTube",
+          "subtitle": "Picks songs parked next to your favorites."
+        },
+        {
+          "title": "Google Photos",
+          "subtitle": "Finds \"birthday cake\" with zero file names."
+        },
+        {
+          "title": "ChatGPT & RAG",
+          "subtitle": "Grabs the right page from your PDFs first."
+        }
+      ],
+      "takeaway": "Embeddings are the quiet engine behind modern AI."
+    },
+    {
+      "type": "survival_checklist_cta",
+      "eyebrow": "QUICK CHEAT SHEET",
+      "headline": "[[gb:Save this]] to decode\nhow AI \"thinks.\"",
+      "headline_size": 80,
+      "left_title": "MYTH",
+      "right_title": "REALITY",
+      "pairs": [
+        {
+          "dont": "AI feels what words mean",
+          "do": "AI maps words to GPS pins"
+        },
+        {
+          "dont": "Search needs exact words",
+          "do": "Maps match pure meaning"
+        },
+        {
+          "dont": "Only works on text",
+          "do": "Works on photos & songs"
+        },
+        {
+          "dont": "AI memorizes your PDFs",
+          "do": "RAG grabs nearby map pins"
+        }
+      ],
+      "takeaway": "Which app's recommendations feel almost psychic?\nComment below."
+    }
+  ]
+}
