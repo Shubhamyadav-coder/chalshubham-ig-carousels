@@ -83,6 +83,7 @@ VALID_ARCHETYPES = {
     "search_compare_cards",
     "everything_one_map",
     "cover_hook_cutout",
+    "cover_poster_hook",
     "moe_all_awake",
     "moe_hospital_split",
     "moe_router_diagram",
@@ -166,6 +167,25 @@ BRUSH_GREEN_SOFT = make_brush_stroke_uri("#77CE7F", "#65C370", "#49B157", 0.88)
 BRUSH_RED_SOFT = make_brush_stroke_uri("#EC6968", "#E45958", "#D64040", 0.88)
 BRUSH_GREEN_VIVID = make_brush_stroke_uri("#46C458", "#35B848", "#27A33B", 0.94)
 BRUSH_RED_VIVID = make_brush_stroke_uri("#F53D3D", "#EA2C2C", "#D61F1F", 0.94)
+
+
+def make_poster_brush_uri(top_hex: str, bot_hex: str, mid_hex: str, opacity: float = 0.88) -> str:
+    """Two-pass broad chisel-tip poster highlighter stroke with stepped dual-swipe edges."""
+    svg = f"""<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 96' preserveAspectRatio='none'>
+      <path d='M7 14 C86 9, 224 7, 304 8 C312 8, 315 13, 312 22 C310 30, 307 38, 300 44 C222 47, 88 48, 12 45 C5 44, 3 34, 4 24 C5 17, 5 14, 7 14 Z'
+            fill='{top_hex}' fill-opacity='{opacity:.2f}'/>
+      <path d='M16 46 C94 42, 232 41, 310 43 C317 44, 319 52, 316 62 C313 72, 311 81, 302 84 C220 88, 92 90, 17 88 C10 88, 8 79, 9 68 C10 57, 10 47, 16 46 Z'
+            fill='{bot_hex}' fill-opacity='{opacity:.2f}'/>
+      <path d='M14 41 C98 37, 226 37, 302 40 L298 52 C222 55, 96 55, 15 52 Z'
+            fill='{mid_hex}' fill-opacity='{min(0.95, opacity * 0.50):.2f}'/>
+      <path d='M286 12 L310 11 M284 26 L308 25 M288 52 L315 51 M282 74 L308 75 M5 24 L25 23 M10 72 L30 71'
+            stroke='{top_hex}' stroke-width='3' stroke-linecap='round' stroke-opacity='0.52'/>
+    </svg>"""
+    return svg_data_uri(svg)
+
+
+POSTER_BRUSH_GREEN = make_poster_brush_uri("#3DC552", "#2EB744", "#1FA236", 0.88)
+POSTER_BRUSH_RED = make_poster_brush_uri("#FA242A", "#EE1B22", "#D91018", 0.88)
 UNDERLINE_GREEN = make_underline_uri("#36B352", double=False)
 UNDERLINE_RED = make_underline_uri("#E24646", double=False)
 UNDERLINE_RED_DOUBLE = make_underline_uri("#DC3C3C", double=True)
@@ -394,6 +414,55 @@ def base_styles() -> str:
     padding: 4px 32px 10px 30px;
     margin: 0 -10px;
     background-size: 100% 94%;
+  }}
+  .poster-headline {{
+    font-family: 'Fraunces', 'Playfair', 'Playfair Display', Georgia, serif;
+    font-variation-settings: 'wght' 760, 'opsz' 96, 'SOFT' 72, 'WONK' 0;
+    font-weight: 760;
+    color: #111210;
+    letter-spacing: -0.03em;
+    line-height: 1.22;
+    text-align: center;
+  }}
+  .poster-line {{
+    white-space: nowrap;
+  }}
+  .poster-plain {{
+    display: inline-block;
+    transform: scaleY(1.15);
+    transform-origin: center center;
+  }}
+  .poster-hl {{
+    display: inline-block;
+    position: relative;
+    padding: 0 18px;
+    margin: 0 -6px;
+  }}
+  .poster-brush {{
+    position: absolute;
+    left: -34px;
+    right: -34px;
+    top: 7%;
+    bottom: 5%;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-position: center center;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }}
+  .poster-brush-red {{
+    background-image: url("{POSTER_BRUSH_RED}");
+    transform: rotate(-0.75deg);
+  }}
+  .poster-brush-green {{
+    background-image: url("{POSTER_BRUSH_GREEN}");
+    transform: rotate(-0.55deg);
+  }}
+  .poster-ink {{
+    display: inline-block;
+    position: relative;
+    transform: scaleY(1.15);
+    transform-origin: center center;
   }}
   .u-green {{
     display: inline-block;
@@ -2751,6 +2820,76 @@ def build_cover_hook_cutout(slide: dict[str, Any], index: int, total: int, handl
     return body
 
 
+def format_poster_rich_text(text: str) -> str:
+    """Expand inline marker tokens into translucent multiply two-pass poster brush spans."""
+    if not text:
+        return ""
+    lines = text.split("\n")
+    rendered_lines: list[str] = []
+    for line in lines:
+        out: list[str] = []
+        pos = 0
+        for m in TOKEN_RE.finditer(line):
+            if m.start() > pos:
+                out.append(f'<span class="poster-plain">{html_lib.escape(line[pos : m.start()])}</span>')
+            kind, inner = m.group(1), html_lib.escape(m.group(2))
+            if kind in ("rb", "r"):
+                out.append(
+                    f'<span class="poster-hl">'
+                    f'<span class="poster-brush poster-brush-red" aria-hidden="true"></span>'
+                    f'<span class="poster-ink">{inner}</span>'
+                    f"</span>"
+                )
+            elif kind in ("gb", "g"):
+                out.append(
+                    f'<span class="poster-hl">'
+                    f'<span class="poster-brush poster-brush-green" aria-hidden="true"></span>'
+                    f'<span class="poster-ink">{inner}</span>'
+                    f"</span>"
+                )
+            else:
+                out.append(format_rich_text(m.group(0)))
+            pos = m.end()
+        if pos < len(line):
+            out.append(f'<span class="poster-plain">{html_lib.escape(line[pos:])}</span>')
+        rendered_lines.append(f'<div class="poster-line">{"".join(out)}</div>')
+    return "".join(rendered_lines)
+
+
+def build_cover_poster_hook(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Pure typography poster cover: giant centered stacked serif hook + two-pass red & green marker sweeps."""
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 164))
+    line_height = float(slide.get("line_height", 1.10))
+    byline = html_lib.escape(str(slide.get("byline") or f"Written by {handle}"))
+    counter = f"{index:02d} / {total:02d}"
+
+    footer_html = (
+        f'<div class="eg-footer" style="left:52px; right:52px; bottom:32px;">'
+        f'<span class="footer-num" style="font-size:26px; color:#4A4C45;">{counter}</span>'
+        f'<span class="footer-swipe" style="font-size:26px; color:#3A3D36;">Swipe '
+        f'<svg width="32" height="16" viewBox="0 0 34 16" fill="none" style="vertical-align:-2px;margin-left:4px;">'
+        f'<path d="M2 8.2C10 8.0 21 8.1 30.5 8.1" stroke="#3A3D36" stroke-width="2.4" stroke-linecap="round"/>'
+        f'<path d="M23.5 2.6L30.8 8.1L23.5 13.6" stroke="#3A3D36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        f"</svg></span></div>"
+    )
+
+    body = f"""
+    <div class="slide" style="padding:88px 44px 92px 44px; justify-content:space-between; align-items:center;">
+      <div style="flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <div class="poster-headline" style="font-size:{hl_size}px; line-height:{line_height:.2f};">
+          {format_poster_rich_text(headline)}
+        </div>
+      </div>
+      <div style="font-family:'Newsreader','EB Garamond',Georgia,serif; font-style:italic; font-weight:500;
+                  font-size:30px; color:#232520; text-align:center; margin-top:14px; margin-bottom:6px;">
+        {byline}
+      </div>
+      {footer_html}
+    </div>"""
+    return body
+
+
 def build_moe_all_awake(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
     """Slide 2 for MoE: Prompt bar + 2x4 grid of ALL 8 specialists forced awake in red."""
     eyebrow = slide.get("eyebrow")
@@ -3915,6 +4054,7 @@ BUILDERS = {
     "search_compare_cards": build_search_compare_cards,
     "everything_one_map": build_everything_one_map,
     "cover_hook_cutout": build_cover_hook_cutout,
+    "cover_poster_hook": build_cover_poster_hook,
     "moe_all_awake": build_moe_all_awake,
     "moe_hospital_split": build_moe_hospital_split,
     "moe_router_diagram": build_moe_router_diagram,

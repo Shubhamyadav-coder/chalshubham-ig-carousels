@@ -3052,8 +3052,8 @@
       "pillar": "Tech & AI Mechanics",
       "topic": "Why AI runs on gaming chips (CPU vs GPU): serial vs parallel compute, matrix multiplication for pixels and neural nets, and Nvidia's CUDA software moat.",
       "topic_slug": "why-ai-runs-on-gaming-chips",
-      "hook": "Your CPU is fast. Why does AI use gaming chips?",
-      "hook_hash": "843c0aed4208f54b449470b63d5c459ca7e771fc397d52d69d938c8943a30171",
+      "hook": "If your CPU is so fast, why does AI run on gaming chips?",
+      "hook_hash": "9c73de05e05203aa3b41fed7bdccca3a8d1aa31e1b091f4e8d2aad5fb02e5821",
       "mechanism": "CPUs optimize for low-latency serial execution across few complex cores, while GPUs pack thousands of simple parallel cores built for video game pixel math that matches AI matrix multiplication, locked in by Nvidia's CUDA software ecosystem.",
       "style_pack": "editorial_grid_v1",
       "target_slide_count": 8,
@@ -3073,8 +3073,8 @@
           "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-17-why-ai-runs-on-gaming-chips/slide_01.jpg",
           "width": 1080,
           "height": 1350,
-          "bytes": 184635,
-          "alt_text": "Warm graph-paper editorial cover with giant headline 'AI Explained Simply: Your CPU is fast. Why does AI use gaming chips?' with a vivid green brush highlight on gaming chips above a compact matte-black dual-fan gaming graphics card floating on the graph paper, written by @chalshubham."
+          "bytes": 222354,
+          "alt_text": "Warm graph-paper editorial poster cover with giant centered serif typography reading 'If your CPU is so fast, why does AI run on gaming chips?' featuring vivid two-pass crimson marker highlight behind 'is so fast,' and vivid emerald marker highlight behind 'gaming chips?', written by @chalshubham."
         },
         {
           "index": 2,

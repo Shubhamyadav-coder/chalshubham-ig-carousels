@@ -3,16 +3,10 @@
   "handle": "@chalshubham",
   "slides": [
     {
-      "type": "cover_hook_cutout",
-      "eyebrow": "AI EXPLAINED SIMPLY",
-      "headline": "Why old voice AI\n[[rb:paused 3 seconds]]\nbefore [[gb:replying.]]",
-      "headline_size": 108,
-      "prop": {
-        "path": "assets/story_art/cascaded-vs-native-voice-ai/prop_mic.jpg",
-        "blend": "multiply"
-      },
-      "prop_width": 440,
-      "prop_max_height": 360,
+      "type": "cover_poster_hook",
+      "headline": "Why old\n[[rb:voice AI]]\npaused for\n3 seconds\n[[gb:to reply.]]",
+      "headline_size": 150,
+      "line_height": 1.22,
       "byline": "Written by @chalshubham"
     },
     {
