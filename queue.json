@@ -2939,6 +2939,111 @@
       "last_error": null
     },
     {
+      "id": "2026-w53-16-moe-why-giant-ai-stays-asleep",
+      "batch_id": "2026-w53",
+      "status": "approved",
+      "scheduled_date": "2027-01-10",
+      "scheduled_time_ist": "18:00",
+      "pillar": "Tech & AI Mechanics",
+      "topic": "Mixture of Experts (MoE) vs Dense AI models: why modern giant AI models use a tiny router to wake only 2 to 3 specialist sub-networks (~10% of parameters) per token.",
+      "topic_slug": "moe-why-giant-ai-stays-asleep",
+      "hook": "Giant AI models stay 90% asleep when you ask.",
+      "hook_hash": "ef13a6a727ad9d2e450504d987fb088875fae503004b7ed9337ab2e66d4bde10",
+      "mechanism": "Instead of activating 100% of parameters per token like dense models, Mixture of Experts (MoE) architectures use a lightweight gating router to wake only the 2 to 3 relevant specialist sub-networks, combining giant-model knowledge with small-model latency and cost.",
+      "style_pack": "editorial_grid_v1",
+      "target_slide_count": 8,
+      "caption": "Most giant AI models stay 90% asleep when you message them.\n\nIf you walk into a hospital with a toothache, 100 doctors do not crowd into your room at once. One receptionist sends you straight to the dentist.\n\nModern frontier AI models work the exact same way. Because the slides stay short and easy to scan in one glance, here are the plain-English meanings of the engineering terms behind it:\n\nParameters: The billions of tiny numbers inside an AI brain that store everything it learned.\n\nDense Model (Old Way): An AI model that wakes up 100% of its parameters for every single word it reads or writes, even for a simple question like \"2 + 2.\"\n\nMixture of Experts (MoE): Splitting one giant AI brain into smaller specialist teams (coding, math, languages, logic) so only a tiny slice runs at a time.\n\nRouter (Gating Network): The tiny \"front desk\" inside the model that reads your prompt and wakes up only the 2 or 3 experts needed right now.\n\nActive vs. Total Parameters: A model might store 600 billion total parameters of knowledge, yet only wake up ~35 to 60 billion active parameters per word. You get giant-brain intelligence at tiny-brain speed and cost.\n\nSave this post to decode how modern frontier AI models reply in milliseconds, and share it with a friend who thinks bigger AI always has to be slower.\n\nDid you know ~90% of a giant AI sleeps while replying to you? Drop a YES or NO below 👇\n\nFollow @chalshubham for plain English AI breakdowns.",
+      "hashtags": [
+        "#AIExplained",
+        "#MixtureOfExperts",
+        "#HowAIWorks",
+        "#LLM",
+        "#MachineLearning"
+      ],
+      "caption_hash": "ac91d3f71caa75b422ef958b7a79ab5e2abddfa145d3c47ae8831fcc4e81bda7",
+      "slides": [
+        {
+          "index": 1,
+          "local_path": "assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_01.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_01.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 202080,
+          "alt_text": "Warm graph-paper editorial cover titled 'AI Explained Simply: Giant AI models stay 90% asleep when you ask.' featuring an isolated studio photograph of ten frosted lightbulbs arranged in two rows of five where nine bulbs are unlit and only one top-center bulb glows emerald green, written by @chalshubham."
+        },
+        {
+          "index": 2,
+          "local_path": "assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_02.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_02.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 298965,
+          "alt_text": "Graph-paper explainer titled 'The Old Way: Old AI woke up everyone for a tiny question.' showing a prompt bar reading 'What is 2 + 2?' above a crimson window card where all 8 specialists (Coding, Poetry, Math, History, Law, Cooking, Music, Science) are lit red and forced awake."
+        },
+        {
+          "index": 3,
+          "local_path": "assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_03.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_03.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 281602,
+          "alt_text": "Graph-paper side-by-side hospital analogy titled 'You don't visit every doctor for a toothache.' contrasting Old AI Dense (8 red medical-cross circles crowding around You: Slow, Chaotic, Costly) against New AI MoE (a black Desk routing a green arrow straight to Dentist while Eye and Skin stay off: Fast, Smart, Cheap)."
+        },
+        {
+          "index": 4,
+          "local_path": "assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_04.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_04.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 238469,
+          "alt_text": "Graph-paper routing diagram titled 'One tiny router wakes up only 2 experts.' tracing the prompt 'Fix my Python bug' through a Router Front Desk bar into a 6-expert grid where Coding and Logic glow green Awake while Poetry, History, Music, and Cooking stay muted Zzz Asleep."
+        },
+        {
+          "index": 5,
+          "local_path": "assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_05.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_05.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 258044,
+          "alt_text": "Graph-paper bar comparison titled 'A giant brain running at mini-AI cost.' contrasting a full 100% dark bar for Total Knowledge Stored against a short ~10% green bar for Awake For Your Message, above a Superpower callout card."
+        },
+        {
+          "index": 6,
+          "local_path": "assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_06.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_06.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 270261,
+          "alt_text": "Graph-paper architecture comparison titled 'All-hands-on-deck vs. smart specialists.' contrasting Dense AI (all 12 dots glowing red, 100% Awake) against Mixture of Experts (only 2 of 12 dots glowing green, ~10% Awake)."
+        },
+        {
+          "index": 7,
+          "local_path": "assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_07.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_07.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 253046,
+          "alt_text": "Graph-paper list titled '3 huge wins from keeping AI asleep.' highlighting Blazing Fast Replies, Way Cheaper AI, and Sharper Specialists, above a dark takeaway pill reading Smart routing beats brute force every single time."
+        },
+        {
+          "index": 8,
+          "local_path": "assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_08.jpg",
+          "public_url": "https://raw.githubusercontent.com/Shubhamyadav-coder/chalshubham-ig-carousels/main/assets/2026-w53-16-moe-why-giant-ai-stays-asleep/slide_08.jpg",
+          "width": 1080,
+          "height": 1350,
+          "bytes": 278471,
+          "alt_text": "Graph-paper quick cheat sheet titled 'Save this to understand modern giant AI.' comparing four red Myth statements against four green Reality truths above a dark CTA pill asking readers if they knew 90% of giant AI sleeps while replying."
+        }
+      ],
+      "created_at": "2027-01-01T04:10:53.264980+00:00",
+      "approved_at": "2027-01-01T04:10:53.681513+00:00",
+      "published_at": null,
+      "container_id": null,
+      "published_media_id": null,
+      "permalink": null,
+      "last_error": null
+    },
+    {
       "id": "2027-w01-01-airline-loyalty-banks",
       "batch_id": "2027-w01",
       "status": "draft",
