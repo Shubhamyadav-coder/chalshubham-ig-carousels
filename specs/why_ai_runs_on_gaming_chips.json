@@ -5,14 +5,14 @@
     {
       "type": "cover_hook_cutout",
       "eyebrow": "AI EXPLAINED SIMPLY",
-      "headline": "Your CPU is fast. So why does\nAI run on [[gb:gaming chips?]]",
-      "headline_size": 76,
+      "headline": "Your CPU is fast.\nWhy does AI use\n[[gb:gaming chips?]]",
+      "headline_size": 114,
       "prop": {
         "path": "assets/story_art/why-ai-runs-on-gaming-chips/prop_gpu.jpg",
         "blend": "multiply"
       },
-      "prop_width": 908,
-      "prop_max_height": 700,
+      "prop_width": 520,
+      "prop_max_height": 340,
       "byline": "Written by @chalshubham"
     },
     {
