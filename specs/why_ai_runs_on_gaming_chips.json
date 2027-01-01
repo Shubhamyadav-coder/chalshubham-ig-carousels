@@ -1,0 +1,146 @@
+{
+  "id": "why-ai-runs-on-gaming-chips",
+  "handle": "@chalshubham",
+  "slides": [
+    {
+      "type": "cover_hook_cutout",
+      "eyebrow": "AI EXPLAINED SIMPLY",
+      "headline": "Your CPU is fast. So why does\nAI run on [[gb:gaming chips?]]",
+      "headline_size": 76,
+      "prop": {
+        "path": "assets/story_art/why-ai-runs-on-gaming-chips/prop_gpu.jpg",
+        "blend": "multiply"
+      },
+      "prop_width": 908,
+      "prop_max_height": 700,
+      "byline": "Written by @chalshubham"
+    },
+    {
+      "type": "gpu_simple_math",
+      "eyebrow": "THE SURPRISING TRUTH",
+      "headline": "AI math isn't [[r:hard.]]\nThere's just [[g:billions]] of it.",
+      "headline_size": 78,
+      "card_header": "WHAT AI CALCULATES EVERY SECOND",
+      "examples": [
+        "2 × 3 = 6",
+        "4 × 5 = 20",
+        "6 × 2 = 12",
+        "7 × 1 = 7",
+        "3 × 9 = 27",
+        "0.5 × 6 = 3"
+      ],
+      "banner_text": "× 100 BILLION TIMES AT ONCE!",
+      "callout_text": "It's not rocket science. It's tiny school math repeated billions of times per second!",
+      "takeaway": "AI doesn't need one genius. It needs an army."
+    },
+    {
+      "type": "gpu_kitchen_split",
+      "eyebrow": "THE KITCHEN ANALOGY",
+      "headline": "[[ur1:8 master chefs]] vs.\n[[ug:5,000 line cooks.]]",
+      "headline_size": 78,
+      "left": {
+        "title": "CPU · LAPTOP BRAIN",
+        "dot": "red",
+        "main": "8 genius chefs doing hard tasks one by one.",
+        "badge": "FEW CORES · ONE BY ONE"
+      },
+      "right": {
+        "title": "GPU · GAMING CHIP",
+        "dot": "green",
+        "main": "5,000 cooks chopping 5,000 onions at once.",
+        "badge": "THOUSANDS · ALL AT ONCE"
+      },
+      "takeaway": "To chop 5,000 onions fast,\nhire 5,000 cooks, not 8 chefs."
+    },
+    {
+      "type": "gpu_lanes_race",
+      "eyebrow": "SERIAL VS. PARALLEL",
+      "headline": "One [[r:fast lane]] vs.\n[[g:5,000 lanes]] at once.",
+      "headline_size": 78,
+      "card_header": "FINISHING 1,000,000 SIMPLE MATH STEPS",
+      "callout_text": "CPUs juggle your browser and apps. GPUs crush giant piles of identical math all at once.",
+      "takeaway": "Parallel lanes beat single-lane speed for AI."
+    },
+    {
+      "type": "gpu_pixels_to_ai",
+      "eyebrow": "THE ACCIDENTAL GOLDMINE",
+      "headline": "Video games needed\n[[g:2 million pixels]] at once.",
+      "headline_size": 78,
+      "top_title": "1. VIDEO GAMES",
+      "top_badge": "THE ORIGIN",
+      "top_main": "Draws 2,000,000 pixels every frame.",
+      "top_sub": "Tiny color math repeated millions of times.",
+      "arrow_label": "EXACT SAME MATRIX MATH!",
+      "bot_title": "2. MODERN AI",
+      "bot_badge": "THE BREAKTHROUGH",
+      "bot_main": "Researchers ran AI on gaming chips.",
+      "bot_sub": "AI training became 100x faster overnight!",
+      "takeaway": "Video games accidentally built the perfect AI engine."
+    },
+    {
+      "type": "gpu_nvidia_moat",
+      "eyebrow": "THE BUSINESS TWIST",
+      "headline": "Nvidia didn't just sell [[ug:chips.]]\nThey built the [[g:language.]]",
+      "headline_size": 76,
+      "card_header": "WHY NOBODY CAUGHT UP FAST",
+      "top_label": "CUDA SOFTWARE (2006)",
+      "top_badge": "THE REAL MOAT",
+      "top_main": "Made it easy to run AI math on gaming chips.",
+      "top_sub": "Every major AI tool was built for CUDA first.",
+      "bot_label": "NVIDIA GPU HARDWARE",
+      "bot_badge": "THE ENGINE",
+      "bot_main": "Thousands of parallel math lanes tuned for CUDA.",
+      "callout_text": "Switching chips meant rewriting years of AI code!",
+      "takeaway": "Hardware got Nvidia in the room.\nSoftware locked the door."
+    },
+    {
+      "type": "big_wins_list",
+      "eyebrow": "WHY THIS MATTERS TO YOU",
+      "headline": "[[g:3 things]] this explains\nin tech today.",
+      "headline_size": 80,
+      "card_header": "CONNECTING THE DOTS",
+      "items": [
+        {
+          "title": "Why AI Costs Billions",
+          "subtitle": "Giant GPU clusters eat huge chips and power."
+        },
+        {
+          "title": "Why Nvidia Exploded",
+          "subtitle": "They sold both shovels and maps to AI labs."
+        },
+        {
+          "title": "Why Custom Chips Are Rising",
+          "subtitle": "Google and Apple now build AI lanes too."
+        }
+      ],
+      "takeaway": "Understanding chips explains half of tech news today."
+    },
+    {
+      "type": "survival_checklist_cta",
+      "eyebrow": "QUICK CHEAT SHEET",
+      "headline": "[[gb:Save this]] to never mix up\nCPU and GPU again.",
+      "headline_size": 78,
+      "left_title": "CPU",
+      "right_title": "GPU",
+      "pairs": [
+        {
+          "dont": "8 genius chefs (few cores)",
+          "do": "5,000 cooks (many cores)"
+        },
+        {
+          "dont": "Hard tasks one by one",
+          "do": "Simple math all at once"
+        },
+        {
+          "dont": "Runs OS, tabs & apps",
+          "do": "Runs games & AI brains"
+        },
+        {
+          "dont": "Fast single-lane speed",
+          "do": "Massive parallel power"
+        }
+      ],
+      "takeaway": "Did you know gaming chips run ChatGPT under the hood?\nComment below."
+    }
+  ]
+}

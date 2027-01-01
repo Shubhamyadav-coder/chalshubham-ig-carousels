@@ -88,6 +88,11 @@ VALID_ARCHETYPES = {
     "moe_router_diagram",
     "moe_brain_meter",
     "moe_grid_compare",
+    "gpu_simple_math",
+    "gpu_kitchen_split",
+    "gpu_lanes_race",
+    "gpu_pixels_to_ai",
+    "gpu_nvidia_moat",
     "two_col_cards",
     "anatomy_list",
     "checklist_vs",
@@ -3141,6 +3146,391 @@ def build_moe_grid_compare(slide: dict[str, Any], index: int, total: int, handle
     return body
 
 
+def build_gpu_simple_math(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Slide 2 for CPU vs GPU: 2x3 grid of tiny elementary multiplications + x100 BILLION AT ONCE banner."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    card_header = html_lib.escape(str(slide.get("card_header") or "WHAT AI CALCULATES EVERY SECOND"))
+    examples = slide.get("examples") or ["2 × 3 = 6", "4 × 5 = 20", "0.8 × 2 = 1.6", "7 × 1 = 7", "3 × 9 = 27", "0.5 × 6 = 3"]
+    banner_text = html_lib.escape(str(slide.get("banner_text") or "× 100 BILLION TIMES AT ONCE!"))
+    callout_text = format_rich_text(str(slide.get("callout_text") or ""))
+
+    tiles = "".join(
+        f"""<div style="background:#FAFBF6; border:2px solid #D4D7CD; border-radius:14px; padding:22px 14px;
+                        text-align:center; font-family:'DM Mono','IBM Plex Mono',monospace; font-size:31px; font-weight:700; color:#141512;">
+              {html_lib.escape(str(ex))}
+            </div>"""
+        for ex in examples[:6]
+    )
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:32px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="margin-bottom:28px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="padding:28px 28px 24px 28px;">
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-bottom:24px;">
+            {tiles}
+          </div>
+          <div style="background:#EAF8EE; border:2.5px solid #4FB968; border-radius:14px; padding:18px 24px;
+                      text-align:center; font-size:29px; font-weight:900; color:#15702D; letter-spacing:0.04em; text-transform:uppercase;">
+            {banner_text}
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF; border:2px solid #C8CCC0; border-left:8px solid #2EAD4E; border-radius:16px;
+                  padding:26px 32px; font-size:33px; font-weight:700; color:#141512; line-height:1.28; margin-bottom:28px;
+                  box-shadow:0 8px 20px rgba(20,21,18,0.05);">
+        {callout_text}
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_gpu_kitchen_split(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """CPU (8 big cores / master chefs) vs GPU (5,000 tiny parallel cores / line cooks) side-by-side."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    left_card = slide.get("left") or {}
+    right_card = slide.get("right") or {}
+
+    cpu_svg = """
+    <svg width="286" height="206" viewBox="0 0 286 206" fill="none">
+      <rect x="26" y="14" width="234" height="178" rx="18" fill="#FFFFFF" stroke="#D93636" stroke-width="3.5"/>
+      <!-- 4 big complex CPU cores (representing 8 master chefs) -->
+      <rect x="46" y="34" width="88" height="62" rx="12" fill="#FCEBEB" stroke="#D93636" stroke-width="3"/>
+      <rect x="152" y="34" width="88" height="62" rx="12" fill="#FCEBEB" stroke="#D93636" stroke-width="3"/>
+      <rect x="46" y="110" width="88" height="62" rx="12" fill="#FCEBEB" stroke="#D93636" stroke-width="3"/>
+      <rect x="152" y="110" width="88" height="62" rx="12" fill="#FCEBEB" stroke="#D93636" stroke-width="3"/>
+      <text x="90" y="72" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="800" fill="#9E2424">BIG</text>
+      <text x="196" y="72" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="800" fill="#9E2424">BIG</text>
+      <text x="90" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="800" fill="#9E2424">BIG</text>
+      <text x="196" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="800" fill="#9E2424">BIG</text>
+    </svg>"""
+
+    tiny_cores = []
+    for r in range(6):
+        for c in range(8):
+            x = 42 + c * 26
+            y = 30 + r * 25
+            tiny_cores.append(f'<rect x="{x}" y="{y}" width="19" height="18" rx="4" fill="#27AE4D"/>')
+    gpu_svg = (
+        '<svg width="286" height="206" viewBox="0 0 286 206" fill="none">'
+        '<rect x="26" y="14" width="234" height="178" rx="18" fill="#FFFFFF" stroke="#27AE4D" stroke-width="3.5"/>'
+        + "".join(tiny_cores)
+        + "</svg>"
+    )
+
+    def render_side(card: dict[str, Any], svg_str: str) -> str:
+        is_green = str(card.get("dot") or "red").lower() == "green"
+        dot_hex = "#27AE4D" if is_green else "#D93636"
+        border_col = "#9DD4A8" if is_green else "#E5AEAE"
+        hdr_bg = "#EAF8EE" if is_green else "#FBF0F0"
+        hdr_fg = "#187330" if is_green else "#9E2424"
+        stage_bg = "#F5FAF6" if is_green else "#FDF7F7"
+        pill_cls = "pill-green" if is_green else "pill-red"
+        title = html_lib.escape(str(card.get("title") or ""))
+        main = format_rich_text(str(card.get("main") or ""))
+        badge = html_lib.escape(str(card.get("badge") or ""))
+        return f"""
+        <div class="win-card" style="flex:1; display:flex; flex-direction:column; border:2px solid {border_col};">
+          <div class="win-header" style="background:{hdr_bg}; display:flex; align-items:center; gap:12px; padding:20px 24px;">
+            <span style="width:16px; height:16px; border-radius:50%; background:{dot_hex}; flex-shrink:0;"></span>
+            <span style="font-size:23px; font-weight:800; color:{hdr_fg}; letter-spacing:0.04em;">{title}</span>
+          </div>
+          <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:26px 26px 30px 26px;">
+            <div style="flex:1; display:flex; align-items:center; justify-content:center; background:{stage_bg};
+                        border:1.5px solid #EAECE6; border-radius:16px; padding:16px; margin-bottom:24px;">
+              {svg_str}
+            </div>
+            <div>
+              <div style="font-size:33px; font-weight:800; color:#141512; line-height:1.25; margin-bottom:20px;">
+                {main}
+              </div>
+              <div class="status-pill {pill_cls}" style="display:block; margin-left:0; text-align:center; font-size:21px; padding:11px 14px;">
+                {badge}
+              </div>
+            </div>
+          </div>
+        </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:34px;">
+        {format_rich_text(headline)}
+      </div>
+      <div style="display:flex; gap:26px; flex:1; margin-bottom:30px;">
+        {render_side(left_card, cpu_svg)}
+        {render_side(right_card, gpu_svg)}
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_gpu_lanes_race(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Serial (1 lane queue) vs Parallel (5 simultaneous lanes) visual race diagram."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    card_header = html_lib.escape(str(slide.get("card_header") or "FINISHING 1,000,000 SIMPLE MATH STEPS"))
+    callout_text = format_rich_text(str(slide.get("callout_text") or ""))
+
+    serial_svg = """
+    <svg width="836" height="84" viewBox="0 0 836 84" fill="none" style="display:block; width:100%;">
+      <rect x="2" y="14" width="600" height="56" rx="12" fill="#FFF4F4" stroke="#E49C9C" stroke-width="2.5"/>
+      <rect x="18" y="25" width="78" height="34" rx="8" fill="#DC3838"/>
+      <text x="57" y="49" text-anchor="middle" font-family="DM Mono, monospace" font-size="22" font-weight="700" fill="#FFFFFF">#1</text>
+      <path d="M106 42 H130 M122 34 L132 42 L122 50" stroke="#B52B2B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="142" y="25" width="78" height="34" rx="8" fill="#DC3838" fill-opacity="0.78"/>
+      <text x="181" y="49" text-anchor="middle" font-family="DM Mono, monospace" font-size="22" font-weight="700" fill="#FFFFFF">#2</text>
+      <path d="M230 42 H254 M246 34 L256 42 L246 50" stroke="#B52B2B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="266" y="25" width="78" height="34" rx="8" fill="#DC3838" fill-opacity="0.56"/>
+      <text x="305" y="49" text-anchor="middle" font-family="DM Mono, monospace" font-size="22" font-weight="700" fill="#FFFFFF">#3</text>
+      <path d="M354 42 H378 M370 34 L380 42 L370 50" stroke="#B52B2B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="390" y="25" width="78" height="34" rx="8" fill="#DC3838" fill-opacity="0.38"/>
+      <text x="429" y="49" text-anchor="middle" font-family="DM Mono, monospace" font-size="22" font-weight="700" fill="#FFFFFF">#4</text>
+      <text x="530" y="50" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="800" fill="#B52B2B">. . .</text>
+      <rect x="624" y="16" width="208" height="52" rx="12" fill="#FCEBEB" stroke="#DF8C8C" stroke-width="2.2"/>
+      <text x="728" y="49" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="21" font-weight="900" fill="#B52B2B">SLOW FOR AI</text>
+    </svg>"""
+
+    lanes = []
+    for idx_l in range(5):
+        y = 10 + idx_l * 34
+        lanes.append(
+            f'<rect x="2" y="{y}" width="600" height="24" rx="7" fill="#EAF8EE" stroke="#85CF97" stroke-width="1.8"/>'
+            f'<rect x="14" y="{y + 4}" width="470" height="16" rx="5" fill="#27AE4D"/>'
+            f'<path d="M498 {y + 12} H576 M564 {y + 5} L578 {y + 12} L564 {y + 19}" stroke="#17722F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+    parallel_svg = (
+        '<svg width="836" height="184" viewBox="0 0 836 184" fill="none" style="display:block; width:100%;">'
+        + "".join(lanes)
+        + '<rect x="624" y="56" width="208" height="72" rx="14" fill="#E7F8EC" stroke="#4FB968" stroke-width="2.8"/>'
+        + '<text x="728" y="88" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="25" font-weight="900" fill="#15702D">100x</text>'
+        + '<text x="728" y="115" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="900" fill="#15702D">FASTER!</text>'
+        + "</svg>"
+    )
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:30px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="margin-bottom:26px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="padding:26px 32px 30px 32px;">
+          <div style="margin-bottom:26px;">
+            <div style="font-size:23px; font-weight:800; color:#B52B2B; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:8px;">
+              ● CPU · 1 AT A TIME (SERIAL)
+            </div>
+            {serial_svg}
+          </div>
+          <div style="padding-top:22px; border-top:1.5px solid #E6E7E0;">
+            <div style="font-size:23px; font-weight:800; color:#17722F; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:10px;">
+              ● GPU · THOUSANDS AT ONCE (PARALLEL)
+            </div>
+            {parallel_svg}
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF; border:2px solid #C8CCC0; border-left:8px solid #2EAD4E; border-radius:16px;
+                  padding:24px 30px; font-size:32px; font-weight:700; color:#141512; line-height:1.28; margin-bottom:26px;">
+        {callout_text}
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_gpu_pixels_to_ai(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """2-card vertical bridge: Video Game Pixel Math -> Exact Same Matrix Math -> Modern AI."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    top_title = html_lib.escape(str(slide.get("top_title") or "1. VIDEO GAMES"))
+    top_badge = html_lib.escape(str(slide.get("top_badge") or "THE ORIGIN"))
+    top_main = format_rich_text(str(slide.get("top_main") or ""))
+    top_sub = format_rich_text(str(slide.get("top_sub") or ""))
+    arrow_label = html_lib.escape(str(slide.get("arrow_label") or "EXACT SAME MATRIX MATH!"))
+    bot_title = html_lib.escape(str(slide.get("bot_title") or "2. MODERN AI"))
+    bot_badge = html_lib.escape(str(slide.get("bot_badge") or "THE BREAKTHROUGH"))
+    bot_main = format_rich_text(str(slide.get("bot_main") or ""))
+    bot_sub = format_rich_text(str(slide.get("bot_sub") or ""))
+
+    pixel_icon = """
+    <div style="width:124px; height:124px; border-radius:24px; background:#FBF0F0; border:2.5px solid #E3A0A0;
+                display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+      <svg width="74" height="74" viewBox="0 0 64 64" fill="none">
+        <rect x="8" y="8" width="14" height="14" rx="3" fill="#D93636"/>
+        <rect x="25" y="8" width="14" height="14" rx="3" fill="#D93636" fill-opacity="0.65"/>
+        <rect x="42" y="8" width="14" height="14" rx="3" fill="#D93636" fill-opacity="0.35"/>
+        <rect x="8" y="25" width="14" height="14" rx="3" fill="#D93636" fill-opacity="0.65"/>
+        <rect x="25" y="25" width="14" height="14" rx="3" fill="#D93636"/>
+        <rect x="42" y="25" width="14" height="14" rx="3" fill="#D93636" fill-opacity="0.65"/>
+        <rect x="8" y="42" width="14" height="14" rx="3" fill="#D93636" fill-opacity="0.35"/>
+        <rect x="25" y="42" width="14" height="14" rx="3" fill="#D93636" fill-opacity="0.65"/>
+        <rect x="42" y="42" width="14" height="14" rx="3" fill="#D93636"/>
+      </svg>
+    </div>"""
+
+    ai_icon = """
+    <div style="width:124px; height:124px; border-radius:24px; background:#E9F8ED; border:2.5px solid #75CA8A;
+                display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+      <svg width="74" height="74" viewBox="0 0 64 64" fill="none">
+        <line x1="16" y1="16" x2="48" y2="16" stroke="#1E8B3D" stroke-width="3"/>
+        <line x1="16" y1="16" x2="48" y2="48" stroke="#1E8B3D" stroke-width="3"/>
+        <line x1="16" y1="48" x2="48" y2="16" stroke="#1E8B3D" stroke-width="3"/>
+        <line x1="16" y1="48" x2="48" y2="48" stroke="#1E8B3D" stroke-width="3"/>
+        <line x1="16" y1="32" x2="48" y2="32" stroke="#1E8B3D" stroke-width="3"/>
+        <circle cx="16" cy="16" r="6" fill="#27AE4D"/>
+        <circle cx="16" cy="32" r="6" fill="#27AE4D"/>
+        <circle cx="16" cy="48" r="6" fill="#27AE4D"/>
+        <circle cx="48" cy="16" r="6" fill="#27AE4D"/>
+        <circle cx="48" cy="32" r="6" fill="#27AE4D"/>
+        <circle cx="48" cy="48" r="6" fill="#27AE4D"/>
+      </svg>
+    </div>"""
+
+    arrow_html = f"""
+    <div style="display:flex; align-items:center; justify-content:center; gap:18px; margin:28px 0;">
+      <svg width="46" height="64" viewBox="0 0 46 64" fill="none">
+        <path d="M23 4 L23 52" stroke="#229942" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M8 38 L23 56 L38 38" stroke="#229942" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div style="background:#E7F8EC; border:2.5px solid #4FB968; color:#187330; font-size:26px; font-weight:900;
+                  letter-spacing:0.04em; padding:14px 28px; border-radius:999px; text-transform:uppercase;">
+        {arrow_label}
+      </div>
+      <svg width="46" height="64" viewBox="0 0 46 64" fill="none">
+        <path d="M23 4 L23 52" stroke="#229942" stroke-width="6.5" stroke-linecap="round"/>
+        <path d="M8 38 L23 56 L38 38" stroke="#229942" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:36px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="border:2px solid #E4B2B2;">
+        <div class="win-header" style="background:#FBF0F0; display:flex; align-items:center; gap:14px;">
+          <span style="width:16px; height:16px; border-radius:50%; background:#D93636;"></span>
+          <span style="color:#9E2424;">{top_title}</span>
+          <span class="status-pill pill-red" style="font-size:20px;">{top_badge}</span>
+        </div>
+        <div class="win-body" style="padding:36px 34px; display:flex; align-items:center; gap:28px;">
+          {pixel_icon}
+          <div>
+            <div style="font-size:35px; font-weight:800; color:#141512; line-height:1.2;">{top_main}</div>
+            <div style="font-size:30px; font-weight:600; color:#474A43; margin-top:12px; line-height:1.25;">{top_sub}</div>
+          </div>
+        </div>
+      </div>
+
+      {arrow_html}
+
+      <div class="win-card" style="border:2.5px solid #8CD19B; margin-bottom:32px;">
+        <div class="win-header" style="background:#EAF8EE; display:flex; align-items:center; gap:14px;">
+          <span style="width:16px; height:16px; border-radius:50%; background:#27AE4D;"></span>
+          <span style="color:#187330;">{bot_title}</span>
+          <span class="status-pill pill-green" style="font-size:20px;">{bot_badge}</span>
+        </div>
+        <div class="win-body" style="padding:36px 34px; display:flex; align-items:center; gap:28px;">
+          {ai_icon}
+          <div>
+            <div style="font-size:35px; font-weight:800; color:#141512; line-height:1.2;">{bot_main}</div>
+            <div style="font-size:30px; font-weight:600; color:#1D7233; margin-top:12px; line-height:1.25;">{bot_sub}</div>
+          </div>
+        </div>
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_gpu_nvidia_moat(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """2-layer Hardware + CUDA Software moat stack explaining why Nvidia stayed ahead."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    card_header = html_lib.escape(str(slide.get("card_header") or "WHY NOBODY CAUGHT UP FAST"))
+    top_label = html_lib.escape(str(slide.get("top_label") or "CUDA SOFTWARE (2006)"))
+    top_badge = html_lib.escape(str(slide.get("top_badge") or "THE REAL MOAT"))
+    top_main = format_rich_text(str(slide.get("top_main") or ""))
+    top_sub = format_rich_text(str(slide.get("top_sub") or ""))
+    bot_label = html_lib.escape(str(slide.get("bot_label") or "NVIDIA GPU HARDWARE"))
+    bot_badge = html_lib.escape(str(slide.get("bot_badge") or "THE ENGINE"))
+    bot_main = format_rich_text(str(slide.get("bot_main") or ""))
+    callout_text = format_rich_text(str(slide.get("callout_text") or ""))
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:32px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="margin-bottom:26px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="padding:28px 30px 30px 30px;">
+          <!-- Layer 1: CUDA Software Moat -->
+          <div style="background:#EAF8EE; border:3px solid #27AE4D; border-radius:18px; padding:26px 28px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+              <span style="font-size:24px; font-weight:900; color:#15702D; letter-spacing:0.04em;">{top_label}</span>
+              <span class="status-pill pill-green" style="font-size:19px;">{top_badge}</span>
+            </div>
+            <div style="font-size:34px; font-weight:800; color:#141512; line-height:1.22;">{top_main}</div>
+            <div style="font-size:29px; font-weight:600; color:#1F5A2E; margin-top:10px; line-height:1.26;">{top_sub}</div>
+          </div>
+
+          <div style="text-align:center; padding:14px 0; font-size:22px; font-weight:900; color:#5A5D55; letter-spacing:0.06em;">
+            ↓ LOCKED DIRECTLY ON TOP OF ↓
+          </div>
+
+          <!-- Layer 2: GPU Hardware -->
+          <div style="background:#181A17; border-radius:18px; padding:26px 28px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+              <span style="font-size:24px; font-weight:900; color:#65D882; letter-spacing:0.04em;">{bot_label}</span>
+              <span style="font-size:19px; font-weight:800; color:#F6F7F1; background:rgba(255,255,255,0.14); padding:6px 14px; border-radius:8px; letter-spacing:0.04em;">{bot_badge}</span>
+            </div>
+            <div style="font-size:32px; font-weight:700; color:#F6F7F1; line-height:1.25;">{bot_main}</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF; border:2px solid #C8CCC0; border-left:8px solid #2EAD4E; border-radius:16px;
+                  padding:22px 30px; font-size:31px; font-weight:700; color:#141512; line-height:1.28; margin-bottom:26px;">
+        {callout_text}
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
 BUILDERS = {
     "cover_vs": build_cover_vs,
     "cover_card": build_cover_card,
@@ -3172,6 +3562,11 @@ BUILDERS = {
     "moe_router_diagram": build_moe_router_diagram,
     "moe_brain_meter": build_moe_brain_meter,
     "moe_grid_compare": build_moe_grid_compare,
+    "gpu_simple_math": build_gpu_simple_math,
+    "gpu_kitchen_split": build_gpu_kitchen_split,
+    "gpu_lanes_race": build_gpu_lanes_race,
+    "gpu_pixels_to_ai": build_gpu_pixels_to_ai,
+    "gpu_nvidia_moat": build_gpu_nvidia_moat,
     "two_col_cards": build_two_col_cards,
     "anatomy_list": build_anatomy_list,
     "checklist_vs": build_checklist_vs,
