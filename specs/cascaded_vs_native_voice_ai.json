@@ -1,0 +1,148 @@
+{
+  "id": "cascaded-vs-native-voice-ai",
+  "handle": "@chalshubham",
+  "slides": [
+    {
+      "type": "cover_hook_cutout",
+      "eyebrow": "AI EXPLAINED SIMPLY",
+      "headline": "Why old voice AI\n[[rb:paused 3 seconds]]\nbefore [[gb:replying.]]",
+      "headline_size": 108,
+      "prop": {
+        "path": "assets/story_art/cascaded-vs-native-voice-ai/prop_mic.jpg",
+        "blend": "multiply"
+      },
+      "prop_width": 440,
+      "prop_max_height": 360,
+      "byline": "Written by @chalshubham"
+    },
+    {
+      "type": "voice_lag_timeline",
+      "eyebrow": "THE AWKWARD LAG",
+      "headline": "You spoke. Then [[rb:waited.]]\nThen got a [[ug:robot reply.]]",
+      "headline_size": 78,
+      "card_header": "WHAT EVERY OLD VOICE BOT FELT LIKE",
+      "user_line": "\"Hey, check my flight status.\"",
+      "pause_badge": "3.0s AWKWARD SILENCE",
+      "pause_sub": "Spinning while you stare at the screen...",
+      "bot_line": "\"Your. Flight. Is. On. Time.\"",
+      "takeaway": "3 seconds feels like forever in a real conversation."
+    },
+    {
+      "type": "voice_relay_race",
+      "eyebrow": "THE OLD WAY · 3-STEP CHAIN",
+      "headline": "Old voice AI ran a\n[[r:3-runner relay race.]]",
+      "headline_size": 78,
+      "card_header": "CASCADED PIPELINE · ~3,000ms LAG",
+      "stages": [
+        {
+          "title": "Ears · Speech to Text",
+          "lag": "+800ms",
+          "desc": "Turns your voice into plain typed text."
+        },
+        {
+          "title": "Brain · Text AI",
+          "lag": "+1,400ms",
+          "desc": "Reads the text and writes a typed answer."
+        },
+        {
+          "title": "Mouth · Text to Speech",
+          "lag": "+800ms",
+          "desc": "Reads the typed text aloud like a robot."
+        }
+      ],
+      "takeaway": "Three separate AIs passing batons = slow replies."
+    },
+    {
+      "type": "voice_lost_tone",
+      "eyebrow": "THE BIGGER PROBLEM",
+      "headline": "Plain text [[r:erased]] your\nsighs, tone, and [[ug:sarcasm.]]",
+      "headline_size": 78,
+      "card_header": "WHAT GOT ERASED IN TRANSLATION",
+      "top_tone": "ANGRY SIGH",
+      "top_quote": "\"Fine...\"",
+      "bot_tone": "HAPPY LAUGH",
+      "bot_quote": "\"Fine!\"",
+      "flat_text": "\"Fine.\"",
+      "flat_badge": "EXACT SAME TEXT!",
+      "callout_text": "Once your voice turned into plain text, the AI went completely deaf to HOW you said it!",
+      "takeaway": "Old voice bots read your words, never your feelings."
+    },
+    {
+      "type": "voice_native_wire",
+      "eyebrow": "THE NEW WAY · NATIVE AUDIO",
+      "headline": "New voice AI uses\n[[g:one direct wire.]]",
+      "headline_size": 78,
+      "card_header": "RELAY RACE VS. DIRECT WIRE",
+      "callout_text": "300 milliseconds is literally the natural pause of a real human conversation!",
+      "takeaway": "No text middleman. Raw sound goes straight in and out."
+    },
+    {
+      "type": "voice_interrupt_split",
+      "eyebrow": "REAL-TIME CONVERSATION",
+      "headline": "[[ur1:Walkie-talkie]] vs.\n[[ug:real phone call.]]",
+      "headline_size": 78,
+      "left": {
+        "title": "OLD VOICE BOT",
+        "dot": "red",
+        "main": "You speak, stop, and wait. Cut in and it freezes.",
+        "badge": "ONE WAY AT A TIME"
+      },
+      "right": {
+        "title": "NATIVE VOICE AI",
+        "dot": "green",
+        "main": "Listens and speaks at once. Stops when you jump in.",
+        "badge": "LISTENS WHILE TALKING"
+      },
+      "takeaway": "That is why new voice AI feels like talking to a human."
+    },
+    {
+      "type": "big_wins_list",
+      "eyebrow": "WHAT CHANGED FOR YOU",
+      "headline": "[[g:3 things]] new voice AI\ncan finally do.",
+      "headline_size": 80,
+      "card_header": "HEARD RIGHT AWAY",
+      "items": [
+        {
+          "title": "Hears Your Mood",
+          "subtitle": "Catches sighs, laughs, whispers, and sarcasm."
+        },
+        {
+          "title": "Replies in ~0.3 Seconds",
+          "subtitle": "Matches natural human back-and-forth speed."
+        },
+        {
+          "title": "Instant Interruptions",
+          "subtitle": "Jump in mid-sentence and it pivots right away."
+        }
+      ],
+      "takeaway": "Voice is finally moving from commands to real talks."
+    },
+    {
+      "type": "survival_checklist_cta",
+      "eyebrow": "QUICK CHEAT SHEET",
+      "headline": "[[gb:Save this]] to spot real\nnative voice AI.",
+      "headline_size": 78,
+      "left_title": "OLD BOT",
+      "right_title": "NATIVE AI",
+      "pairs": [
+        {
+          "dont": "3 separate AIs chained",
+          "do": "1 native audio AI brain"
+        },
+        {
+          "dont": "~3 second awkward lag",
+          "do": "~0.3 second human speed"
+        },
+        {
+          "dont": "Deaf to tone & sighs",
+          "do": "Hears emotion & sarcasm"
+        },
+        {
+          "dont": "Freezes on interruptions",
+          "do": "Stops mid-word when you talk"
+        }
+      ],
+      "takeaway": "Have you tried talking to a live AI voice mode yet?\nComment below."
+    }
+  ]
+}

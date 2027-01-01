@@ -93,6 +93,11 @@ VALID_ARCHETYPES = {
     "gpu_lanes_race",
     "gpu_pixels_to_ai",
     "gpu_nvidia_moat",
+    "voice_lag_timeline",
+    "voice_relay_race",
+    "voice_lost_tone",
+    "voice_native_wire",
+    "voice_interrupt_split",
     "two_col_cards",
     "anatomy_list",
     "checklist_vs",
@@ -3531,6 +3536,359 @@ def build_gpu_nvidia_moat(slide: dict[str, Any], index: int, total: int, handle:
     return body
 
 
+def build_voice_lag_timeline(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Slide 2 for Voice AI: 3-step awkward silence conversation timeline (0.0s -> 3.0s pause -> 3.4s robot reply)."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    card_header = html_lib.escape(str(slide.get("card_header") or "WHAT EVERY OLD VOICE BOT FELT LIKE"))
+    user_line = html_lib.escape(str(slide.get("user_line") or "\"Hey, check my flight status.\""))
+    pause_badge = html_lib.escape(str(slide.get("pause_badge") or "3.0s AWKWARD SILENCE"))
+    pause_sub = html_lib.escape(str(slide.get("pause_sub") or "Spinning while you stare at the screen..."))
+    bot_line = html_lib.escape(str(slide.get("bot_line") or "\"Your. Flight. Is. On. Time.\""))
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:32px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="flex:1; display:flex; flex-direction:column; margin-bottom:30px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:30px 32px;">
+          <!-- Step 1: You speak -->
+          <div style="background:#F4F5F0; border:2px solid #D3D5CD; border-radius:16px; padding:24px 28px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <span style="font-size:21px; font-weight:900; color:#3E4039; letter-spacing:0.05em;">YOU SPEAK</span>
+              <span style="font-family:'DM Mono',monospace; font-size:22px; font-weight:700; color:#187330; background:#E7F8EC; padding:4px 12px; border-radius:8px;">0.0s</span>
+            </div>
+            <div style="font-size:34px; font-weight:800; color:#141512; line-height:1.2;">{user_line}</div>
+          </div>
+
+          <!-- Step 2: Giant Awkward 3-Second Red Pause -->
+          <div style="background:#FFF3F3; border:2.8px dashed #D94545; border-radius:16px; padding:28px 28px; text-align:center;">
+            <div style="display:flex; align-items:center; justify-content:center; gap:18px; margin-bottom:14px;">
+              <span style="width:20px; height:20px; border-radius:50%; background:#DC3838;"></span>
+              <span style="width:20px; height:20px; border-radius:50%; background:#DC3838; opacity:0.65;"></span>
+              <span style="width:20px; height:20px; border-radius:50%; background:#DC3838; opacity:0.35;"></span>
+              <span class="status-pill pill-red" style="margin-left:10px; font-size:22px; padding:8px 18px;">{pause_badge}</span>
+            </div>
+            <div style="font-size:30px; font-weight:700; color:#9E2424;">{pause_sub}</div>
+          </div>
+
+          <!-- Step 3: Flat Robot Reply -->
+          <div style="background:#F4F5F0; border:2px solid #D3D5CD; border-radius:16px; padding:24px 28px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <span style="font-size:21px; font-weight:900; color:#6D7068; letter-spacing:0.05em;">FLAT ROBOT REPLY</span>
+              <span style="font-family:'DM Mono',monospace; font-size:22px; font-weight:700; color:#B52B2B; background:#FCEBEB; padding:4px 12px; border-radius:8px;">3.4s</span>
+            </div>
+            <div style="font-family:'DM Mono','IBM Plex Mono',monospace; font-size:31px; font-weight:600; color:#484B43; line-height:1.25;">{bot_line}</div>
+          </div>
+        </div>
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_voice_relay_race(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Slide 3 for Voice AI: 3-stage cascaded relay pipeline (Speech-to-Text -> Text AI -> Text-to-Speech)."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    card_header = html_lib.escape(str(slide.get("card_header") or "CASCADED PIPELINE · ~3,000ms TOTAL LAG"))
+    stages = slide.get("stages") or []
+
+    arrow = """
+    <svg width="36" height="38" viewBox="0 0 36 38" fill="none" style="display:block; margin:6px auto;">
+      <path d="M18 3 V30" stroke="#D13636" stroke-width="5" stroke-linecap="round"/>
+      <path d="M8 20 L18 32 L28 20" stroke="#D13636" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>"""
+
+    blocks = []
+    for idx_s, st in enumerate(stages[:3], start=1):
+        title = html_lib.escape(str(st.get("title") or ""))
+        lag = html_lib.escape(str(st.get("lag") or ""))
+        desc = format_rich_text(str(st.get("desc") or ""))
+        blocks.append(
+            f"""<div style="background:#FFF6F6; border:2.2px solid #E5A0A0; border-radius:16px; padding:22px 26px;">
+                  <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+                    <span style="width:40px; height:40px; border-radius:50%; background:#D93636; color:#FFFFFF;
+                                 display:inline-flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; flex-shrink:0;">{idx_s}</span>
+                    <span style="font-size:24px; font-weight:900; color:#9E2424; letter-spacing:0.04em; text-transform:uppercase;">{title}</span>
+                    <span class="status-pill pill-red" style="font-size:21px; padding:6px 15px;">{lag}</span>
+                  </div>
+                  <div style="font-size:32px; font-weight:700; color:#141512; line-height:1.24; padding-left:54px;">{desc}</div>
+                </div>"""
+        )
+        if idx_s < len(stages[:3]):
+            blocks.append(arrow)
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:30px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="flex:1; display:flex; flex-direction:column; margin-bottom:28px;">
+        <div class="win-header" style="background:#FBF0F0; color:#9E2424;">{card_header}</div>
+        <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:center; padding:24px 30px;">
+          {"".join(blocks)}
+        </div>
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_voice_lost_tone(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Slide 4 for Voice AI: Two totally different emotional voices flattened into the exact same plain text."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    card_header = html_lib.escape(str(slide.get("card_header") or "WHAT GOT ERASED IN TRANSLATION"))
+    top_tone = html_lib.escape(str(slide.get("top_tone") or "ANGRY SIGH"))
+    top_quote = html_lib.escape(str(slide.get("top_quote") or "\"Fine...\""))
+    bot_tone = html_lib.escape(str(slide.get("bot_tone") or "HAPPY LAUGH"))
+    bot_quote = html_lib.escape(str(slide.get("bot_quote") or "\"Fine!\""))
+    flat_text = html_lib.escape(str(slide.get("flat_text") or "\"Fine.\""))
+    flat_badge = html_lib.escape(str(slide.get("flat_badge") or "EXACT SAME TEXT!"))
+    callout_text = format_rich_text(str(slide.get("callout_text") or ""))
+
+    wave_red = """
+    <svg width="56" height="44" viewBox="0 0 56 44" fill="none" style="flex-shrink:0;">
+      <path d="M6 26 V18 M14 34 V10 M22 28 V16 M30 38 V6 M38 29 V15 M46 33 V11" stroke="#D93636" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>"""
+
+    wave_green = """
+    <svg width="56" height="44" viewBox="0 0 56 44" fill="none" style="flex-shrink:0;">
+      <path d="M6 26 V18 M14 32 V12 M22 38 V6 M30 30 V14 M38 36 V8 M46 28 V16" stroke="#27AE4D" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>"""
+
+    converge_red = """
+    <svg width="96" height="270" viewBox="0 0 96 270" fill="none" style="flex-shrink:0;">
+      <path d="M4 62 C44 62, 48 130, 84 135" stroke="#D13636" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M4 208 C44 208, 48 140, 84 135" stroke="#D13636" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M68 121 L87 135 L68 149" stroke="#D13636" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:30px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="margin-bottom:26px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="padding:30px 30px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="width:404px; display:flex; flex-direction:column; gap:24px;">
+            <div style="background:#FFF3F3; border:2.5px solid #E59B9B; border-radius:16px; padding:22px 24px; display:flex; align-items:center; gap:18px;">
+              {wave_red}
+              <div>
+                <div style="font-size:19px; font-weight:900; color:#B52B2B; letter-spacing:0.06em;">{top_tone}</div>
+                <div style="font-size:36px; font-weight:800; color:#141512;">{top_quote}</div>
+              </div>
+            </div>
+            <div style="background:#EAF8EE; border:2.5px solid #79CA8C; border-radius:16px; padding:22px 24px; display:flex; align-items:center; gap:18px;">
+              {wave_green}
+              <div>
+                <div style="font-size:19px; font-weight:900; color:#17722F; letter-spacing:0.06em;">{bot_tone}</div>
+                <div style="font-size:36px; font-weight:800; color:#141512;">{bot_quote}</div>
+              </div>
+            </div>
+          </div>
+
+          {converge_red}
+
+          <div style="width:324px; background:#F2F3EE; border:3px dashed #B5B8AE; border-radius:20px; padding:34px 22px;
+                      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px;">
+            <div style="font-size:19px; font-weight:900; color:#666960; letter-spacing:0.06em;">WHAT OLD AI SAW</div>
+            <div style="font-family:'DM Mono','IBM Plex Mono',monospace; font-size:48px; font-weight:700; color:#141512;">
+              {flat_text}
+            </div>
+            <span class="status-pill pill-red" style="margin-left:0; font-size:20px; padding:8px 16px;">{flat_badge}</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF; border:2px solid #C8CCC0; border-left:8px solid #D93636; border-radius:16px;
+                  padding:26px 30px; font-size:33px; font-weight:700; color:#141512; line-height:1.28; margin-bottom:26px;">
+        {callout_text}
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_voice_native_wire(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Slide 5 for Voice AI: 3-step Cascaded Relay (~3,000ms) vs Single Direct Native Audio Wire (~300ms)."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    card_header = html_lib.escape(str(slide.get("card_header") or "RELAY RACE VS. DIRECT WIRE"))
+    callout_text = format_rich_text(str(slide.get("callout_text") or ""))
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:30px;">
+        {format_rich_text(headline)}
+      </div>
+
+      <div class="win-card" style="margin-bottom:26px;">
+        <div class="win-header">{card_header}</div>
+        <div class="win-body" style="padding:28px 30px 30px 30px;">
+          <!-- OLD: 3-step chain -->
+          <div style="background:#FFF4F4; border:2.5px solid #E5A0A0; border-radius:18px; padding:24px 26px; margin-bottom:26px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+              <span style="font-size:23px; font-weight:900; color:#B52B2B; letter-spacing:0.04em;">OLD · 3 HANDOFFS</span>
+              <span class="status-pill pill-red" style="font-size:22px; padding:7px 16px;">~3,000 ms</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span style="background:#FFFFFF; border:2px solid #E49C9C; border-radius:10px; padding:10px 16px; font-size:25px; font-weight:800; color:#141512;">Voice</span>
+              <span style="font-size:26px; font-weight:900; color:#D13636;">→</span>
+              <span style="background:#FFFFFF; border:2px solid #E49C9C; border-radius:10px; padding:10px 16px; font-size:25px; font-weight:800; color:#9E2424;">Text</span>
+              <span style="font-size:26px; font-weight:900; color:#D13636;">→</span>
+              <span style="background:#FFFFFF; border:2px solid #E49C9C; border-radius:10px; padding:10px 16px; font-size:25px; font-weight:800; color:#141512;">Brain</span>
+              <span style="font-size:26px; font-weight:900; color:#D13636;">→</span>
+              <span style="background:#FFFFFF; border:2px solid #E49C9C; border-radius:10px; padding:10px 16px; font-size:25px; font-weight:800; color:#9E2424;">Text</span>
+              <span style="font-size:26px; font-weight:900; color:#D13636;">→</span>
+              <span style="background:#FFFFFF; border:2px solid #E49C9C; border-radius:10px; padding:10px 16px; font-size:25px; font-weight:800; color:#141512;">Voice</span>
+            </div>
+          </div>
+
+          <!-- NEW: Native Direct Audio Wire -->
+          <div style="background:#EAF8EE; border:3px solid #27AE4D; border-radius:18px; padding:26px 26px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+              <span style="font-size:23px; font-weight:900; color:#15702D; letter-spacing:0.04em;">NEW · NATIVE AUDIO</span>
+              <span class="status-pill pill-green" style="font-size:22px; padding:7px 16px;">~300 ms · 10x FASTER!</span>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:14px;">
+              <span style="background:#FFFFFF; border:2.5px solid #27AE4D; border-radius:12px; padding:14px 26px; font-size:29px; font-weight:800; color:#141512;">Voice</span>
+              <svg width="150" height="26" viewBox="0 0 150 26" fill="none" style="flex:1;">
+                <path d="M4 13 H140" stroke="#229942" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M126 4 L142 13 L126 22" stroke="#229942" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span style="background:#161614; border-radius:12px; padding:14px 28px; font-size:29px; font-weight:800; color:#65D882;">AI Brain</span>
+              <svg width="150" height="26" viewBox="0 0 150 26" fill="none" style="flex:1;">
+                <path d="M4 13 H140" stroke="#229942" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M126 4 L142 13 L126 22" stroke="#229942" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span style="background:#FFFFFF; border:2.5px solid #27AE4D; border-radius:12px; padding:14px 26px; font-size:29px; font-weight:800; color:#141512;">Voice</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF; border:2px solid #C8CCC0; border-left:8px solid #2EAD4E; border-radius:16px;
+                  padding:26px 30px; font-size:33px; font-weight:700; color:#141512; line-height:1.28; margin-bottom:26px;">
+        {callout_text}
+      </div>
+
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
+def build_voice_interrupt_split(slide: dict[str, Any], index: int, total: int, handle: str, base_dir: Path | None) -> str:
+    """Slide 6 for Voice AI: Walkie-Talkie (one way at a time) vs Real Phone Call (listens while talking)."""
+    eyebrow = slide.get("eyebrow")
+    headline = str(slide.get("headline") or "")
+    hl_size = int(slide.get("headline_size", 78))
+    left_card = slide.get("left") or {}
+    right_card = slide.get("right") or {}
+
+    walkie_svg = """
+    <svg width="290" height="204" viewBox="0 0 290 204" fill="none">
+      <!-- YOU box -->
+      <rect x="14" y="34" width="102" height="54" rx="14" fill="#181A17"/>
+      <text x="65" y="69" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">YOU</text>
+      <!-- One-way stop arrow -->
+      <path d="M122 61 H172" stroke="#D93636" stroke-width="5" stroke-linecap="round"/>
+      <line x1="172" y1="43" x2="172" y2="79" stroke="#D93636" stroke-width="5.5" stroke-linecap="round"/>
+      <text x="230" y="69" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="900" fill="#B52B2B">WAIT...</text>
+      <!-- BOT box below -->
+      <rect x="174" y="116" width="102" height="54" rx="14" fill="#FCEBEB" stroke="#D93636" stroke-width="3"/>
+      <text x="225" y="151" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#9E2424">BOT</text>
+      <path d="M166 143 H116" stroke="#D93636" stroke-width="5" stroke-linecap="round"/>
+      <path d="M128 132 L114 143 L128 154" stroke="#D93636" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="64" y="151" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="800" fill="#8C9086">LOCKED</text>
+    </svg>"""
+
+    call_svg = """
+    <svg width="290" height="204" viewBox="0 0 290 204" fill="none">
+      <rect x="14" y="72" width="90" height="60" rx="16" fill="#181A17"/>
+      <text x="59" y="110" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">YOU</text>
+      <rect x="186" y="72" width="90" height="60" rx="16" fill="#E7F8EC" stroke="#27AE4D" stroke-width="3.5"/>
+      <text x="231" y="110" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="900" fill="#15702D">AI</text>
+      <!-- Two-way simultaneous live arrows -->
+      <path d="M112 88 H174" stroke="#229942" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M162 77 L176 88 L162 99" stroke="#229942" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M178 118 H116" stroke="#229942" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M128 107 L114 118 L128 129" stroke="#229942" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="145" y="44" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="900" fill="#17722F">LIVE 2-WAY</text>
+      <text x="145" y="176" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="19" font-weight="800" fill="#17722F">INSTANT STOP</text>
+    </svg>"""
+
+    def render_side(card: dict[str, Any], svg_str: str) -> str:
+        is_green = str(card.get("dot") or "red").lower() == "green"
+        dot_hex = "#27AE4D" if is_green else "#D93636"
+        border_col = "#9DD4A8" if is_green else "#E5AEAE"
+        hdr_bg = "#EAF8EE" if is_green else "#FBF0F0"
+        hdr_fg = "#187330" if is_green else "#9E2424"
+        stage_bg = "#F5FAF6" if is_green else "#FDF7F7"
+        pill_cls = "pill-green" if is_green else "pill-red"
+        title = html_lib.escape(str(card.get("title") or ""))
+        main = format_rich_text(str(card.get("main") or ""))
+        badge = html_lib.escape(str(card.get("badge") or ""))
+        return f"""
+        <div class="win-card" style="flex:1; display:flex; flex-direction:column; border:2px solid {border_col};">
+          <div class="win-header" style="background:{hdr_bg}; display:flex; align-items:center; gap:12px; padding:20px 24px;">
+            <span style="width:16px; height:16px; border-radius:50%; background:{dot_hex}; flex-shrink:0;"></span>
+            <span style="font-size:23px; font-weight:800; color:{hdr_fg}; letter-spacing:0.04em;">{title}</span>
+          </div>
+          <div class="win-body" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:26px 26px 30px 26px;">
+            <div style="flex:1; display:flex; align-items:center; justify-content:center; background:{stage_bg};
+                        border:1.5px solid #EAECE6; border-radius:16px; padding:16px; margin-bottom:24px;">
+              {svg_str}
+            </div>
+            <div>
+              <div style="font-size:33px; font-weight:800; color:#141512; line-height:1.25; margin-bottom:20px;">
+                {main}
+              </div>
+              <div class="status-pill {pill_cls}" style="display:block; margin-left:0; text-align:center; font-size:21px; padding:11px 14px;">
+                {badge}
+              </div>
+            </div>
+          </div>
+        </div>"""
+
+    body = f"""
+    <div class="slide">
+      {render_eyebrow(eyebrow, align='left')}
+      <div class="headline" style="font-size:{hl_size}px; text-align:left; margin-bottom:34px;">
+        {format_rich_text(headline)}
+      </div>
+      <div style="display:flex; gap:26px; flex:1; margin-bottom:30px;">
+        {render_side(left_card, walkie_svg)}
+        {render_side(right_card, call_svg)}
+      </div>
+      {render_dark_pill(slide.get("takeaway"))}
+      {render_footer(index, total, handle)}
+    </div>"""
+    return body
+
+
 BUILDERS = {
     "cover_vs": build_cover_vs,
     "cover_card": build_cover_card,
@@ -3567,6 +3925,11 @@ BUILDERS = {
     "gpu_lanes_race": build_gpu_lanes_race,
     "gpu_pixels_to_ai": build_gpu_pixels_to_ai,
     "gpu_nvidia_moat": build_gpu_nvidia_moat,
+    "voice_lag_timeline": build_voice_lag_timeline,
+    "voice_relay_race": build_voice_relay_race,
+    "voice_lost_tone": build_voice_lost_tone,
+    "voice_native_wire": build_voice_native_wire,
+    "voice_interrupt_split": build_voice_interrupt_split,
     "two_col_cards": build_two_col_cards,
     "anatomy_list": build_anatomy_list,
     "checklist_vs": build_checklist_vs,
